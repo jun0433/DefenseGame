@@ -7,6 +7,8 @@ public class TMPAlpha : MonoBehaviour
     [SerializeField]
     private float duration = 0.5f;
 
+    
+
     private TextMeshProUGUI text;
 
     private void Awake()

@@ -50,12 +50,6 @@ public class Enemy : MonoBehaviour
 
     }
 
-    private void Update()
-    {
-        // 적 캐릭터를 화면에 출력하는 오브젝트 회전
-        rotator.Rotate(Vector3.forward, 360 * Time.deltaTime);
-    }
-
     private IEnumerator Process()
     {
         while (true)
@@ -82,6 +76,14 @@ public class Enemy : MonoBehaviour
     {
         float percent = 0;
         float moveTime = Vector3.Distance(start, end) * timeOffset;
+
+        // 이동 방향을 바라보도록 캐릭터 이미지 회전 (스프라이트는 오른쪽을 바라보는 기준)
+        Vector3 direction = end - start;
+        if (direction.sqrMagnitude > 0.0001f)
+        {
+            float degree = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            rotator.rotation = Quaternion.Euler(0, 0, degree);
+        }
 
         while (percent < 1f)
         {
