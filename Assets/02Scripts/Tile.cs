@@ -3,7 +3,7 @@ using UnityEngine;
 public class Tile : MonoBehaviour
 {
 
-    // ÇöÀç Å¸ÀÏÀÇ Å¸¿ö °Ç¼³ ¿©ºÎ È®ÀÎ
+    // í˜„ì¬ íƒ€ì¼ì˜ íƒ€ì›Œ ê±´ì„¤ ì—¬ë¶€ í™•ì¸
     public bool isBuildTower { set; get; }
 
     private void Awake()

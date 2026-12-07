@@ -27,10 +27,10 @@ public class TMPAlpha : MonoBehaviour
 
         while(percent < 1f)
         {
-            // duration ½Ã°£ µ¿¾È ½ÇÇà
+            // duration ì‹œê°„ ë™ì•ˆ ì‹¤í–‰
             percent += Time.deltaTime / duration;
 
-            // Åõ¸íµµ start¿¡¼­ end·Î º¯°æ
+            // íˆ¬ëª…ë„ startì—ì„œ endë¡œ ë³€ê²½
             Color color = text.color;
             color.a = Mathf.Lerp(start,end, percent);
             text.color = color;

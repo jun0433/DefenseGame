@@ -8,7 +8,7 @@ public class Movement2D : MonoBehaviour
     [SerializeField]
     private Vector3 moveDirection = Vector3.zero;
 
-    // moveSpeed º¯¼öÀÇ ÇÁ·ÎÆÛÆ¼
+    // moveSpeed ë³€ìˆ˜ì˜ í”„ë¡œí¼í‹°
     public float MoveSpeed => moveSpeed;
 
     private void Update()

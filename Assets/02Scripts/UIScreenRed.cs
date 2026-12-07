@@ -4,7 +4,7 @@ using System.Collections;
 
 public class UIScreenRed : MonoBehaviour
 {
-    private Image imageScreen;  // ÀüÃ¼È­¸é µ¤´Â ÀÌ¹ÌÁö
+    private Image imageScreen;  // ì „ì²´í™”ë©´ ë®ëŠ” ì´ë¯¸ì§€
 
     private void Awake()
     {
@@ -19,13 +19,13 @@ public class UIScreenRed : MonoBehaviour
 
     IEnumerator Process()
     {
-        // ÀüÃ¼È­¸é Å©±â·Î ¹èÄ¡µÈ imageScreenÀÇ »ö»óÀ» color º¯¼ö¿¡ ÀúÀå
-        // imageScreenÀÇ Åõ¸íµµ ¼³Á¤
+        // ì „ì²´í™”ë©´ í¬ê¸°ë¡œ ë°°ì¹˜ëœ imageScreenì˜ ìƒ‰ìƒì„ color ë³€ìˆ˜ì— ì €ìž¥
+        // imageScreenì˜ íˆ¬ëª…ë„ ì„¤ì •
         Color color = imageScreen.color;
         color.a = 0.4f;
         imageScreen.color = color;
 
-        // Åõ¸íµµ°¡ 0% µÉ ¶§±îÁö °¨¼Ò
+        // íˆ¬ëª…ë„ê°€ 0% ë  ë•Œê¹Œì§€ ê°ì†Œ
         while(color.a >= 0.0f)
         {
             color.a -= Time.deltaTime;

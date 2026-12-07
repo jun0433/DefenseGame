@@ -4,10 +4,10 @@ using System.Collections;
 public class EnemyHP : MonoBehaviour
 {
     [SerializeField]
-    private float maxHP;    // ÃÖ´ë Ã¼·Â
+    private float maxHP;    // ìµœëŒ€ ì²´ë ¥
 
-    private float currentHP; // ÇöÀç Ã¼·Â
-    private bool isDie = false; // Àû »ç¸Á »óÅÂ
+    private float currentHP; // í˜„ì¬ ì²´ë ¥
+    private bool isDie = false; // ì  ì‚¬ë§ ìƒíƒœ
     private Enemy enemy;
     private SpriteRenderer spriteRenderer;
 
@@ -19,24 +19,24 @@ public class EnemyHP : MonoBehaviour
         enemy = GetComponent<Enemy>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        // ÇöÀç Ã¼·Â ÃÊ±âÈ­
+        // í˜„ì¬ ì²´ë ¥ ì´ˆê¸°í™”
         currentHP = maxHP;
     }
 
     public void TakeDamage(float damage)
     {
-        // ÀûÀÇ Ã¼·ÂÀÌ dmg¸¸Å­ °¨¼ÒÇØ¼­ Á×´Â »óÈ²
-        // ¿©·¯ Å¸¿öÀÇ °ø°İÀ» µ¿½Ã¿¡ ¹ŞÀ¸¸é enemy.OnDie() ¸Ş¼Òµå°¡ Áßº¹ ½ÇÇà °¡´É
-        // »ç¸Á»óÅÂÀÏ ¶§´Â ½ÇÇàÇÏÁö ¾Êµµ·Ï ÅëÁ¦
+        // ì ì˜ ì²´ë ¥ì´ dmgë§Œí¼ ê°ì†Œí•´ì„œ ì£½ëŠ” ìƒí™©
+        // ì—¬ëŸ¬ íƒ€ì›Œì˜ ê³µê²©ì„ ë™ì‹œì— ë°›ìœ¼ë©´ enemy.OnDie() ë©”ì†Œë“œê°€ ì¤‘ë³µ ì‹¤í–‰ ê°€ëŠ¥
+        // ì‚¬ë§ìƒíƒœì¼ ë•ŒëŠ” ì‹¤í–‰í•˜ì§€ ì•Šë„ë¡ í†µì œ
         if (isDie == true) return;
 
-        // ÇöÀç Ã¼·ÂÀ» dmg¸¸Å­ °¨¼Ò
+        // í˜„ì¬ ì²´ë ¥ì„ dmgë§Œí¼ ê°ì†Œ
         currentHP -= damage;
 
         StopCoroutine(nameof(HitAlphaAnimation));
         StartCoroutine(nameof(HitAlphaAnimation));
 
-        // Ã¼·Â 0ÀÌÇÏ »ç¸Á
+        // ì²´ë ¥ 0ì´í•˜ ì‚¬ë§
         if (currentHP <= 0) {
             isDie = true;
             enemy.OnDie(EnemyDestroyType.Kill);
@@ -45,17 +45,17 @@ public class EnemyHP : MonoBehaviour
 
     private IEnumerator HitAlphaAnimation()
     {
-        // ÇöÀç ÀûÀÇ »ö»óÀ» color º¯¼ö¿¡ ÀúÀå
+        // í˜„ì¬ ì ì˜ ìƒ‰ìƒì„ color ë³€ìˆ˜ì— ì €ì¥
         Color color = spriteRenderer.color;
 
-        // Àû Åõ¸íµµ 40% ¼³Á¤
+        // ì  íˆ¬ëª…ë„ 40% ì„¤ì •
         color.a = 0.4f;
         spriteRenderer.color = color;
 
-        // ´ë±â
+        // ëŒ€ê¸°
         yield return new WaitForSeconds(0.05f);
 
-        // Åõ¸íµµ 100% ¼³Á¤
+        // íˆ¬ëª…ë„ 100% ì„¤ì •
         color.a = 1.0f;
         spriteRenderer.color = color;
 

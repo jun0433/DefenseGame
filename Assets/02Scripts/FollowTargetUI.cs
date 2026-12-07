@@ -18,16 +18,16 @@ public class FollowTargetUI : MonoBehaviour
 
     private void LateUpdate()
     {
-        // ÀûÀÌ ÆÄ±«µÇ¸é UI »èÁ¦
+        // ì ì´ íŒŒê´´ë˜ë©´ UI ì‚­ì œ
         if (target == null)
         {
            Destroy(gameObject);
             return;
         }
 
-        // ¿ÀºêÁ§Æ®ÀÇ À§Ä¡°¡ °»½ÅµÈ ÀÌÈÄ¿¡ UIµµ ÇÔ²² À§Ä¡¸¦ ¼³Á¤ÇÏµµ·Ï ÇÏ±â À§ÇØ LateUpdate()¿¡¼­ È£Ãâ
+        // ì˜¤ë¸Œì íŠ¸ì˜ ìœ„ì¹˜ê°€ ê°±ì‹ ëœ ì´í›„ì— UIë„ í•¨ê»˜ ìœ„ì¹˜ë¥¼ ì„¤ì •í•˜ë„ë¡ í•˜ê¸° ìœ„í•´ LateUpdate()ì—ì„œ í˜¸ì¶œ
 
-        // ¿ÀºêÁ§Æ®ÀÇ ¿ùµå ÁÂÇ¥¸¦ ±âÁØÀ¸·Î È­¸éÀÇ ÁÂÇ¥°ªÀ» ±¸ÇÔ
+        // ì˜¤ë¸Œì íŠ¸ì˜ ì›”ë“œ ì¢Œí‘œë¥¼ ê¸°ì¤€ìœ¼ë¡œ í™”ë©´ì˜ ì¢Œí‘œê°’ì„ êµ¬í•¨
 
         rectTransform.position = mainCamera.WorldToScreenPoint(target.position);
     }

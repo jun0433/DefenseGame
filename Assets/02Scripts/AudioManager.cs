@@ -2,45 +2,45 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-// È¿°úÀ½ Á¾·ù
+// íš¨ê³¼ìŒ ì¢…ë¥˜
 public enum SFX
 {
     CannonShoot = 0, LaserStart, SlowFrost, Buff, Hit, EnemyDie, Coin,
     Build, Upgrade, Sell, WaveStart, BaseDamage, Error
 }
 
-// È¿°úÀ½ ÇÏ³ªÀÇ ¼³Á¤ (Inspector¿¡¼­ ¿Àµğ¿À ÆÄÀÏ°ú º¼·ıÀ» Á÷Á¢ ÁöÁ¤)
+// íš¨ê³¼ìŒ í•˜ë‚˜ì˜ ì„¤ì • (Inspectorì—ì„œ ì˜¤ë””ì˜¤ íŒŒì¼ê³¼ ë³¼ë¥¨ì„ ì§ì ‘ ì§€ì •)
 [System.Serializable]
 public class SoundSetting
 {
-    public AudioClip clip;                  // Àç»ıÇÒ ¿Àµğ¿À ÆÄÀÏ
+    public AudioClip clip;                  // ì¬ìƒí•  ì˜¤ë””ì˜¤ íŒŒì¼
     [Range(0f, 1f)]
-    public float volume = 0.7f;             // º¼·ı
+    public float volume = 0.7f;             // ë³¼ë¥¨
     [Range(0f, 1f)]
-    public float minInterval = 0.05f;       // °°Àº ¼Ò¸® ÃÖ¼Ò Àç»ı °£°İ(ÃÊ), ³Ê¹« ÀÚÁÖ °ãÄ¡´Â °Í ¹æÁö
+    public float minInterval = 0.05f;       // ê°™ì€ ì†Œë¦¬ ìµœì†Œ ì¬ìƒ ê°„ê²©(ì´ˆ), ë„ˆë¬´ ìì£¼ ê²¹ì¹˜ëŠ” ê²ƒ ë°©ì§€
     [Range(0f, 0.3f)]
-    public float pitchRandom = 0.05f;       // Àç»ıÇÒ ¶§¸¶´Ù ÇÇÄ¡¸¦ +-ÀÌ °ª¸¸Å­ ·£´ı º¯°æ
+    public float pitchRandom = 0.05f;       // ì¬ìƒí•  ë•Œë§ˆë‹¤ í”¼ì¹˜ë¥¼ +-ì´ ê°’ë§Œí¼ ëœë¤ ë³€ê²½
 
     [System.NonSerialized]
     public float lastPlayTime = -100f;
 }
 
-// °ÔÀÓ ÀüÃ¼ »ç¿îµå °ü¸®
-// 04Prefabs/AudioManager ÇÁ¸®ÆÕÀ» ¾À¿¡ ¹èÄ¡ÇÏ°í Inspector¿¡¼­ ¿Àµğ¿À/º¼·ıÀ» Á¶Àı
-// ÇÃ·¹ÀÌ Áß¿¡µµ Inspector °ªÀ» ¹Ù²Ù¸é ¹Ù·Î ¹İ¿µµÊ
+// ê²Œì„ ì „ì²´ ì‚¬ìš´ë“œ ê´€ë¦¬
+// 04Prefabs/AudioManager í”„ë¦¬íŒ¹ì„ ì”¬ì— ë°°ì¹˜í•˜ê³  Inspectorì—ì„œ ì˜¤ë””ì˜¤/ë³¼ë¥¨ì„ ì¡°ì ˆ
+// í”Œë ˆì´ ì¤‘ì—ë„ Inspector ê°’ì„ ë°”ê¾¸ë©´ ë°”ë¡œ ë°˜ì˜ë¨
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
     [Header("Master")]
     [SerializeField, Range(0f, 1f)]
-    private float masterVolume = 1f;        // ÀüÃ¼ º¼·ı
+    private float masterVolume = 1f;        // ì „ì²´ ë³¼ë¥¨
     [SerializeField, Range(0f, 1f)]
-    private float sfxVolume = 0.8f;         // È¿°úÀ½ ÀüÃ¼ º¼·ı (°¢ È¿°úÀ½ º¼·ı¿¡ °öÇØÁü)
+    private float sfxVolume = 0.8f;         // íš¨ê³¼ìŒ ì „ì²´ ë³¼ë¥¨ (ê° íš¨ê³¼ìŒ ë³¼ë¥¨ì— ê³±í•´ì§)
     [SerializeField]
-    private bool muteKeyEnabled = true;     // M Å°·Î À½¼Ò°Å Åä±Û
+    private bool muteKeyEnabled = true;     // M í‚¤ë¡œ ìŒì†Œê±° í† ê¸€
     [SerializeField]
-    private int sfxChannelCount = 16;       // µ¿½Ã¿¡ Àç»ı °¡´ÉÇÑ È¿°úÀ½ ¼ö
+    private int sfxChannelCount = 16;       // ë™ì‹œì— ì¬ìƒ ê°€ëŠ¥í•œ íš¨ê³¼ìŒ ìˆ˜
 
     [Header("BGM")]
     [SerializeField]
@@ -56,7 +56,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private SoundSetting laserStart = new SoundSetting();
     [SerializeField]
-    private AudioClip laserLoopClip;        // ·¹ÀÌÀú°¡ ³ª°¡´Â µ¿¾È ¹İº¹ Àç»ı
+    private AudioClip laserLoopClip;        // ë ˆì´ì €ê°€ ë‚˜ê°€ëŠ” ë™ì•ˆ ë°˜ë³µ ì¬ìƒ
     [SerializeField, Range(0f, 1f)]
     private float laserLoopVolume = 0.25f;
     [SerializeField]
@@ -102,7 +102,7 @@ public class AudioManager : MonoBehaviour
         }
         Instance = this;
 
-        // È¿°úÀ½ Ã¤³Î »ı¼º
+        // íš¨ê³¼ìŒ ì±„ë„ ìƒì„±
         sfxSources = new AudioSource[Mathf.Max(1, sfxChannelCount)];
         for (int i = 0; i < sfxSources.Length; ++i)
         {
@@ -110,7 +110,7 @@ public class AudioManager : MonoBehaviour
             sfxSources[i].playOnAwake = false;
         }
 
-        // ¹è°æÀ½ Ã¤³Î »ı¼º
+        // ë°°ê²½ìŒ ì±„ë„ ìƒì„±
         bgmSource = gameObject.AddComponent<AudioSource>();
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
@@ -129,13 +129,13 @@ public class AudioManager : MonoBehaviour
 
     private void Update()
     {
-        // M Å°·Î ÀüÃ¼ À½¼Ò°Å Åä±Û
+        // M í‚¤ë¡œ ì „ì²´ ìŒì†Œê±° í† ê¸€
         if (muteKeyEnabled && Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
         {
             isMuted = !isMuted;
         }
 
-        // Inspector º¼·ı º¯°æÀ» ½Ç½Ã°£ ¹İ¿µ
+        // Inspector ë³¼ë¥¨ ë³€ê²½ì„ ì‹¤ì‹œê°„ ë°˜ì˜
         AudioListener.volume = isMuted ? 0f : masterVolume;
         bgmSource.volume = bgmVolume;
 
@@ -146,7 +146,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // ¾îµğ¼­µç AudioManager.Play(SFX.Hit) ÇüÅÂ·Î È£Ãâ
+    // ì–´ë””ì„œë“  AudioManager.Play(SFX.Hit) í˜•íƒœë¡œ í˜¸ì¶œ
     public static void Play(SFX type)
     {
         if (Instance == null)
@@ -166,12 +166,12 @@ public class AudioManager : MonoBehaviour
         var setting = GetSetting(type);
         if (setting == null || setting.clip == null) return;
 
-        // °°Àº ¼Ò¸®°¡ ³Ê¹« ÀÚÁÖ °ãÄ¡Áö ¾Êµµ·Ï Á¦ÇÑ
+        // ê°™ì€ ì†Œë¦¬ê°€ ë„ˆë¬´ ìì£¼ ê²¹ì¹˜ì§€ ì•Šë„ë¡ ì œí•œ
         float now = Time.unscaledTime;
         if (now - setting.lastPlayTime < setting.minInterval) return;
         setting.lastPlayTime = now;
 
-        // ºñ¾îÀÖ´Â Ã¤³Î Ã£±â (¾øÀ¸¸é ¼ø¼­´ë·Î µ¤¾î¾¸)
+        // ë¹„ì–´ìˆëŠ” ì±„ë„ ì°¾ê¸° (ì—†ìœ¼ë©´ ìˆœì„œëŒ€ë¡œ ë®ì–´ì”€)
         AudioSource source = null;
         for (int i = 0; i < sfxSources.Length; ++i)
         {
@@ -197,7 +197,7 @@ public class AudioManager : MonoBehaviour
 
     public void StopBGM() => bgmSource.Stop();
 
-    // ·¹ÀÌÀú Å¸¿ö¿ë ¹İº¹ Àç»ı AudioSource »ı¼º (owner ¿ÀºêÁ§Æ®¿¡ ºÙ¾î¼­ °°ÀÌ »èÁ¦µÊ)
+    // ë ˆì´ì € íƒ€ì›Œìš© ë°˜ë³µ ì¬ìƒ AudioSource ìƒì„± (owner ì˜¤ë¸Œì íŠ¸ì— ë¶™ì–´ì„œ ê°™ì´ ì‚­ì œë¨)
     public static AudioSource CreateLaserLoopSource(GameObject owner)
     {
         if (Instance == null || Instance.laserLoopClip == null) return null;

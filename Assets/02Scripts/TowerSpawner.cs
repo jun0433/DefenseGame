@@ -6,50 +6,50 @@ public class TowerSpawner : MonoBehaviour
 {
 
     [SerializeField]
-    private TowerTemplateSO[] towerTemplate;  // Å¸¿ö Á¤º¸
+    private TowerTemplateSO[] towerTemplate;  // íƒ€ì›Œ ì •ë³´
 
     [SerializeField]
-    private PlayerGold playerGold;  // Å¸¿ö °Ç¼³ ½Ã °ñµå °¨¼Ò Ã³¸®
+    private PlayerGold playerGold;  // íƒ€ì›Œ ê±´ì„¤ ì‹œ ê³¨ë“œ ê°ì†Œ ì²˜ë¦¬
 
     [SerializeField]
-    private EnemySpawner enemySpanwer;  // ÇöÀç ¸Ê¿¡ Á¸ÀçÇÏ´Â Àû ¸®½ºÆ® Á¤º¸¸¦ ¾ò±â À§ÇÔ
+    private EnemySpawner enemySpanwer;  // í˜„ì¬ ë§µì— ì¡´ì¬í•˜ëŠ” ì  ë¦¬ìŠ¤íŠ¸ ì •ë³´ë¥¼ ì–»ê¸° ìœ„í•¨
 
     [SerializeField]
-    private SystemTextViwer systemTextViwer;    // ½Ã½ºÅÛ ¸Ş½ÃÁö Ãâ·Â
+    private SystemTextViwer systemTextViwer;    // ì‹œìŠ¤í…œ ë©”ì‹œì§€ ì¶œë ¥
 
     [SerializeField]
     private ObjectDetector objectDetector;
 
-    private bool isOnTrowerButton = false;  // Å¸¿ö °Ç¼³ ¹öÆ° Ã¼Å©
-    private GameObject followTowerClone = null; // ÀÓ½Ã Å¸¿ö »ç¿ë ¿Ï·á »èÁ¦ ÀúÀå º¯¼ö
-    private int towerType;  // Å¸¿ö Á¾·ù
+    private bool isOnTrowerButton = false;  // íƒ€ì›Œ ê±´ì„¤ ë²„íŠ¼ ì²´í¬
+    private GameObject followTowerClone = null; // ì„ì‹œ íƒ€ì›Œ ì‚¬ìš© ì™„ë£Œ ì‚­ì œ ì €ì¥ ë³€ìˆ˜
+    private int towerType;  // íƒ€ì›Œ ì¢…ë¥˜
 
-    private bool isOnTowerButton = false; // Å¸¿ö °Ç¼³ ´­·¶´ÂÁö Ã¼Å©
+    private bool isOnTowerButton = false; // íƒ€ì›Œ ê±´ì„¤ ëˆŒë €ëŠ”ì§€ ì²´í¬
 
     public void ReadyToSpawnTower(int type)
     {
         towerType = type;
 
-        // ¹öÆ° Áßº¹ ¹æÁö
+        // ë²„íŠ¼ ì¤‘ë³µ ë°©ì§€
         if (isOnTowerButton) return;
         
-        // Å¸¿ö °Ç¼³ °¡´É ¿©ºÎ È®ÀÎ
-        // 1. Å¸¿ö °Ç¼³ ÇÊ¿ä °ñµå ºÎÁ·
+        // íƒ€ì›Œ ê±´ì„¤ ê°€ëŠ¥ ì—¬ë¶€ í™•ì¸
+        // 1. íƒ€ì›Œ ê±´ì„¤ í•„ìš” ê³¨ë“œ ë¶€ì¡±
         if (towerTemplate[towerType].weapon[0].cost > playerGold.CurrentGold)
         {
-            // °ñµå ºÎÁ·
+            // ê³¨ë“œ ë¶€ì¡±
             systemTextViwer.PrintText(MESSAGE.MONEY);
             return;
         }
 
-        // ÀÓ½Ã Å¸¿ö »ı¼º
+        // ì„ì‹œ íƒ€ì›Œ ìƒì„±
         followTowerClone = Instantiate(towerTemplate[towerType].followerTowerPrefab);
         followTowerClone.GetComponent<ObjectFollowMousePostion>().Setup(objectDetector);
 
-        // Å¸¿ö °Ç¼³ ¹öÆ° ¼³Á¤
+        // íƒ€ì›Œ ê±´ì„¤ ë²„íŠ¼ ì„¤ì •
         isOnTowerButton = true;
 
-        // Å¸¿ö °Ç¼³ Ãë¼Ò
+        // íƒ€ì›Œ ê±´ì„¤ ì·¨ì†Œ
         StartCoroutine(nameof(OnTowerCancelProcess));
 
     }
@@ -57,13 +57,13 @@ public class TowerSpawner : MonoBehaviour
     public void TrySpawnTower(Transform tileTransform)
     {
 
-        // Å¸¿ö °Ç¼³ ´­·¶À» ‹š Å¸¿ö °Ç¼³
+        // íƒ€ì›Œ ê±´ì„¤ ëˆŒë €ì„ ë–„ íƒ€ì›Œ ê±´ì„¤
         if (!isOnTowerButton) return;
 
         Tile tile = tileTransform.GetComponent<Tile>();
 
-        // Å¸¿ö »ı¼º °¡´É ¿©ºÎ È®ÀÎ
-        // ÇöÀç Å¸ÀÏ¿¡ À§Ä¡¿¡ ÀÌ¹Ì Å¸¿ö°¡ °Ç¼³ µÇ¾î ÀÖÀ½
+        // íƒ€ì›Œ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€ í™•ì¸
+        // í˜„ì¬ íƒ€ì¼ì— ìœ„ì¹˜ì— ì´ë¯¸ íƒ€ì›Œê°€ ê±´ì„¤ ë˜ì–´ ìˆìŒ
         if (tile.isBuildTower)
         {
 
@@ -71,36 +71,36 @@ public class TowerSpawner : MonoBehaviour
             return;
         }
 
-        // ´Ù½Ã Å¸¿ö °Ç¼³ ¹öÆ° º¯¼ö ¼³Á¤
+        // ë‹¤ì‹œ íƒ€ì›Œ ê±´ì„¤ ë²„íŠ¼ ë³€ìˆ˜ ì„¤ì •
         isOnTowerButton = false;
 
-        // Å¸¿ö°¡ »ı¼ºµÇ¾î ÀÖÀ½À¸·Î º¯°æ
+        // íƒ€ì›Œê°€ ìƒì„±ë˜ì–´ ìˆìŒìœ¼ë¡œ ë³€ê²½
         tile.isBuildTower = true;
 
-        // Å¸¿ö °Ç¼³¿¡ ÇÊ¿äÇÑ °ñµå °¨¼Ò
+        // íƒ€ì›Œ ê±´ì„¤ì— í•„ìš”í•œ ê³¨ë“œ ê°ì†Œ
         playerGold.CurrentGold -= towerTemplate[towerType].weapon[0].cost;
 
-        // ¼±ÅÃÇÑ Å¸ÀÏÀÇ À§Ä¡¿¡ Å¸¿ö °Ç¼³
+        // ì„ íƒí•œ íƒ€ì¼ì˜ ìœ„ì¹˜ì— íƒ€ì›Œ ê±´ì„¤
         Vector3 position = tileTransform.position + Vector3.back;
 
-        // ¼±ÅÃÇÑ Å¸ÀÏÀÇ À§Ä¡¿¡ Å¸¿ö »ı¼º
+        // ì„ íƒí•œ íƒ€ì¼ì˜ ìœ„ì¹˜ì— íƒ€ì›Œ ìƒì„±
        var clone = Instantiate(towerTemplate[towerType].towerPrefab, position, Quaternion.identity);
 
-        // Å¸¿ö ¹«±â¿¡ enemySpanwer Á¤º¸ Àü´Ş
+        // íƒ€ì›Œ ë¬´ê¸°ì— enemySpanwer ì •ë³´ ì „ë‹¬
         clone.GetComponent<TowerWeapon>().Setup(this, enemySpanwer, playerGold, tile);
 
-        // °Ç¼³ È¿°úÀ½ (¹öÇÁ Å¸¿ö´Â ¹öÇÁ È¿°úÀ½ Ãß°¡)
+        // ê±´ì„¤ íš¨ê³¼ìŒ (ë²„í”„ íƒ€ì›ŒëŠ” ë²„í”„ íš¨ê³¼ìŒ ì¶”ê°€)
         AudioManager.Play(SFX.Build);
         if (clone.GetComponent<TowerWeapon>().WeaponType == WeaponType.Buff) AudioManager.Play(SFX.Buff);
 
-        // »õ·Î ¹èÄ¡µÇ´Â Å¸¿ö°¡ ¹öÇÁ Å¸¿ö ÁÖº¯¿¡ ¹èÄ¡µÉ °æ¿ì
-        // ¹öÇÁ È¿°ú¸¦ ¹ŞÀ» ¼ö ÀÖµµ·Ï È¿°ú °»½Å
+        // ìƒˆë¡œ ë°°ì¹˜ë˜ëŠ” íƒ€ì›Œê°€ ë²„í”„ íƒ€ì›Œ ì£¼ë³€ì— ë°°ì¹˜ë  ê²½ìš°
+        // ë²„í”„ íš¨ê³¼ë¥¼ ë°›ì„ ìˆ˜ ìˆë„ë¡ íš¨ê³¼ ê°±ì‹ 
         OnBuffAllBuffTowers();
 
-        // ÀÓ½Ã Å¸¿ö »èÁ¦
+        // ì„ì‹œ íƒ€ì›Œ ì‚­ì œ
         Destroy(followTowerClone);
 
-        // Å¸¿ö °Ç¼³ Ãë¼Ò ¸Ş¼Òµå ÁßÁö
+        // íƒ€ì›Œ ê±´ì„¤ ì·¨ì†Œ ë©”ì†Œë“œ ì¤‘ì§€
         StopCoroutine(nameof(OnTowerCancelProcess));
     }
 
@@ -108,7 +108,7 @@ public class TowerSpawner : MonoBehaviour
     {
         while (true)
         {
-            // ESC ¶Ç´Â ¸¶¿ì½º ¿À¸¥ÂÊ ¹öÆ° ´­·¶À» ‹š Ãë¼Ò
+            // ESC ë˜ëŠ” ë§ˆìš°ìŠ¤ ì˜¤ë¥¸ìª½ ë²„íŠ¼ ëˆŒë €ì„ ë–„ ì·¨ì†Œ
             if(Keyboard.current.escapeKey.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
             {
                 isOnTowerButton = false;
@@ -141,17 +141,17 @@ public class TowerSpawner : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
 
-        // ÇöÀç ¸Ê¿¡ ¹èÄ¡µÈ "Tower" ÅÂ±× ¿ÀºêÁ§Æ® °Ë»ö
+        // í˜„ì¬ ë§µì— ë°°ì¹˜ëœ "Tower" íƒœê·¸ ì˜¤ë¸Œì íŠ¸ ê²€ìƒ‰
         GameObject[] towers = GameObject.FindGameObjectsWithTag("Tower");
 
-        // Å¸¿ö¿¡ Àû¿ëµÇ¾î ÀÖ´Â ¹öÇÁ ÃÊ±âÈ­
+        // íƒ€ì›Œì— ì ìš©ë˜ì–´ ìˆëŠ” ë²„í”„ ì´ˆê¸°í™”
         for(int i = 0; i < towers.Length; ++i)
         {
             towers[i].GetComponent<TowerWeapon>().BuffLevel = 0;
             towers[i].GetComponent<TowerWeapon>().AddedDamage = 0;
         }
 
-        // ¹öÇÁ ´Ù½Ã Àû¿ë
+        // ë²„í”„ ë‹¤ì‹œ ì ìš©
         OnBuffAllBuffTowers();
     }
 }

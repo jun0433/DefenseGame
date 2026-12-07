@@ -3,20 +3,20 @@ using UnityEngine;
 [CreateAssetMenu]
 public class TowerTemplateSO : ScriptableObject
 {
-    public GameObject towerPrefab;  // Å¸¿ö »ı¼º ÇÁ¸®ÆÕ
-    public GameObject followerTowerPrefab;  // ¸¶¿ì½º ÃßÀû ÀÓ½Ã Å¸¿ö ÇÁ¸®ÆÕ
-    public Weapon[] weapon; // ·¹º§º° Å¸¿ö Á¤º¸
+    public GameObject towerPrefab;  // íƒ€ì›Œ ìƒì„± í”„ë¦¬íŒ¹
+    public GameObject followerTowerPrefab;  // ë§ˆìš°ìŠ¤ ì¶”ì  ì„ì‹œ íƒ€ì›Œ í”„ë¦¬íŒ¹
+    public Weapon[] weapon; // ë ˆë²¨ë³„ íƒ€ì›Œ ì •ë³´
 
     [System.Serializable]
     public struct Weapon
     {
-        public Sprite sprite;   // Å¸¿ö ÀÌ¹ÌÁö
-        public float damage;    // °ø°İ·Â
-        public float slow;      // °¨¼Ó
-        public float buff;      // ¹öÇÁ
-        public float rate;      // °ø°İ ¼Óµµ
-        public float range;     // °ø°İ ¹üÀ§
-        public int cost;        // °Ç¼³ ºñ¿ë
-        public int sell;        // ÆÇ¸Å ºñ¿ë
+        public Sprite sprite;   // íƒ€ì›Œ ì´ë¯¸ì§€
+        public float damage;    // ê³µê²©ë ¥
+        public float slow;      // ê°ì†
+        public float buff;      // ë²„í”„
+        public float rate;      // ê³µê²© ì†ë„
+        public float range;     // ê³µê²© ë²”ìœ„
+        public int cost;        // ê±´ì„¤ ë¹„ìš©
+        public int sell;        // íŒë§¤ ë¹„ìš©
     }
 }

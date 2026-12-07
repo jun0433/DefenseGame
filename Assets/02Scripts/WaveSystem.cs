@@ -3,26 +3,26 @@ using UnityEngine;
 public class WaveSystem : MonoBehaviour
 {
     [SerializeField]
-    private Wave[] waves;       // ÇöÀç ½ºÅ×ÀÌÁöÀÇ ¸ğµç ¿şÀÌºê Á¤º¸
+    private Wave[] waves;       // í˜„ì¬ ìŠ¤í…Œì´ì§€ì˜ ëª¨ë“  ì›¨ì´ë¸Œ ì •ë³´
 
     [SerializeField]
     private EnemySpawner enemySpawner;
 
-    private int currentWaveIndex = -1;  // ÇöÀç ¿şÀÌºê ÀÎµ¦½º
+    private int currentWaveIndex = -1;  // í˜„ì¬ ì›¨ì´ë¸Œ ì¸ë±ìŠ¤
 
-    // ¿şÀÌºê Á¤º¸ Ãâ·Â
+    // ì›¨ì´ë¸Œ ì •ë³´ ì¶œë ¥
     public int CurrnetWave => currentWaveIndex + 1;
     public int MaxWave => waves.Length;
-    public Wave[] Waves => waves;   // UI: ´ÙÀ½ ¿şÀÌºê ¹Ì¸®º¸±â¿ë
+    public Wave[] Waves => waves;   // UI: ë‹¤ìŒ ì›¨ì´ë¸Œ ë¯¸ë¦¬ë³´ê¸°ìš©
 
     public void StartWave()
     {
-        // ÇöÀç ÀûÀÌ ¾ø°í, Wave°¡ ³²¾ÆÀÖÀ¸¸é
+        // í˜„ì¬ ì ì´ ì—†ê³ , Waveê°€ ë‚¨ì•„ìˆìœ¼ë©´
         if(enemySpawner.EnemyList.Count == 0 && currentWaveIndex < waves.Length - 1)
         {
-            // ÀÎµ¦½ºÀÇ ½ÃÀÛÀÌ -1ÀÌ±â ‹š¹®¿¡ ¿şÀÌºê ÀÎµ¦½º Áõ°¡¸¦ Á¦ÀÏ ¸ÕÀú
+            // ì¸ë±ìŠ¤ì˜ ì‹œì‘ì´ -1ì´ê¸° ë–„ë¬¸ì— ì›¨ì´ë¸Œ ì¸ë±ìŠ¤ ì¦ê°€ë¥¼ ì œì¼ ë¨¼ì €
             currentWaveIndex++;
-            // EnemySpawnerÀÇ StartWave() ¸Ş¼Òµå È£Ãâ, ¸Å°³º¯¼ö·Î ÇöÀç ¿şÀÌºê Á¦°ø
+            // EnemySpawnerì˜ StartWave() ë©”ì†Œë“œ í˜¸ì¶œ, ë§¤ê°œë³€ìˆ˜ë¡œ í˜„ì¬ ì›¨ì´ë¸Œ ì œê³µ
             enemySpawner.StartWave(waves[currentWaveIndex]);
             AudioManager.Play(SFX.WaveStart);
         }
@@ -33,8 +33,8 @@ public class WaveSystem : MonoBehaviour
 [System.Serializable]
 public struct Wave
 {
-    public float spawnTime;     // ÇöÀç ¿şÀÌºê Àû »ı¼º ÁÖ±â
-    public int maxEnemyCount;   // ÇöÀç ¿şÀÌºê Àû µîÀå ¼ıÀÚ
-    public GameObject[] enemyPrefabs;   // ÇöÀç ¿şÀÌºê Àû µîÀå Á¾·ù
+    public float spawnTime;     // í˜„ì¬ ì›¨ì´ë¸Œ ì  ìƒì„± ì£¼ê¸°
+    public int maxEnemyCount;   // í˜„ì¬ ì›¨ì´ë¸Œ ì  ë“±ì¥ ìˆ«ì
+    public GameObject[] enemyPrefabs;   // í˜„ì¬ ì›¨ì´ë¸Œ ì  ë“±ì¥ ì¢…ë¥˜
 
 }

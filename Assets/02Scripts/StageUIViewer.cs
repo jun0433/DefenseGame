@@ -4,22 +4,22 @@ using TMPro;
 public class StageUIViewer : MonoBehaviour
 {
     [SerializeField]
-    private TextMeshProUGUI textPlayerHP;   // ÇÃ·¹ÀÌ¾î Ã¼·Â UI
+    private TextMeshProUGUI textPlayerHP;   // í”Œë ˆì´ì–´ ì²´ë ¥ UI
     [SerializeField]
-    private TextMeshProUGUI textPlayerGold;   // ÇÃ·¹ÀÌ¾î Gold UI
+    private TextMeshProUGUI textPlayerGold;   // í”Œë ˆì´ì–´ Gold UI
     [SerializeField]
-    private TextMeshProUGUI textWave;       // ÇöÀç ¿şÀÌºê
+    private TextMeshProUGUI textWave;       // í˜„ì¬ ì›¨ì´ë¸Œ
     [SerializeField]
-    private TextMeshProUGUI textEnemyCount; // Àû ¼ıÀÚ
+    private TextMeshProUGUI textEnemyCount; // ì  ìˆ«ì
 
     [SerializeField]
-    private PlayerHP playerHP;  // ÇÃ·¹ÀÌ¾î Ã¼·Â Á¤º¸
+    private PlayerHP playerHP;  // í”Œë ˆì´ì–´ ì²´ë ¥ ì •ë³´
     [SerializeField]
-    private PlayerGold playerGold;  // ÇÃ·¹ÀÌ¾î °ñµå Á¤º¸
+    private PlayerGold playerGold;  // í”Œë ˆì´ì–´ ê³¨ë“œ ì •ë³´
     [SerializeField]
-    private WaveSystem waveSystem;  // ¿şÀÌºê Á¤º¸
+    private WaveSystem waveSystem;  // ì›¨ì´ë¸Œ ì •ë³´
     [SerializeField]
-    private EnemySpawner enemySpawner;  // Àû Á¤º¸
+    private EnemySpawner enemySpawner;  // ì  ì •ë³´
 
 
     private void Update()

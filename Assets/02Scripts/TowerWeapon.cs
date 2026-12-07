@@ -10,35 +10,35 @@ public class TowerWeapon : MonoBehaviour
 {
     [Header("Commons")]
     [SerializeField]
-    private TowerTemplateSO towerTemplate;  // Å¸¿ö Á¤º¸
+    private TowerTemplateSO towerTemplate;  // íƒ€ì›Œ ì •ë³´
     [SerializeField]
-    private Transform spawnPoint;   // ¹ß»çÃ¼ »ı¼º À§Ä¡
+    private Transform spawnPoint;   // ë°œì‚¬ì²´ ìƒì„± ìœ„ì¹˜
     [SerializeField]
-    private WeaponType weaponType;  // ¹«±â ¼Ó¼º ¼³Á¤
+    private WeaponType weaponType;  // ë¬´ê¸° ì†ì„± ì„¤ì •
 
     [Header("Cannon")]
     [SerializeField]
-    private GameObject projectilePrefab; // ¹ß»çÃ¼ ÇÁ¸®ÆÕ
+    private GameObject projectilePrefab; // ë°œì‚¬ì²´ í”„ë¦¬íŒ¹
 
     [Header("Laser")]
     [SerializeField]
-    private LineRenderer lineRenderer;  // ·¹ÀÌÀú ¼±
+    private LineRenderer lineRenderer;  // ë ˆì´ì € ì„ 
     [SerializeField]
-    private Transform hitEffect;    // ÇÇ°İ È¿°ú
+    private Transform hitEffect;    // í”¼ê²© íš¨ê³¼
     [SerializeField]
-    private LayerMask targetLayer;  // ±¤¼± Ãæµ¹ ·¹ÀÌ¾î ¼³Á¤
+    private LayerMask targetLayer;  // ê´‘ì„  ì¶©ëŒ ë ˆì´ì–´ ì„¤ì •
 
-    private TowerSpawner towerSpawner;   // ¹öÇÁ ¸Ş¼Òµå È£Ãâ¿ë
-    private EnemySpawner enemySpawner;  // °ÔÀÓ¿¡ Á¸ÀçÇÏ´Â Àû Á¤º¸ È¹µæ¿ë
-    private SpriteRenderer spriteRenderer;  // Å¸¿ö ¿ÀºêÁ§Æ® ÀÌ¹ÌÁö º¯°Ü¿ë¤·
-    private PlayerGold playerGold;  // ÇÃ·¹ÀÌ¾î °ñµå Á¤º¸
-    private Transform attackTarget = null;  // °ø°İ ´ë»ó
-    private Tile ownerTile; // ÇöÀç Å¸ÀÏ ¹èÄ¡ »óÅÂ
-    private WeaponState weaponState;    //Å¸¿ö ¹«±âÀÇ »óÅÂ
-    private int level;  // Å¸¿ö ·¹º§
-    private float addedDamage;  // ¹öÇÁ Ãß°¡ µ¥¹ÌÁö
-    private int buffLevel;  // ¹öÇÁ Àû¿ë ·¹º§
-    private AudioSource laserAudio;  // ·¹ÀÌÀú Áö¼ÓÀ½
+    private TowerSpawner towerSpawner;   // ë²„í”„ ë©”ì†Œë“œ í˜¸ì¶œìš©
+    private EnemySpawner enemySpawner;  // ê²Œì„ì— ì¡´ì¬í•˜ëŠ” ì  ì •ë³´ íšë“ìš©
+    private SpriteRenderer spriteRenderer;  // íƒ€ì›Œ ì˜¤ë¸Œì íŠ¸ ì´ë¯¸ì§€ ë³€ê²¨ìš©ã…‡
+    private PlayerGold playerGold;  // í”Œë ˆì´ì–´ ê³¨ë“œ ì •ë³´
+    private Transform attackTarget = null;  // ê³µê²© ëŒ€ìƒ
+    private Tile ownerTile; // í˜„ì¬ íƒ€ì¼ ë°°ì¹˜ ìƒíƒœ
+    private WeaponState weaponState;    //íƒ€ì›Œ ë¬´ê¸°ì˜ ìƒíƒœ
+    private int level;  // íƒ€ì›Œ ë ˆë²¨
+    private float addedDamage;  // ë²„í”„ ì¶”ê°€ ë°ë¯¸ì§€
+    private int buffLevel;  // ë²„í”„ ì ìš© ë ˆë²¨
+    private AudioSource laserAudio;  // ë ˆì´ì € ì§€ì†ìŒ
 
     public Sprite TowerSprite => towerTemplate.weapon[level].sprite;
     public float Damage => towerTemplate.weapon[level].damage;
@@ -74,15 +74,15 @@ public class TowerWeapon : MonoBehaviour
 
         if (weaponType == WeaponType.Laser)
         {
-            // ·¹ÀÌÀú Áö¼ÓÀ½ (Å¸¿ö¿¡ ºÙ¾î¼­ °°ÀÌ »èÁ¦µÊ)
+            // ë ˆì´ì € ì§€ì†ìŒ (íƒ€ì›Œì— ë¶™ì–´ì„œ ê°™ì´ ì‚­ì œë¨)
             laserAudio = AudioManager.CreateLaserLoopSource(gameObject);
             DisableLaser();
         }
 
-        // Å¸¿ö°¡ °ø°İÇüÀÏ¶§
+        // íƒ€ì›Œê°€ ê³µê²©í˜•ì¼ë•Œ
         if (weaponType == WeaponType.Cannon || weaponType == WeaponType.Laser)
         {
-            // Ã¹ »óÅÂ´Â ¸ñÇ¥¸¦ Å½»öÇÏ´Â SearchClosetTargetÀ¸·Î ¼³Á¤
+            // ì²« ìƒíƒœëŠ” ëª©í‘œë¥¼ íƒìƒ‰í•˜ëŠ” SearchClosetTargetìœ¼ë¡œ ì„¤ì •
             ChangeState(WeaponState.SearchClosetTarget);
         }
 
@@ -91,13 +91,13 @@ public class TowerWeapon : MonoBehaviour
 
     public void ChangeState(WeaponState newState)
     {
-        // ÀÌÀü¿¡ Àç»ıÁßÀÌ´ø »óÅÂ Á¾·á
+        // ì´ì „ì— ì¬ìƒì¤‘ì´ë˜ ìƒíƒœ ì¢…ë£Œ
         StopCoroutine(weaponState.ToString());
 
-        // »óÅÂ º¯°æ
+        // ìƒíƒœ ë³€ê²½
         weaponState = newState;
 
-        // »õ·Î¿î »óÅÂ Àç»ı
+        // ìƒˆë¡œìš´ ìƒíƒœ ì¬ìƒ
         StartCoroutine(weaponState.ToString());
     }
 
@@ -111,14 +111,14 @@ public class TowerWeapon : MonoBehaviour
 
     private void RotateToTarget()
     {
-        // ¿øÁ¡À¸·ÎºÎÅÍÀÇ °Å¸®¿Í ¼öÆòÃàÀ¸·ÎºÎÅÍÀÇ °¢µµ¸¦ ÀÌ¿ëÇØ À§Ä¡¸¦ ±¸ÇÏ´Â ±Ø ÁÂÇ¥°è ÀÌ¿ë
-        // °¢µµ = acrtan(y/x)
-        // x,y º¯À§°ª ±¸ÇÏ±â
+        // ì›ì ìœ¼ë¡œë¶€í„°ì˜ ê±°ë¦¬ì™€ ìˆ˜í‰ì¶•ìœ¼ë¡œë¶€í„°ì˜ ê°ë„ë¥¼ ì´ìš©í•´ ìœ„ì¹˜ë¥¼ êµ¬í•˜ëŠ” ê·¹ ì¢Œí‘œê³„ ì´ìš©
+        // ê°ë„ = acrtan(y/x)
+        // x,y ë³€ìœ„ê°’ êµ¬í•˜ê¸°
         float dx = attackTarget.position.x - transform.position.x;
         float dy = attackTarget.position.y - transform.position.y;
 
-        // x,y º¯À§°ªÀ» ¹ÙÅÁÀ¸·Î °¢µµ ±¸ÇÏ±â
-        // °¢µµ°¡ radian ´ÜÀ§ÀÌ±â ¶§¹®¿¡ Mathf.Rad2Deg¸¦ °öÇØ µµ ´ÜÀ§¸¦ ±¸ÇÔ
+        // x,y ë³€ìœ„ê°’ì„ ë°”íƒ•ìœ¼ë¡œ ê°ë„ êµ¬í•˜ê¸°
+        // ê°ë„ê°€ radian ë‹¨ìœ„ì´ê¸° ë•Œë¬¸ì— Mathf.Rad2Degë¥¼ ê³±í•´ ë„ ë‹¨ìœ„ë¥¼ êµ¬í•¨
         float degree = Mathf.Atan2(dy, dx) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, degree);
     }
@@ -128,7 +128,7 @@ public class TowerWeapon : MonoBehaviour
         while (true)
         {
 
-            // ÇöÀç Å¸¿ö¿¡ °¡Àå °¡±îÀÌ ÀÖ´Â Àû Å½»ö
+            // í˜„ì¬ íƒ€ì›Œì— ê°€ì¥ ê°€ê¹Œì´ ìˆëŠ” ì  íƒìƒ‰
             attackTarget = FindClosetTarget();
 
             if (attackTarget != null)
@@ -152,37 +152,37 @@ public class TowerWeapon : MonoBehaviour
     {
         while (true)
         {
-            // Àû °ø°İ °¡´É È®ÀÎ
+            // ì  ê³µê²© ê°€ëŠ¥ í™•ì¸
             if (IsPossibleToAttackTarget() == false)
             {
                 ChangeState(WeaponState.SearchClosetTarget);
                 break;
             }
-            // 3. attackRate ½Ã°£¸¸Å­ ´ë±â
+            // 3. attackRate ì‹œê°„ë§Œí¼ ëŒ€ê¸°
             yield return new WaitForSeconds(towerTemplate.weapon[level].rate);
 
-            // 4. °ø°İ (¹ß»çÃ¼ »ı¼º)
+            // 4. ê³µê²© (ë°œì‚¬ì²´ ìƒì„±)
             SpawnProjectile();
         }
     }
 
     private IEnumerator TryAttackLaser()
     {
-        // ·¹ÀÌÀú, ·¹ÀÌÀú ÇÇ°İ È¿°ú È°¼ºÈ­
+        // ë ˆì´ì €, ë ˆì´ì € í”¼ê²© íš¨ê³¼ í™œì„±í™”
         EnableLaser();
 
         while (true)
         {
-            // °ø°İ °¡´É È®ÀÎ
+            // ê³µê²© ê°€ëŠ¥ í™•ì¸
             if (IsPossibleToAttackTarget() == false)
             {
-                // ·¹ÀÌÀú, ·¹ÀÌÀú ÇÇ°İ È¿°ú ºñÈ°¼ºÈ­
+                // ë ˆì´ì €, ë ˆì´ì € í”¼ê²© íš¨ê³¼ ë¹„í™œì„±í™”
                 DisableLaser();
                 ChangeState(WeaponState.SearchClosetTarget);
                 break;
             }
 
-            // ·¹ÀÌÀú °ø°İ
+            // ë ˆì´ì € ê³µê²©
 
             SpawnLaser();
 
@@ -194,9 +194,9 @@ public class TowerWeapon : MonoBehaviour
     private void SpawnProjectile()
     {
         var clone = Instantiate(projectilePrefab, spawnPoint.position, Quaternion.identity);
-        // °ø°İ·Â = Å¸¿ö ±âº» °ø°İ·Â + ¹öÇÁ Ãß°¡ °ø°İ·Â
+        // ê³µê²©ë ¥ = íƒ€ì›Œ ê¸°ë³¸ ê³µê²©ë ¥ + ë²„í”„ ì¶”ê°€ ê³µê²©ë ¥
         float damage = towerTemplate.weapon[level].damage + addedDamage;
-        // »ı¼±µÈ ¹ß»çÃ¼¿¡°Ô °ø°İ ´ë»ó(attackTarget) Àü´Ş
+        // ìƒì„ ëœ ë°œì‚¬ì²´ì—ê²Œ ê³µê²© ëŒ€ìƒ(attackTarget) ì „ë‹¬
         clone.GetComponent<Projectile>().Setup(attackTarget, damage);
 
         AudioManager.Play(SFX.CannonShoot);
@@ -204,29 +204,29 @@ public class TowerWeapon : MonoBehaviour
 
     public bool Upgrade()
     {
-        // Å¸¿ö ¾÷±×·¹ÀÌµå °¡´É È®ÀÎ
+        // íƒ€ì›Œ ì—…ê·¸ë ˆì´ë“œ ê°€ëŠ¥ í™•ì¸
         if (playerGold.CurrentGold < towerTemplate.weapon[level + 1].cost)
         {
             return false;
         }
 
-        // Å¸¿ö ·¹º§ Áõ°¡
+        // íƒ€ì›Œ ë ˆë²¨ ì¦ê°€
         level++;
-        // Å¸¿ö ¿ÜÇü º¯°æ
+        // íƒ€ì›Œ ì™¸í˜• ë³€ê²½
         spriteRenderer.sprite = TowerSprite;
-        // °ñµå »ç¿ë
+        // ê³¨ë“œ ì‚¬ìš©
         playerGold.CurrentGold -= towerTemplate.weapon[level].cost;
 
-        // ¹«±â ¼Ó¼º¿¡ µû¶ó
+        // ë¬´ê¸° ì†ì„±ì— ë”°ë¼
         if (weaponType == WeaponType.Laser)
         {
-            // ·¹º§¿¡ µû¶ó ·¹ÀÌÀú ±½±â ¼³Á¤
+            // ë ˆë²¨ì— ë”°ë¼ ë ˆì´ì € êµµê¸° ì„¤ì •
             lineRenderer.startWidth = 0.15f + level * 0.06f;
             lineRenderer.endWidth = 0.12f;
         }
 
-        // Å¸¿ö ¾÷±×·¹ÀÌµå µÉ ¶§ ¸ğµç ¹öÇÁ Å¸¿ö È¿°ú °»½Å
-        // ÇöÀç Å¸¿ö°¡ ¹öÇÁ Å¸¿öÀÎ °æ¿ì, ÇöÀç Å¸¿ö°¡ °ø°İ Å¸¿öÀÎ °æ¿ì
+        // íƒ€ì›Œ ì—…ê·¸ë ˆì´ë“œ ë  ë•Œ ëª¨ë“  ë²„í”„ íƒ€ì›Œ íš¨ê³¼ ê°±ì‹ 
+        // í˜„ì¬ íƒ€ì›Œê°€ ë²„í”„ íƒ€ì›Œì¸ ê²½ìš°, í˜„ì¬ íƒ€ì›Œê°€ ê³µê²© íƒ€ì›Œì¸ ê²½ìš°
         towerSpawner.OnBuffAllBuffTowers();
 
         AudioManager.Play(SFX.Upgrade);
@@ -239,38 +239,38 @@ public class TowerWeapon : MonoBehaviour
     {
         playerGold.CurrentGold += towerTemplate.weapon[level].sell;
         AudioManager.Play(SFX.Sell);
-        // ÇöÅÂ Å¸ÀÏ¿¡ ´Ù½Ã °Ç¼³ °¡´ÉÇÏµµ·Ï ¼³Á¤
+        // í˜„íƒœ íƒ€ì¼ì— ë‹¤ì‹œ ê±´ì„¤ ê°€ëŠ¥í•˜ë„ë¡ ì„¤ì •
         ownerTile.isBuildTower = false;
-        // Å¸¿ö ÆÄ±«
+        // íƒ€ì›Œ íŒŒê´´
         Destroy(gameObject);
 
-        // ÇöÀç Å¸¿ö ÆÄ±«·Î ¸ğµç Å¸¿ö ¹öÇÁ Àç¼³Á¤
+        // í˜„ì¬ íƒ€ì›Œ íŒŒê´´ë¡œ ëª¨ë“  íƒ€ì›Œ ë²„í”„ ì¬ì„¤ì •
         towerSpawner.ResetBuff();
     }
 
     public void OnBuffAroundTwoer()
     {
-        // ÇöÀç ¸Ê¿¡ ¹èÄ¡µÈ "Tower" ÅÂ±×¸¦ °¡Áø ¿ÀºêÁ§Æ® Å½»ö
-        // ÃßÈÄ Find -> List, DictÀ¸·Î º¯°æ ÇÊ¿ä
+        // í˜„ì¬ ë§µì— ë°°ì¹˜ëœ "Tower" íƒœê·¸ë¥¼ ê°€ì§„ ì˜¤ë¸Œì íŠ¸ íƒìƒ‰
+        // ì¶”í›„ Find -> List, Dictìœ¼ë¡œ ë³€ê²½ í•„ìš”
         GameObject[] towers = GameObject.FindGameObjectsWithTag("Tower");
 
         for(int i = 0; i < towers.Length; ++i)
         {
             TowerWeapon weapon = towers[i].GetComponent<TowerWeapon>();
 
-            // ¹öÇÁ ¹Ş°í ÀÖ´ÂÁö È®ÀÎ(´õ ³ôÀº ¹öÇÁ¸é ÆĞ½º)
+            // ë²„í”„ ë°›ê³  ìˆëŠ”ì§€ í™•ì¸(ë” ë†’ì€ ë²„í”„ë©´ íŒ¨ìŠ¤)
             if (weapon.BuffLevel > Level) continue;
 
 
-            // ¹öÇÁ Å¸¿ö ¹üÀ§¿¡ ´Ù¸¥ Å¸¿ö È®ÀÎ
+            // ë²„í”„ íƒ€ì›Œ ë²”ìœ„ì— ë‹¤ë¥¸ íƒ€ì›Œ í™•ì¸
             if(Vector3.Distance(weapon.transform.position, transform.position) <= towerTemplate.weapon[level].range)
             {
-                // °ø°İ °¡´É Å¸¿ö
+                // ê³µê²© ê°€ëŠ¥ íƒ€ì›Œ
                 if(weapon.weaponType == WeaponType.Cannon || weapon.WeaponType == WeaponType.Laser)
                 {
                     weapon.AddedDamage = weapon.Damage * (towerTemplate.weapon[level].buff);
                     Debug.Log($"{weapon.addedDamage} = {weapon.Damage} * {towerTemplate.weapon[level].buff}");
-                    // ¹öÇÁ ·¹º§ ¼³Á¤
+                    // ë²„í”„ ë ˆë²¨ ì„¤ì •
                     weapon.BuffLevel = Level;
                 }
             }
@@ -279,15 +279,15 @@ public class TowerWeapon : MonoBehaviour
 
     private Transform FindClosetTarget()
     {
-        // Á¦ÀÏ °¡±îÀÌ ÀÖ´Â ÀûÀ» Ã£±â À§ÇØ ÃÖÃÊ °Å¸®¸¦ ÃÖ´ëÇÑ Å©°Ô ¼³Á¤
+        // ì œì¼ ê°€ê¹Œì´ ìˆëŠ” ì ì„ ì°¾ê¸° ìœ„í•´ ìµœì´ˆ ê±°ë¦¬ë¥¼ ìµœëŒ€í•œ í¬ê²Œ ì„¤ì •
         float closetDistSqr = Mathf.Infinity;
 
-        // EnemySpanwerÀÇ EnemyList¿¡ ÀÖ´Â ÇöÀç ¸Ê¿¡ Á¸ÀçÇÏ´Â ¸ğµç Àû °Ë»ç
+        // EnemySpanwerì˜ EnemyListì— ìˆëŠ” í˜„ì¬ ë§µì— ì¡´ì¬í•˜ëŠ” ëª¨ë“  ì  ê²€ì‚¬
         for (int i = 0; i < enemySpawner.EnemyList.Count; i++)
         {
             float distance = Vector3.Distance(enemySpawner.EnemyList[i].transform.position, transform.position);
 
-            // ÇöÀç °Ë»çÁßÀÎ Àû°ú °Å¸®°¡ °ø°İ ¹üÀ§ ³»¿¡ ÀÖ°í, ÇöÀç±îÁö °Ë»çÇÑ Àûº¸´Ù °Å¸®°¡ °¡±î¿ì¸é
+            // í˜„ì¬ ê²€ì‚¬ì¤‘ì¸ ì ê³¼ ê±°ë¦¬ê°€ ê³µê²© ë²”ìœ„ ë‚´ì— ìˆê³ , í˜„ì¬ê¹Œì§€ ê²€ì‚¬í•œ ì ë³´ë‹¤ ê±°ë¦¬ê°€ ê°€ê¹Œìš°ë©´
             if (distance <= towerTemplate.weapon[level].range && distance <= closetDistSqr)
             {
                 closetDistSqr = distance;
@@ -300,13 +300,13 @@ public class TowerWeapon : MonoBehaviour
 
     private bool IsPossibleToAttackTarget()
     {
-        // 1. targetÀÌ ÀÖ´ÂÁö °Ë»ç (´Ù¸¥ ¹ß»çÃ¼¿¡ ÀÇÇØ Á¦°Å, Goal ÁöÁ¡±îÁö ÀÌµ¿ÇØ »èÁ¦ µî)
+        // 1. targetì´ ìˆëŠ”ì§€ ê²€ì‚¬ (ë‹¤ë¥¸ ë°œì‚¬ì²´ì— ì˜í•´ ì œê±°, Goal ì§€ì ê¹Œì§€ ì´ë™í•´ ì‚­ì œ ë“±)
         if (attackTarget == null)
         {
             return false;
         }
 
-        // 2. targetÀÌ °ø°İ ¹üÀ§ ¾È¿¡ ÀÖ´ÂÁö °Ë»ç (¹üÀ§¸¦ ¹ş¾î³ª¸é »õ·Î¿î Àû Å½»ö)
+        // 2. targetì´ ê³µê²© ë²”ìœ„ ì•ˆì— ìˆëŠ”ì§€ ê²€ì‚¬ (ë²”ìœ„ë¥¼ ë²—ì–´ë‚˜ë©´ ìƒˆë¡œìš´ ì  íƒìƒ‰)
         float distance = Vector3.Distance(attackTarget.position, transform.position);
         if (distance > towerTemplate.weapon[level].range)
         {
@@ -339,25 +339,25 @@ public class TowerWeapon : MonoBehaviour
     private void SpawnLaser()
     {
         Vector3 direction = (attackTarget.position - spawnPoint.position).normalized;
-        // ·¹ÀÌÀú °üÅëµÇ°Ô ¼³Á¤
+        // ë ˆì´ì € ê´€í†µë˜ê²Œ ì„¤ì •
         var hit = Physics2D.RaycastAll(spawnPoint.position, direction, towerTemplate.weapon[level].range, targetLayer);
 
-        // °°Àº ¹æÇâÀ¸·Î ¿©·¯ °³ÀÇ ±¤¼±À» ½÷¼­ ÇöÀç target°ú µ¿ÀÏÇÑ ¿ÀºêÁ§Æ® °ËÃâ
+        // ê°™ì€ ë°©í–¥ìœ¼ë¡œ ì—¬ëŸ¬ ê°œì˜ ê´‘ì„ ì„ ì´ì„œ í˜„ì¬ targetê³¼ ë™ì¼í•œ ì˜¤ë¸Œì íŠ¸ ê²€ì¶œ
         for (int i = 0; i < hit.Length; ++i)
         {
             if (hit[i].transform == attackTarget)
             {
-                // ±¤¼±ÀÇ ½ÃÀÛ, ¸ñÇ¥ ÁöÁ¡
+                // ê´‘ì„ ì˜ ì‹œì‘, ëª©í‘œ ì§€ì 
                 lineRenderer.SetPosition(0, spawnPoint.position);
                 lineRenderer.SetPosition(1, new Vector3(hit[i].point.x, hit[i].point.y, 0) + Vector3.back);
 
-                // ÇÇ°İ È¿°ú À§Ä¡ ¼³Á¤
+                // í”¼ê²© íš¨ê³¼ ìœ„ì¹˜ ì„¤ì •
                 hitEffect.position = hit[i].point;
 
-                // °ø°İ·Â = Å¸¿ö ±âº» °ø°İ·Â + ¹öÇÁ Ãß°¡ °ø°İ·Â
+                // ê³µê²©ë ¥ = íƒ€ì›Œ ê¸°ë³¸ ê³µê²©ë ¥ + ë²„í”„ ì¶”ê°€ ê³µê²©ë ¥
                 float damage = towerTemplate.weapon[level].damage + addedDamage;
 
-                // Àû Ã¼·Â °¨¼Ò(ÃÊ´ç dmg¸¸Å­)
+                // ì  ì²´ë ¥ ê°ì†Œ(ì´ˆë‹¹ dmgë§Œí¼)
                 attackTarget.GetComponent<EnemyHP>().TakeDamage(damage * Time.deltaTime);
             }
         }

@@ -29,7 +29,7 @@ public class UIPopupTower : MonoBehaviour
     private SystemTextViwer systemTextViewer;
 
     [SerializeField]
-    private float iconScale = 1f;   // Å¸¿ö ÀÌ¹ÌÁö Å©±â ¹èÀ² (UI ·¹ÀÌ¾Æ¿ô¿ë)
+    private float iconScale = 1f;   // íƒ€ì›Œ ì´ë¯¸ì§€ í¬ê¸° ë°°ìœ¨ (UI ë ˆì´ì•„ì›ƒìš©)
 
     private TowerWeapon currentTower;
 
@@ -48,27 +48,27 @@ public class UIPopupTower : MonoBehaviour
 
     public void OnPopup(Transform towerWeapon)
     {
-        // Ãâ·ÂÇØ¾ßÇÏ´Â Å¸¿ö Á¤º¸¸¦ ¹Ş¾Æ¿Í¼­ ÀúÀå
+        // ì¶œë ¥í•´ì•¼í•˜ëŠ” íƒ€ì›Œ ì •ë³´ë¥¼ ë°›ì•„ì™€ì„œ ì €ì¥
         currentTower = towerWeapon.GetComponent<TowerWeapon>();
-        // Å¸¿ö Á¤º¸ °»½Å
+        // íƒ€ì›Œ ì •ë³´ ê°±ì‹ 
         UpdateTowerData();
-        // Å¸¿ö Á¤º¸ Popup On
+        // íƒ€ì›Œ ì •ë³´ Popup On
         gameObject.SetActive(true);
-        // Å¸¿ö°ø°İ ¹üÀ§ È°¼ºÈ­
+        // íƒ€ì›Œê³µê²© ë²”ìœ„ í™œì„±í™”
         towerAttackRange.OnAttackRange(currentTower.transform.position, currentTower.Range);
     }
 
     public void OffPopup()
     {
-        // Å¸¿ö Á¤º¸ Popup Off
+        // íƒ€ì›Œ ì •ë³´ Popup Off
         gameObject.SetActive(false);
-        // Å¸¿ö °ø°İ ¹üÀ§ ºñÈ°¼ºÈ­
+        // íƒ€ì›Œ ê³µê²© ë²”ìœ„ ë¹„í™œì„±í™”
         towerAttackRange.OffAttackRange();
     }
 
     private void UpdateTowerData()
     {
-        // Å¸¿ö Å¸ÀÔ¿¡ µû¶ó UI Ãâ·Â
+        // íƒ€ì›Œ íƒ€ì…ì— ë”°ë¼ UI ì¶œë ¥
         if (currentTower.WeaponType == WeaponType.Cannon || currentTower.WeaponType == WeaponType.Laser)
         {
             imageTower.rectTransform.sizeDelta = new Vector2(88, 59) * iconScale;
@@ -97,34 +97,34 @@ public class UIPopupTower : MonoBehaviour
         textUpgradeCost.text = $"{currentTower.UpgradeCost}";
         textSellCost.text = $"{currentTower.SellCost}";
 
-        // ¾÷±×·¹ÀÌµå ¹öÆ° È°¼ºÈ­
+        // ì—…ê·¸ë ˆì´ë“œ ë²„íŠ¼ í™œì„±í™”
         buttonUpgrade.interactable = currentTower.Level < currentTower.MaxLevel;
     }
 
     public void OnClickEventTowerUpgrade()
     {
-        // Å¸¿ö ¾÷±×·¹ÀÌµå ½Ãµµ
+        // íƒ€ì›Œ ì—…ê·¸ë ˆì´ë“œ ì‹œë„
         bool isSuccess = currentTower.Upgrade();
 
         if (isSuccess)
         {
-            // Å¸¿ö ¾÷±×·¹ÀÌµå °»½Å
+            // íƒ€ì›Œ ì—…ê·¸ë ˆì´ë“œ ê°±ì‹ 
             UpdateTowerData();
-            // °ø°İ ¹üÀ§ °»½Å
+            // ê³µê²© ë²”ìœ„ ê°±ì‹ 
             towerAttackRange.OnAttackRange(currentTower.transform.position, currentTower.Range);
         }
         else
         {
-            // ºñ¿ë ºÎÁ·
+            // ë¹„ìš© ë¶€ì¡±
             systemTextViewer.PrintText(MESSAGE.MONEY);
         }
     }
 
     public void OnClickEventTowerSell()
     {
-        // Å¸¿ö ÆÇ¸Å
+        // íƒ€ì›Œ íŒë§¤
         currentTower.Sell();
-        // UI ºñÈ°¼ºÈ­
+        // UI ë¹„í™œì„±í™”
         OffPopup();
     }
 }

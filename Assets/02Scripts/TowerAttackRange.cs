@@ -6,11 +6,11 @@ public class TowerAttackRange : MonoBehaviour
     {
         gameObject.SetActive(true);
 
-        // °ø°İ ¹üÀ§ Å©±â
+        // ê³µê²© ë²”ìœ„ í¬ê¸°
         float diameter = range * 2.0f;
         transform.localScale = Vector3.one * diameter;
 
-        // °ø°İ ¹üÀ§ À§Ä¡
+        // ê³µê²© ë²”ìœ„ ìœ„ì¹˜
         transform.position = position;
 
     }

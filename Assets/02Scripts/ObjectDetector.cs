@@ -32,28 +32,28 @@ public class ObjectDetector : MonoBehaviour
 
     public void OnClick(InputAction.CallbackContext context)
     {
-        // ¹öÆ° ´©¸£°Å³ª ¶¿ ‹š È£Ãâ
+        // ë²„íŠ¼ ëˆ„ë¥´ê±°ë‚˜ ë—„ ë–„ í˜¸ì¶œ
         if (!context.performed) return;
 
-        // ¹öÆ° ´­·¶À» ‹š true  ¹İÈ¯ (¶¿ ¶§ È£Ãâ X)
+        // ë²„íŠ¼ ëˆŒë €ì„ ë–„ true  ë°˜í™˜ (ë—„ ë•Œ í˜¸ì¶œ X)
         if (!context.ReadValueAsButton()) return;
 
-        // Ä«¸Ş¶ó À§Ä¡¿¡¼­ È­¸éÀÇ ÅÍÄ¡ À§Ä¡¸¦ °üÅëÇÏ´Â Raycast »ı¼º
-        // ray.origin : ±¤¼±ÀÇ ½ÃÀÛ À§Ä¡
-        // ray.direction : ±¤¼±ÀÇ ÁøÇà ¹æÇâ
+        // ì¹´ë©”ë¼ ìœ„ì¹˜ì—ì„œ í™”ë©´ì˜ í„°ì¹˜ ìœ„ì¹˜ë¥¼ ê´€í†µí•˜ëŠ” Raycast ìƒì„±
+        // ray.origin : ê´‘ì„ ì˜ ì‹œì‘ ìœ„ì¹˜
+        // ray.direction : ê´‘ì„ ì˜ ì§„í–‰ ë°©í–¥
         Ray ray = mainCamera.ScreenPointToRay(screenPoint);
 
-        // 2D ¸ğ´ÏÅÍ¸¦ ÅëÇØ 3D ¿ùµåÀÇ ¿ÀºêÁ§Æ®¸¦ ¸¶¿ì½º·Î ¼±ÅÃÇÏ´Â ¹æ¹ı
-        // ±¤¼±°ú Ãæµ¹ÇÏ´Â ¿ÀºêÁ§Æ®¸¦ °ËÃâÇØ hit¿¡ ÀúÀå
+        // 2D ëª¨ë‹ˆí„°ë¥¼ í†µí•´ 3D ì›”ë“œì˜ ì˜¤ë¸Œì íŠ¸ë¥¼ ë§ˆìš°ìŠ¤ë¡œ ì„ íƒí•˜ëŠ” ë°©ë²•
+        // ê´‘ì„ ê³¼ ì¶©ëŒí•˜ëŠ” ì˜¤ë¸Œì íŠ¸ë¥¼ ê²€ì¶œí•´ hitì— ì €ì¥
         if (Physics.Raycast(ray, out var hit, Mathf.Infinity))
         {
-            // ±¤¼±°ú Ãæµ¹ÇÑ ¿ÀºêÁ§Æ®ÀÇ ÅÂ±×°¡ Tile ÀÌ¸é
+            // ê´‘ì„ ê³¼ ì¶©ëŒí•œ ì˜¤ë¸Œì íŠ¸ì˜ íƒœê·¸ê°€ Tile ì´ë©´
             if (hit.transform.CompareTag("Tile"))
             {
-                // Å¸¿ö¸¦ »ı¼ºÇÏ´Â TrySpawnTower() È£Ãâ
+                // íƒ€ì›Œë¥¼ ìƒì„±í•˜ëŠ” TrySpawnTower() í˜¸ì¶œ
                 towerSpawner.TrySpawnTower(hit.transform);
             }
-            // Å¸¿ö¸¦ ¼±ÅÃÇÏ¸é ÇØ´ç Å¸¿ö Á¤º¸¸¦ Ãâ·ÂÇÏ´Â Å¸¿ö Popup On
+            // íƒ€ì›Œë¥¼ ì„ íƒí•˜ë©´ í•´ë‹¹ íƒ€ì›Œ ì •ë³´ë¥¼ ì¶œë ¥í•˜ëŠ” íƒ€ì›Œ Popup On
             else if (hit.transform.CompareTag("Tower"))
             {
                 uiPopupTower.OnPopup(hit.transform);

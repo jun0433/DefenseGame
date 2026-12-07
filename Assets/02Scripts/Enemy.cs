@@ -12,22 +12,22 @@ public class Enemy : MonoBehaviour
     private Transform rotator;
 
     [SerializeField]
-    private float timeOffset = 1f;  // ÀÌµ¿½Ã°£ = °Å¸® * timeOffset
+    private float timeOffset = 1f;  // ì´ë™ì‹œê°„ = ê±°ë¦¬ * timeOffset
 
     [SerializeField]
-    private int gold = 10;  // Àû »ç¸Á½Ã È¹µæ °ñµå
+    private int gold = 10;  // ì  ì‚¬ë§ì‹œ íšë“ ê³¨ë“œ
 
-    private Transform[] wayPoints;  // ÀÌµ¿ °æ·Î Á¤º¸
-    private int wayPointCount;      // ÀÌµ¿ °æ·Î °³¼ö
-    private int currentIndex = 0;   // ÇöÀç ¸ñÇ¥ÁöÁ¡ ÀÎµ¦½º
-    private EnemySpawner enemySpawner;  // ÀûÀÇ »èÁ¦¸¦ º»ÀÎÀÌ ÇÏÁö ¾Ê°í EnemySpanwer¿¡°Ô ¾Ë·Á¼­ »èÁ¦
+    private Transform[] wayPoints;  // ì´ë™ ê²½ë¡œ ì •ë³´
+    private int wayPointCount;      // ì´ë™ ê²½ë¡œ ê°œìˆ˜
+    private int currentIndex = 0;   // í˜„ì¬ ëª©í‘œì§€ì  ì¸ë±ìŠ¤
+    private EnemySpawner enemySpawner;  // ì ì˜ ì‚­ì œë¥¼ ë³¸ì¸ì´ í•˜ì§€ ì•Šê³  EnemySpanwerì—ê²Œ ì•Œë ¤ì„œ ì‚­ì œ
     private float baseTimeOffset;
 
     public Transform HUDPoint => hudPoint;
     public float TimeOffset
     {
         get => timeOffset;
-        set => timeOffset = Mathf.Min(value, 5.0f); // Å¸ÀÏ ÇÑ Ä­ ÀÌµ¿¿¡ ÃÖ´ñ°ª ¼³Á¤(5ÃÊ)
+        set => timeOffset = Mathf.Min(value, 5.0f); // íƒ€ì¼ í•œ ì¹¸ ì´ë™ì— ìµœëŒ“ê°’ ì„¤ì •(5ì´ˆ)
     }
 
     public void Setup(EnemySpawner enemySpanwer, Transform[] wayPoints)
@@ -35,17 +35,17 @@ public class Enemy : MonoBehaviour
         baseTimeOffset = timeOffset;
         this.enemySpawner = enemySpanwer;
 
-        // Àû ÀÌµ¿ °æ·Î(WayPoints) Á¤º¸ ¼³Á¤
+        // ì  ì´ë™ ê²½ë¡œ(WayPoints) ì •ë³´ ì„¤ì •
         wayPointCount = wayPoints.Length;
         this.wayPoints = new Transform[wayPointCount];
         this.wayPoints = wayPoints;
 
-        // Àû À§Ä¡¸¦ Ã¹ ¹ø¤Š wayPoint À§Ä¡·Î ¼³Á¤
+        // ì  ìœ„ì¹˜ë¥¼ ì²« ë²ˆì¨° wayPoint ìœ„ì¹˜ë¡œ ì„¤ì •
         transform.position = wayPoints[currentIndex].position;
 
         currentIndex++;
 
-        // Àû ÀÌµ¿ Á¦¾î
+        // ì  ì´ë™ ì œì–´
         StartCoroutine(nameof(Process));
 
     }
@@ -54,17 +54,17 @@ public class Enemy : MonoBehaviour
     {
         while (true)
         {
-            // ÇöÀç À§Ä¡¿¡¼­ ¸ñÇ¥ À§Ä¡(WayPoint)±îÁö ÀÌµ¿
+            // í˜„ì¬ ìœ„ì¹˜ì—ì„œ ëª©í‘œ ìœ„ì¹˜(WayPoint)ê¹Œì§€ ì´ë™
             yield return StartCoroutine(MoveAToB(transform.position, wayPoints[currentIndex].position));
 
-            // ´ÙÀ½ ÀÌµ¿ À§Ä¡(WayPoint) ¼³Á¤    
+            // ë‹¤ìŒ ì´ë™ ìœ„ì¹˜(WayPoint) ì„¤ì •    
             if (currentIndex < wayPointCount - 1)
             {
                 currentIndex++;
             }
             else
             {
-                // ¸ñÇ¥ ÁöÁ¡¿¡ µµ´ŞÇØ¼­ »ç¸Á½Ã gold Ã³¸® X
+                // ëª©í‘œ ì§€ì ì— ë„ë‹¬í•´ì„œ ì‚¬ë§ì‹œ gold ì²˜ë¦¬ X
                 gold = 0;
 
                 OnDie(EnemyDestroyType.Arrive);
@@ -77,7 +77,7 @@ public class Enemy : MonoBehaviour
         float percent = 0;
         float moveTime = Vector3.Distance(start, end) * timeOffset;
 
-        // ÀÌµ¿ ¹æÇâÀ» ¹Ù¶óº¸µµ·Ï Ä³¸¯ÅÍ ÀÌ¹ÌÁö È¸Àü (½ºÇÁ¶óÀÌÆ®´Â ¿À¸¥ÂÊÀ» ¹Ù¶óº¸´Â ±âÁØ)
+        // ì´ë™ ë°©í–¥ì„ ë°”ë¼ë³´ë„ë¡ ìºë¦­í„° ì´ë¯¸ì§€ íšŒì „ (ìŠ¤í”„ë¼ì´íŠ¸ëŠ” ì˜¤ë¥¸ìª½ì„ ë°”ë¼ë³´ëŠ” ê¸°ì¤€)
         Vector3 direction = end - start;
         if (direction.sqrMagnitude > 0.0001f)
         {
@@ -102,8 +102,8 @@ public class Enemy : MonoBehaviour
 
     public void OnDie(EnemyDestroyType type)
     {
-        // EnemySpanwer¿¡¼­ ¸®½ºÆ®·Î Àû Á¤º¸¸¦ °ü¸®ÇÏ±â ¶§¹®¿¡ Destory()¸¦ Á÷Á¢ÇÏÁö ¾Ê°í,
-        // EnemySpanwer¿¡°Ô º»ÀÎÀÌ »èÁ¦µÉ ‹š ÇÊ¿äÇÑ Ã³¸®¸¦ ÇÏµµ·Ï DestoryEnemy() È£Ãâ
+        // EnemySpanwerì—ì„œ ë¦¬ìŠ¤íŠ¸ë¡œ ì  ì •ë³´ë¥¼ ê´€ë¦¬í•˜ê¸° ë•Œë¬¸ì— Destory()ë¥¼ ì§ì ‘í•˜ì§€ ì•Šê³ ,
+        // EnemySpanwerì—ê²Œ ë³¸ì¸ì´ ì‚­ì œë  ë–„ í•„ìš”í•œ ì²˜ë¦¬ë¥¼ í•˜ë„ë¡ DestoryEnemy() í˜¸ì¶œ
         enemySpawner.DestroyEnemy(type, this, gold);
     }
 

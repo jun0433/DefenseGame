@@ -6,27 +6,27 @@ public class PlayerHP : MonoBehaviour
     private UIScreenRed screenUI;
 
     [SerializeField]
-    private float maxHP = 20;   // ÃÖ´ë Ã¼·Â
+    private float maxHP = 20;   // ìµœëŒ€ ì²´ë ¥
 
-    private float currentHP;    // ÇöÀç Ã¼·Â
+    private float currentHP;    // í˜„ì¬ ì²´ë ¥
 
     public float MaxHP => maxHP;
     public float CurrentHP => currentHP;
 
     private void Awake()
     {
-        currentHP = maxHP; // Ã¼·Â ÃÊ±âÈ­
+        currentHP = maxHP; // ì²´ë ¥ ì´ˆê¸°í™”
     }
 
     public void TakeDamage(float damage)
     {
-        // ÇöÀç Ã¼·ÂÀ» damgage¸¸Å­ °¨¼Ò
+        // í˜„ì¬ ì²´ë ¥ì„ damgageë§Œí¼ ê°ì†Œ
         currentHP -= damage;
 
         screenUI.OnHitAnimation();
         AudioManager.Play(SFX.BaseDamage);
 
-        // Ã¼·ÂÀÌ 0ÀÌ µÇ¸é ³¡
+        // ì²´ë ¥ì´ 0ì´ ë˜ë©´ ë
         if (currentHP <= 0)
         {
 

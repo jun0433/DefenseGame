@@ -7,89 +7,89 @@ public class EnemySpawner : MonoBehaviour
 
 
     [SerializeField]
-    private GameObject enemyHPPrefab;   // Àû Ã¼·Â Ãâ·Â Slider ÇÁ¸®ÆÕ
+    private GameObject enemyHPPrefab;   // ì  ì²´ë ¥ ì¶œë ¥ Slider í”„ë¦¬íŒ¹
 
     [SerializeField]
-    private Transform hpUIParent;   // Àû Ã¼·Â UI ºÎ¸ğ ¿ÀºêÁ§Æ®
+    private Transform hpUIParent;   // ì  ì²´ë ¥ UI ë¶€ëª¨ ì˜¤ë¸Œì íŠ¸
 
     [SerializeField]
-    private Transform[] wayPoints;  // ÇöÀç ½ºÅ×ÀÌÁöÀÇ ÀÌµ¿ °æ·Î
+    private Transform[] wayPoints;  // í˜„ì¬ ìŠ¤í…Œì´ì§€ì˜ ì´ë™ ê²½ë¡œ
 
     [SerializeField]
-    private PlayerHP playerHP;      // ÇÃ·¹ÀÌ¾î HP
+    private PlayerHP playerHP;      // í”Œë ˆì´ì–´ HP
 
     [SerializeField]
-    private PlayerGold playerGold;  // ÇÃ·¹ÀÌ¾î °ñµå Á¤º¸
+    private PlayerGold playerGold;  // í”Œë ˆì´ì–´ ê³¨ë“œ ì •ë³´
 
-    private Wave currentWave;   // ÇöÀç ¿şºê
-    private List<Enemy> enemyList;  // ÇöÀç ¸Ê¿¡ Á¸ÀçÇÏ´Â ¸ğµç ÀûÀÇ Á¤º¸
-    private int currentEnemyCount;  // ÇöÀç ¿şÀÌºê¿¡ ³²¾ÆÀÖ´Â Àû
+    private Wave currentWave;   // í˜„ì¬ ì›¨ë¸Œ
+    private List<Enemy> enemyList;  // í˜„ì¬ ë§µì— ì¡´ì¬í•˜ëŠ” ëª¨ë“  ì ì˜ ì •ë³´
+    private int currentEnemyCount;  // í˜„ì¬ ì›¨ì´ë¸Œì— ë‚¨ì•„ìˆëŠ” ì 
 
-    // ÀûÀÇ »ı¼º°ú »èÁ¦´Â EnemySpanwer¿¡¼­ ÇÏ±â ¶§¹®¿¡ Set ÇÊ¿ä X
+    // ì ì˜ ìƒì„±ê³¼ ì‚­ì œëŠ” EnemySpanwerì—ì„œ í•˜ê¸° ë•Œë¬¸ì— Set í•„ìš” X
     public List<Enemy> EnemyList => enemyList;
 
-    // ÇöÀç ¿şÀÌºêÀÇ Àû, ÃÖ´ë Àû
+    // í˜„ì¬ ì›¨ì´ë¸Œì˜ ì , ìµœëŒ€ ì 
     public int CurrentEnemyCount => currentEnemyCount;
     public int MaxEnemyCount => currentWave.maxEnemyCount;
 
 
     private void Awake()
     {
-        // Àû ¸®½ºÆ® ¸Ş¸ğ¸® ÇÒ´ç
+        // ì  ë¦¬ìŠ¤íŠ¸ ë©”ëª¨ë¦¬ í• ë‹¹
         enemyList = new List<Enemy>();
 
-        // Àû »ı¼º ÄÚ·çÆ¾ ¸Ş¼Òµå È£Ãâ
+        // ì  ìƒì„± ì½”ë£¨í‹´ ë©”ì†Œë“œ í˜¸ì¶œ
         StartCoroutine(nameof(SpawnEnemy));
     }
 
     public void StartWave(Wave wave)
     {
-        // ¸Å°³º¯¼ö·Î ¹Ş¾Æ¿Â ¿şÀÌºê Á¤º¸ ÀúÀå
+        // ë§¤ê°œë³€ìˆ˜ë¡œ ë°›ì•„ì˜¨ ì›¨ì´ë¸Œ ì •ë³´ ì €ì¥
         currentWave = wave;
-        // ÃÊ±âÈ­
+        // ì´ˆê¸°í™”
         currentEnemyCount = currentWave.maxEnemyCount;
 
-        // ÇöÀç ¿şÀÌºê ½ÃÀÛ
+        // í˜„ì¬ ì›¨ì´ë¸Œ ì‹œì‘
         StartCoroutine(nameof(SpawnEnemy));
     }
 
     private IEnumerator SpawnEnemy()
     {
 
-        // ÇöÀç ¿şÀÌºê¿¡¼­ »ı¼ºÇÑ Àû ¼ıÀÚ
+        // í˜„ì¬ ì›¨ì´ë¸Œì—ì„œ ìƒì„±í•œ ì  ìˆ«ì
         int spawnEnemyCount = 0;
 
-        // ÇöÀç ¿şÀÌºê¿¡¼­ »ı¼ºµÇ¾î¾ß ÇÏ´Â Àû ¼ıÀÚ¸¸Å­ ÀûÀ» »ı¼º
+        // í˜„ì¬ ì›¨ì´ë¸Œì—ì„œ ìƒì„±ë˜ì–´ì•¼ í•˜ëŠ” ì  ìˆ«ìë§Œí¼ ì ì„ ìƒì„±
         while (spawnEnemyCount < currentWave.maxEnemyCount)
         {
-            // ¿şÀÌºê¿¡ µîÀåÇÏ´Â ÀûÀÇ Á¾·ù°¡ ¿©·¯ Á¾·ùÀÏ¶§ ·£´ı »ı¼º
+            // ì›¨ì´ë¸Œì— ë“±ì¥í•˜ëŠ” ì ì˜ ì¢…ë¥˜ê°€ ì—¬ëŸ¬ ì¢…ë¥˜ì¼ë•Œ ëœë¤ ìƒì„±
             int enemyIndex = Random.Range(0, currentWave.enemyPrefabs.Length);
 
-            var clone = Instantiate(currentWave.enemyPrefabs[enemyIndex]);    // Àû ¿ÀºêÁ§Æ® »ı¼º
-            Enemy enemy = clone.GetComponent<Enemy>();      // ¹æ±İ »ı¼ºµÈ ÀûÀÇ Enemy ÄÄÆ÷³ÍÆ®
+            var clone = Instantiate(currentWave.enemyPrefabs[enemyIndex]);    // ì  ì˜¤ë¸Œì íŠ¸ ìƒì„±
+            Enemy enemy = clone.GetComponent<Enemy>();      // ë°©ê¸ˆ ìƒì„±ëœ ì ì˜ Enemy ì»´í¬ë„ŒíŠ¸
 
-            // ÀÚ½ÅÀÇ Á¤º¸ 
-            enemy.Setup(this, wayPoints); //wayPoints Á¤º¸¸¦ ¸Å°³º¯¼ö·Î Setup È£Ãâ
-            enemyList.Add(enemy);   // ¸®½ºÆ®¿¡ ¹æ±İ »ı¼±ÇÑ Àû Á¤º¸ ÀúÀå
+            // ìì‹ ì˜ ì •ë³´ 
+            enemy.Setup(this, wayPoints); //wayPoints ì •ë³´ë¥¼ ë§¤ê°œë³€ìˆ˜ë¡œ Setup í˜¸ì¶œ
+            enemyList.Add(enemy);   // ë¦¬ìŠ¤íŠ¸ì— ë°©ê¸ˆ ìƒì„ í•œ ì  ì •ë³´ ì €ì¥
 
-            SpawnEnemyHP(clone);    // Àû Ã¼·ÂÀ» Ãâ·ÂÇÏ´Â UI »ı¼º ¹× ¼³Á¤
+            SpawnEnemyHP(clone);    // ì  ì²´ë ¥ì„ ì¶œë ¥í•˜ëŠ” UI ìƒì„± ë° ì„¤ì •
 
-            // ÇöÀç ¿şÀÌºê »ı¼º ¼ıÀÚ
+            // í˜„ì¬ ì›¨ì´ë¸Œ ìƒì„± ìˆ«ì
             spawnEnemyCount++;
 
-            // °¢ ¿şÀÌºê¸¶´Ù spawnTImeÀÌ ´Ù¸§
-            yield return new WaitForSeconds(currentWave.spawnTime);     // spawnTime ½Ã°£ µ¿¾È ´ë±â
+            // ê° ì›¨ì´ë¸Œë§ˆë‹¤ spawnTImeì´ ë‹¤ë¦„
+            yield return new WaitForSeconds(currentWave.spawnTime);     // spawnTime ì‹œê°„ ë™ì•ˆ ëŒ€ê¸°
         }
     }
 
     public void DestroyEnemy(EnemyDestroyType type, Enemy enemy, int gold)
     {
-        // ÀûÀÌ ¸ñÇ¥ ÁöÁ¡±îÁö µµÂøÇßÀ» ‹š
+        // ì ì´ ëª©í‘œ ì§€ì ê¹Œì§€ ë„ì°©í–ˆì„ ë–„
         if(type == EnemyDestroyType.Arrive)
         {
             playerHP.TakeDamage(1);
         }
-        // ÀûÀÌ ÇÃ·¹ÀÌ¾îÀÇ °ø°İ¿¡ »ç¸ÁÇßÀ» ¶§
+        // ì ì´ í”Œë ˆì´ì–´ì˜ ê³µê²©ì— ì‚¬ë§í–ˆì„ ë•Œ
         else if(type == EnemyDestroyType.Kill)
         {
             playerGold.CurrentGold += gold;
@@ -97,31 +97,31 @@ public class EnemySpawner : MonoBehaviour
             AudioManager.Play(SFX.Coin);
         }
 
-        // ÀûÀÌ »ç¸ÁÇÒ ¶§¸¶´Ù ÇöÀç ¿şÀÌºêÀÇ »ıÁ¸ Àû ¼ıÀÚ °¨¼Ò
+        // ì ì´ ì‚¬ë§í•  ë•Œë§ˆë‹¤ í˜„ì¬ ì›¨ì´ë¸Œì˜ ìƒì¡´ ì  ìˆ«ì ê°ì†Œ
         currentEnemyCount--;
 
-        // ¸®½ºÆ®¿¡¼­ »ç¸ÁÇÏ´Â Àû Á¤º¸ »èÁ¦
+        // ë¦¬ìŠ¤íŠ¸ì—ì„œ ì‚¬ë§í•˜ëŠ” ì  ì •ë³´ ì‚­ì œ
         enemyList.Remove(enemy);
-        // Àû ¿ÀºêÁ§Æ® »èÁ¦
+        // ì  ì˜¤ë¸Œì íŠ¸ ì‚­ì œ
         Destroy(enemy.gameObject); 
     }
 
     private void SpawnEnemyHP(GameObject enemy)
     {
-        // Àû Ã¼·ÂÀ» Ãâ·ÂÇÏ´Â UI »ı¼º
+        // ì  ì²´ë ¥ì„ ì¶œë ¥í•˜ëŠ” UI ìƒì„±
         var clone = Instantiate(enemyHPPrefab);
 
-        // UI ¿ÀºêÁ§Æ®¸¦ parent(Canvas or CanvasÀÇ ÀÚ½Ä)ÀÇ ÀÚ½ÄÀ¸·Î ¼³Á¤
-        // UI´Â CanvasÀÇ ÀÚ½ÄÀ¸·Î ¼³Á¤
+        // UI ì˜¤ë¸Œì íŠ¸ë¥¼ parent(Canvas or Canvasì˜ ìì‹)ì˜ ìì‹ìœ¼ë¡œ ì„¤ì •
+        // UIëŠ” Canvasì˜ ìì‹ìœ¼ë¡œ ì„¤ì •
         clone.transform.SetParent(hpUIParent);
 
-        // °èÃş ¼³Á¤ ¹Ù±Ï Å©±â ´Ù½Ã ¼³Á¤
+        // ê³„ì¸µ ì„¤ì • ë°”ê·„ í¬ê¸° ë‹¤ì‹œ ì„¤ì •
         clone.transform.localScale = Vector3.one;
 
-        // UI°¡ ÃßÀûÇÒ ´ë»óÀ» ¹æ±İ »ı¼ºÇÑ Àû ¿ÀºêÁ§Æ®·Î ¼³Á¤
+        // UIê°€ ì¶”ì í•  ëŒ€ìƒì„ ë°©ê¸ˆ ìƒì„±í•œ ì  ì˜¤ë¸Œì íŠ¸ë¡œ ì„¤ì •
         clone.GetComponent<FollowTargetUI>().SetTarget(enemy.GetComponent<Enemy>().HUDPoint);
 
-        // UI¿¡ ¹æ±İ »ı¼ºÇÑ Àû ¿ÀºêÁ§Æ®ÀÇ Ã¼·Â Á¤º¸¸¦ Ãâ·Â
+        // UIì— ë°©ê¸ˆ ìƒì„±í•œ ì  ì˜¤ë¸Œì íŠ¸ì˜ ì²´ë ¥ ì •ë³´ë¥¼ ì¶œë ¥
         clone.GetComponent<EnemyHPViewer>().Setup(enemy.GetComponent<EnemyHP>());
 
 

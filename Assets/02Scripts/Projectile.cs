@@ -12,7 +12,7 @@ public class Projectile : MonoBehaviour
     {
         movement2D = GetComponent<Movement2D>();
 
-        // Å¸¿ö·ÎºÎÅÍ Àü´Ş¹ŞÀº ¸ñÇ¥ ÀúÀå (°ø°İ ´ë»ó)
+        // íƒ€ì›Œë¡œë¶€í„° ì „ë‹¬ë°›ì€ ëª©í‘œ ì €ì¥ (ê³µê²© ëŒ€ìƒ)
         this.target = target;
         this.damage = damage;
 
@@ -22,24 +22,24 @@ public class Projectile : MonoBehaviour
     {
         if (target != null)
         {
-            // ¹ß»çÃ¼¸¦ targetÀÇ À§Ä¡·Î ÀÌµ¿
+            // ë°œì‚¬ì²´ë¥¼ targetì˜ ìœ„ì¹˜ë¡œ ì´ë™
             Vector3 direction = (target.position - transform.position).normalized;
             movement2D.MoveTo(direction);
         }
         else
         {
-            // ¹ß»çÃ¼ ¿ÀºêÁ§Æ® »èÁ¦
+            // ë°œì‚¬ì²´ ì˜¤ë¸Œì íŠ¸ ì‚­ì œ
             Destroy(gameObject);
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Enemy")) return;     // ÀûÀÌ ¾Æ´Ñ ´ë»ó°ú ºÎµúÇûÀ» ‹š
-        if ((collision.transform != target)) return;    // ÇöÀç targetÀÌ ÀûÀÌ ¾Æ´Ò ‹š
+        if (!collision.CompareTag("Enemy")) return;     // ì ì´ ì•„ë‹Œ ëŒ€ìƒê³¼ ë¶€ë”ªí˜”ì„ ë–„
+        if ((collision.transform != target)) return;    // í˜„ì¬ targetì´ ì ì´ ì•„ë‹ ë–„
 
-        collision.GetComponent<EnemyHP>().TakeDamage(damage);    // Àû Ã¼·Â °¨¼Ò
-        AudioManager.Play(SFX.Hit);     // ÇÇ°İÀ½
-        Destroy(gameObject);    // ¹ß»çÃ¼ »èÁ¦
+        collision.GetComponent<EnemyHP>().TakeDamage(damage);    // ì  ì²´ë ¥ ê°ì†Œ
+        AudioManager.Play(SFX.Hit);     // í”¼ê²©ìŒ
+        Destroy(gameObject);    // ë°œì‚¬ì²´ ì‚­ì œ
     }
 }
