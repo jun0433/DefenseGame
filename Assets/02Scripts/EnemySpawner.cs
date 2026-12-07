@@ -93,6 +93,8 @@ public class EnemySpawner : MonoBehaviour
         else if(type == EnemyDestroyType.Kill)
         {
             playerGold.CurrentGold += gold;
+            AudioManager.Play(SFX.EnemyDie);
+            AudioManager.Play(SFX.Coin);
         }
 
         // 적이 사망할 때마다 현재 웨이브의 생존 적 숫자 감소

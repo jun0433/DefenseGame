@@ -24,6 +24,7 @@ public class PlayerHP : MonoBehaviour
         currentHP -= damage;
 
         screenUI.OnHitAnimation();
+        AudioManager.Play(SFX.BaseDamage);
 
         // 체력이 0이 되면 끝
         if (currentHP <= 0)

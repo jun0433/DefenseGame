@@ -15,6 +15,7 @@ public class Slow : MonoBehaviour
 
         var enemy = collision.GetComponent<Enemy>();
         enemy.TimeOffset += enemy.TimeOffset * towerWeapon.Slow;
+        AudioManager.Play(SFX.SlowFrost);
     }
 
     private void OnTriggerExit2D(Collider2D collision)

@@ -89,6 +89,10 @@ public class TowerSpawner : MonoBehaviour
         // 타워 무기에 enemySpanwer 정보 전달
         clone.GetComponent<TowerWeapon>().Setup(this, enemySpanwer, playerGold, tile);
 
+        // 건설 효과음 (버프 타워는 버프 효과음 추가)
+        AudioManager.Play(SFX.Build);
+        if (clone.GetComponent<TowerWeapon>().WeaponType == WeaponType.Buff) AudioManager.Play(SFX.Buff);
+
         // 새로 배치되는 타워가 버프 타워 주변에 배치될 경우
         // 버프 효과를 받을 수 있도록 효과 갱신
         OnBuffAllBuffTowers();

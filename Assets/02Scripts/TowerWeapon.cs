@@ -38,6 +38,7 @@ public class TowerWeapon : MonoBehaviour
     private int level;  // 타워 레벨
     private float addedDamage;  // 버프 추가 데미지
     private int buffLevel;  // 버프 적용 레벨
+    private AudioSource laserAudio;  // 레이저 지속음
 
     public Sprite TowerSprite => towerTemplate.weapon[level].sprite;
     public float Damage => towerTemplate.weapon[level].damage;
@@ -73,6 +74,8 @@ public class TowerWeapon : MonoBehaviour
 
         if (weaponType == WeaponType.Laser)
         {
+            // 레이저 지속음 (타워에 붙어서 같이 삭제됨)
+            laserAudio = AudioManager.CreateLoopSource(gameObject, "SFX_LaserLoop", 0.25f);
             DisableLaser();
         }
 
@@ -195,6 +198,8 @@ public class TowerWeapon : MonoBehaviour
         float damage = towerTemplate.weapon[level].damage + addedDamage;
         // 생선된 발사체에게 공격 대상(attackTarget) 전달
         clone.GetComponent<Projectile>().Setup(attackTarget, damage);
+
+        AudioManager.Play(SFX.CannonShoot);
     }
 
     public bool Upgrade()
@@ -216,13 +221,16 @@ public class TowerWeapon : MonoBehaviour
         if (weaponType == WeaponType.Laser)
         {
             // 레벨에 따라 레이저 굵기 설정
-            lineRenderer.startWidth = 0.05f + level * 0.05f;
-            lineRenderer.endWidth = 0.05f;
+            lineRenderer.startWidth = 0.15f + level * 0.06f;
+            lineRenderer.endWidth = 0.12f;
         }
 
         // 타워 업그레이드 될 때 모든 버프 타워 효과 갱신
         // 현재 타워가 버프 타워인 경우, 현재 타워가 공격 타워인 경우
         towerSpawner.OnBuffAllBuffTowers();
+
+        AudioManager.Play(SFX.Upgrade);
+        if (weaponType == WeaponType.Buff) AudioManager.Play(SFX.Buff);
 
         return true;
     }
@@ -230,6 +238,7 @@ public class TowerWeapon : MonoBehaviour
     public void Sell()
     {
         playerGold.CurrentGold += towerTemplate.weapon[level].sell;
+        AudioManager.Play(SFX.Sell);
         // 현태 타일에 다시 건설 가능하도록 설정
         ownerTile.isBuildTower = false;
         // 타워 파괴
@@ -314,12 +323,17 @@ public class TowerWeapon : MonoBehaviour
     {
         lineRenderer.gameObject.SetActive(true);
         hitEffect.gameObject.SetActive(true);
+
+        AudioManager.Play(SFX.LaserStart);
+        if (laserAudio != null && !laserAudio.isPlaying) laserAudio.Play();
     }
 
     private void DisableLaser()
     {
         lineRenderer.gameObject.SetActive(false);
         hitEffect.gameObject.SetActive(false);
+
+        if (laserAudio != null) laserAudio.Stop();
     }
 
     private void SpawnLaser()

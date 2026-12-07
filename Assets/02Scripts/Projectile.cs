@@ -39,6 +39,7 @@ public class Projectile : MonoBehaviour
         if ((collision.transform != target)) return;    // 현재 target이 적이 아닐 떄
 
         collision.GetComponent<EnemyHP>().TakeDamage(damage);    // 적 체력 감소
+        AudioManager.Play(SFX.Hit);     // 피격음
         Destroy(gameObject);    // 발사체 삭제
     }
 }

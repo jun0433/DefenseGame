@@ -28,5 +28,6 @@ public class SystemTextViwer : MonoBehaviour
         }
 
         tmpAlpha.FadeOut();
+        AudioManager.Play(SFX.Error);
     }
 }

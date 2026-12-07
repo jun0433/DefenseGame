@@ -23,6 +23,7 @@ public class WaveSystem : MonoBehaviour
             currentWaveIndex++;
             // EnemySpawner의 StartWave() 메소드 호출, 매개변수로 현재 웨이브 제공
             enemySpawner.StartWave(waves[currentWaveIndex]);
+            AudioManager.Play(SFX.WaveStart);
         }
     }
 
