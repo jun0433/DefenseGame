@@ -7,16 +7,10 @@ using TMPro;
 /// <summary>
 /// 화면 HUD 연출: HP/웨이브/적 진행 바, 골드 숫자 튀기, 피격 시 HP 카드 흔들기,
 /// 웨이브 시작 배너, 다음 웨이브 미리보기, START 버튼 맥박 효과.
-/// 값은 기존 스크립트의 public 프로퍼티만 읽기 때문에 게임 로직은 바뀌지 않습니다.
+/// 진행 바는 매 프레임 부드럽게 보간하고, 골드/피격/웨이브 연출은 이벤트로 실행합니다.
 /// </summary>
 public class UIHUDController : MonoBehaviour
 {
-    [Header("Game References")]
-    [SerializeField] private PlayerHP playerHP;
-    [SerializeField] private PlayerGold playerGold;
-    [SerializeField] private WaveSystem waveSystem;
-    [SerializeField] private EnemySpawner enemySpawner;
-
     [Header("Bars (fill RectTransform, anchorMax.x 로 채움)")]
     [SerializeField] private RectTransform hpFill;
     [SerializeField] private RectTransform waveFill;
@@ -44,11 +38,22 @@ public class UIHUDController : MonoBehaviour
     [SerializeField] private float pulseSpeed = 4f;
 
     private float shownHP = 1f, shownWave = 0f, shownEnemy = 0f;
-    private int lastGold = int.MinValue;
-    private float lastHP = float.MinValue;
-    private int lastWave = -1;
     private Coroutine goldRoutine, shakeRoutine, bannerRoutine;
     private Vector2 hpCardBasePos;
+
+    private void OnEnable()
+    {
+        PlayerHP.Instance.OnHPChanged += HandleHPChanged;
+        PlayerGold.Instance.OnGoldChanged += HandleGoldChanged;
+        WaveSystem.Instance.OnWaveStarted += HandleWaveStarted;
+    }
+
+    private void OnDisable()
+    {
+        if (PlayerHP.HasInstance) PlayerHP.Instance.OnHPChanged -= HandleHPChanged;
+        if (PlayerGold.HasInstance) PlayerGold.Instance.OnGoldChanged -= HandleGoldChanged;
+        if (WaveSystem.HasInstance) WaveSystem.Instance.OnWaveStarted -= HandleWaveStarted;
+    }
 
     private void Start()
     {
@@ -57,48 +62,40 @@ public class UIHUDController : MonoBehaviour
         RefreshNextWave();
     }
 
+    private void HandleHPChanged(float current, float max) => Shake();
+    private void HandleGoldChanged(int gold) => Punch();
+
+    private void HandleWaveStarted(int wave)
+    {
+        ShowBanner($"WAVE {wave}");
+        RefreshNextWave();
+    }
+
     private void Update()
     {
         float dt = Time.unscaledDeltaTime;
+        float k = 1f - Mathf.Exp(-barLerpSpeed * dt);
+
+        var playerHP = PlayerHP.Instance;
+        var waveSystem = WaveSystem.Instance;
+        var enemySpawner = EnemySpawner.Instance;
 
         // ---- HP
-        if (playerHP != null)
-        {
-            float frac = playerHP.MaxHP > 0 ? Mathf.Clamp01(playerHP.CurrentHP / playerHP.MaxHP) : 0f;
-            shownHP = Mathf.Lerp(shownHP, frac, 1f - Mathf.Exp(-barLerpSpeed * dt));
-            SetFill(hpFill, shownHP);
-            if (lastHP != float.MinValue && playerHP.CurrentHP < lastHP) Shake();
-            lastHP = playerHP.CurrentHP;
-        }
-
-        // ---- Gold
-        if (playerGold != null)
-        {
-            if (lastGold != int.MinValue && playerGold.CurrentGold != lastGold) Punch();
-            lastGold = playerGold.CurrentGold;
-        }
+        float hpFrac = playerHP.MaxHP > 0 ? Mathf.Clamp01(playerHP.CurrentHP / playerHP.MaxHP) : 0f;
+        shownHP = Mathf.Lerp(shownHP, hpFrac, k);
+        SetFill(hpFill, shownHP);
 
         // ---- Wave
-        if (waveSystem != null)
-        {
-            float frac = waveSystem.MaxWave > 0 ? (float)waveSystem.CurrnetWave / waveSystem.MaxWave : 0f;
-            shownWave = Mathf.Lerp(shownWave, frac, 1f - Mathf.Exp(-barLerpSpeed * dt));
-            SetFill(waveFill, shownWave);
-
-            if (lastWave != -1 && waveSystem.CurrnetWave != lastWave && waveSystem.CurrnetWave > 0)
-            {
-                ShowBanner($"WAVE {waveSystem.CurrnetWave}");
-                RefreshNextWave();
-            }
-            lastWave = waveSystem.CurrnetWave;
-        }
+        float waveFrac = waveSystem.MaxWave > 0 ? (float)waveSystem.CurrentWave / waveSystem.MaxWave : 0f;
+        shownWave = Mathf.Lerp(shownWave, waveFrac, k);
+        SetFill(waveFill, shownWave);
 
         // ---- Enemy (남은 적 / 웨이브 전체)
-        if (enemySpawner != null && waveSystem != null && waveSystem.CurrnetWave > 0)
+        if (waveSystem.CurrentWave > 0)
         {
             int max = enemySpawner.MaxEnemyCount;
             float frac = max > 0 ? Mathf.Clamp01((float)enemySpawner.CurrentEnemyCount / max) : 0f;
-            shownEnemy = Mathf.Lerp(shownEnemy, frac, 1f - Mathf.Exp(-barLerpSpeed * dt));
+            shownEnemy = Mathf.Lerp(shownEnemy, frac, k);
         }
         else shownEnemy = 0f;
         SetFill(enemyFill, shownEnemy);
@@ -106,9 +103,7 @@ public class UIHUDController : MonoBehaviour
         // ---- Start button glow: 웨이브를 시작할 수 있을 때만
         if (startGlow != null)
         {
-            bool canStart = waveSystem != null && enemySpawner != null && enemySpawner.EnemyList != null
-                            && enemySpawner.EnemyList.Count == 0 && waveSystem.CurrnetWave < waveSystem.MaxWave;
-            float a = canStart ? 0.35f + 0.65f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * pulseSpeed)) : 0f;
+            float a = waveSystem.CanStartWave ? 0.35f + 0.65f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * pulseSpeed)) : 0f;
             var c = startGlow.color; c.a = Mathf.Lerp(c.a, a, 1f - Mathf.Exp(-12f * dt)); startGlow.color = c;
         }
     }
@@ -205,9 +200,9 @@ public class UIHUDController : MonoBehaviour
     /// <summary>다음 웨이브에 나오는 적 종류 아이콘과 총 마릿수 표시</summary>
     public void RefreshNextWave()
     {
-        if (waveSystem == null || nextWaveRoot == null) return;
-        Wave[] waves = waveSystem.Waves;
-        int next = waveSystem.CurrnetWave; // CurrnetWave 는 1부터, 배열은 0부터 → 다음 웨이브 인덱스
+        if (nextWaveRoot == null) return;
+        Wave[] waves = WaveSystem.Instance.Waves;
+        int next = WaveSystem.Instance.CurrentWave; // CurrentWave 는 1부터, 배열은 0부터 → 다음 웨이브 인덱스
         if (waves == null || next >= waves.Length)
         {
             nextWaveRoot.SetActive(false);

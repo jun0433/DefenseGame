@@ -1,13 +1,13 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
-public class EnemyHP : MonoBehaviour
+public class EnemyHP : MonoBehaviour, IPoolable
 {
     [SerializeField]
     private float maxHP;    // 최대 체력
 
     private float currentHP; // 현재 체력
-    private bool isDie = false; // 적 사망 상태
+    private bool isDie = false; // 적 사망 여부
     private Enemy enemy;
     private SpriteRenderer spriteRenderer;
 
@@ -19,25 +19,21 @@ public class EnemyHP : MonoBehaviour
         enemy = GetComponent<Enemy>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        // 현재 체력 초기화
         currentHP = maxHP;
     }
 
     public void TakeDamage(float damage)
     {
-        // 적의 체력이 dmg만큼 감소해서 죽는 상황
-        // 여러 타워의 공격을 동시에 받으면 enemy.OnDie() 메소드가 중복 실행 가능
-        // 사망상태일 때는 실행하지 않도록 통제
-        if (isDie == true) return;
+        // 여러 타워의 공격을 동시에 받아도 OnDie()가 한 번만 실행되도록
+        if (isDie) return;
 
-        // 현재 체력을 dmg만큼 감소
         currentHP -= damage;
 
         StopCoroutine(nameof(HitAlphaAnimation));
         StartCoroutine(nameof(HitAlphaAnimation));
 
-        // 체력 0이하 사망
-        if (currentHP <= 0) {
+        if (currentHP <= 0)
+        {
             isDie = true;
             enemy.OnDie(EnemyDestroyType.Kill);
         }
@@ -45,19 +41,26 @@ public class EnemyHP : MonoBehaviour
 
     private IEnumerator HitAlphaAnimation()
     {
-        // 현재 적의 색상을 color 변수에 저장
-        Color color = spriteRenderer.color;
-
-        // 적 투명도 40% 설정
-        color.a = 0.4f;
-        spriteRenderer.color = color;
-
-        // 대기
+        // 피격 시 잠깐 투명도 40%
+        SetAlpha(0.4f);
         yield return new WaitForSeconds(0.05f);
-
-        // 투명도 100% 설정
-        color.a = 1.0f;
-        spriteRenderer.color = color;
-
+        SetAlpha(1.0f);
     }
+
+    private void SetAlpha(float alpha)
+    {
+        Color color = spriteRenderer.color;
+        color.a = alpha;
+        spriteRenderer.color = color;
+    }
+
+    public void OnSpawned()
+    {
+        // 재사용될 때 체력, 상태 초기화
+        currentHP = maxHP;
+        isDie = false;
+        SetAlpha(1.0f);
+    }
+
+    public void OnDespawned() { }
 }

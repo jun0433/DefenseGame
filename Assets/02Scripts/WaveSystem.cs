@@ -1,33 +1,58 @@
+using System;
 using UnityEngine;
 
-public class WaveSystem : MonoBehaviour
+public class WaveSystem : Singleton<WaveSystem>
 {
     [SerializeField]
     private Wave[] waves;       // 현재 스테이지의 모든 웨이브 정보
 
-    [SerializeField]
-    private EnemySpawner enemySpawner;
-
     private int currentWaveIndex = -1;  // 현재 웨이브 인덱스
 
     // 웨이브 정보 출력
-    public int CurrnetWave => currentWaveIndex + 1;
+    public int CurrentWave => currentWaveIndex + 1;
     public int MaxWave => waves.Length;
+    public bool IsLastWave => CurrentWave >= MaxWave;
     public Wave[] Waves => waves;   // UI: 다음 웨이브 미리보기용
 
-    public void StartWave()
+    // 대기 상태이고, 이전 웨이브가 완전히 끝났고, 웨이브가 남아있을 때만 시작 가능
+    public bool CanStartWave => GameManager.Instance.State == GameState.Ready
+                                && !EnemySpawner.Instance.IsWaveRunning
+                                && !IsLastWave;
+
+    public event Action<int> OnWaveStarted;     // 웨이브 번호 (1부터)
+    public event Action<int> OnWaveCleared;     // 웨이브의 적이 모두 사라졌을 때
+
+    protected override void Awake()
     {
-        // 현재 적이 없고, Wave가 남아있으면
-        if(enemySpawner.EnemyList.Count == 0 && currentWaveIndex < waves.Length - 1)
-        {
-            // 인덱스의 시작이 -1이기 떄문에 웨이브 인덱스 증가를 제일 먼저
-            currentWaveIndex++;
-            // EnemySpawner의 StartWave() 메소드 호출, 매개변수로 현재 웨이브 제공
-            enemySpawner.StartWave(waves[currentWaveIndex]);
-            AudioManager.Play(SFX.WaveStart);
-        }
+        base.Awake();
+
+        // 스테이지가 시작되면 게임 흐름 관리자 생성
+        _ = GameManager.Instance;
     }
 
+    private void OnEnable()
+    {
+        EnemySpawner.Instance.OnWaveFinished += HandleWaveFinished;
+    }
+
+    private void OnDisable()
+    {
+        if (EnemySpawner.HasInstance) EnemySpawner.Instance.OnWaveFinished -= HandleWaveFinished;
+    }
+
+    // 웨이브 시작 버튼에서 호출
+    public void StartWave()
+    {
+        if (!CanStartWave) return;
+
+        currentWaveIndex++;
+        EnemySpawner.Instance.StartWave(waves[currentWaveIndex]);
+        AudioManager.Play(SFX.WaveStart);
+
+        OnWaveStarted?.Invoke(CurrentWave);
+    }
+
+    private void HandleWaveFinished() => OnWaveCleared?.Invoke(CurrentWave);
 }
 
 [System.Serializable]
@@ -36,5 +61,4 @@ public struct Wave
     public float spawnTime;     // 현재 웨이브 적 생성 주기
     public int maxEnemyCount;   // 현재 웨이브 적 등장 숫자
     public GameObject[] enemyPrefabs;   // 현재 웨이브 적 등장 종류
-
 }

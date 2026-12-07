@@ -7,8 +7,6 @@ public class TMPAlpha : MonoBehaviour
     [SerializeField]
     private float duration = 0.5f;
 
-    
-
     private TextMeshProUGUI text;
 
     private void Awake()
@@ -18,24 +16,35 @@ public class TMPAlpha : MonoBehaviour
 
     public void FadeOut()
     {
+        StopAllCoroutines();
         StartCoroutine(OnFade(1, 0));
+    }
+
+    // 사라지지 않고 계속 표시
+    public void Show()
+    {
+        StopAllCoroutines();
+        SetAlpha(1f);
     }
 
     private IEnumerator OnFade(float start, float end)
     {
         float percent = 0f;
 
-        while(percent < 1f)
+        while (percent < 1f)
         {
-            // duration 시간 동안 실행
+            // duration 시간 동안 start에서 end로 투명도 변경
             percent += Time.deltaTime / duration;
-
-            // 투명도 start에서 end로 변경
-            Color color = text.color;
-            color.a = Mathf.Lerp(start,end, percent);
-            text.color = color;
+            SetAlpha(Mathf.Lerp(start, end, percent));
 
             yield return null;
         }
+    }
+
+    private void SetAlpha(float alpha)
+    {
+        Color color = text.color;
+        color.a = alpha;
+        text.color = color;
     }
 }

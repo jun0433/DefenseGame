@@ -1,10 +1,13 @@
-using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public enum EnemyDestroyType { Kill = 0, Arrive = 1 };
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IPoolable
 {
+    private const float MaxTimeOffset = 5.0f;   // 타일 한 칸 이동에 최대 5초
+
     [SerializeField]
     private Transform hudPoint;
 
@@ -12,99 +15,110 @@ public class Enemy : MonoBehaviour
     private Transform rotator;
 
     [SerializeField]
-    private float timeOffset = 1f;  // 이동시간 = 거리 * timeOffset
+    private float timeOffset = 1f;  // 타일 한 칸 이동 시간 (클수록 느림)
 
     [SerializeField]
-    private int gold = 10;  // 적 사망시 획득 골드
+    private int gold = 10;  // 적 사망 시 획득 골드
 
-    private Transform[] wayPoints;  // 이동 경로 정보
-    private int wayPointCount;      // 이동 경로 개수
-    private int currentIndex = 0;   // 현재 목표지점 인덱스
-    private EnemySpawner enemySpawner;  // 적의 삭제를 본인이 하지 않고 EnemySpanwer에게 알려서 삭제
-    private float baseTimeOffset;
+    private Transform[] wayPoints;  // 이동 경로
+    private int currentIndex;       // 현재 목표지점 인덱스
+    private readonly HashSet<SlowTower> slowSources = new HashSet<SlowTower>();  // 현재 영향을 주는 감속 타워
 
     public Transform HUDPoint => hudPoint;
-    public float TimeOffset
+    public int Gold => gold;
+    public EnemyHP HP { get; private set; }
+    public bool IsAlive { get; private set; }
+
+    // 풀에서 재사용될 때마다 증가 (발사체가 "같은 적"을 계속 노리는지 확인용)
+    public int SpawnVersion { get; private set; }
+
+    // 이 적을 따라다니는 체력 UI (EnemySpawner가 관리)
+    public GameObject HPBar { get; set; }
+
+    // 감속 타워가 여러 개 겹치면 가장 강한 감속만 적용
+    public float CurrentTimeOffset
     {
-        get => timeOffset;
-        set => timeOffset = Mathf.Min(value, 5.0f); // 타일 한 칸 이동에 최댓값 설정(5초)
-    }
-
-    public void Setup(EnemySpawner enemySpanwer, Transform[] wayPoints)
-    {
-        baseTimeOffset = timeOffset;
-        this.enemySpawner = enemySpanwer;
-
-        // 적 이동 경로(WayPoints) 정보 설정
-        wayPointCount = wayPoints.Length;
-        this.wayPoints = new Transform[wayPointCount];
-        this.wayPoints = wayPoints;
-
-        // 적 위치를 첫 번쨰 wayPoint 위치로 설정
-        transform.position = wayPoints[currentIndex].position;
-
-        currentIndex++;
-
-        // 적 이동 제어
-        StartCoroutine(nameof(Process));
-
-    }
-
-    private IEnumerator Process()
-    {
-        while (true)
+        get
         {
-            // 현재 위치에서 목표 위치(WayPoint)까지 이동
-            yield return StartCoroutine(MoveAToB(transform.position, wayPoints[currentIndex].position));
-
-            // 다음 이동 위치(WayPoint) 설정    
-            if (currentIndex < wayPointCount - 1)
+            float slow = 0f;
+            foreach (var source in slowSources)
             {
-                currentIndex++;
+                if (source != null) slow = Mathf.Max(slow, source.Slow);
             }
-            else
-            {
-                // 목표 지점에 도달해서 사망시 gold 처리 X
-                gold = 0;
-
-                OnDie(EnemyDestroyType.Arrive);
-            }
+            return Mathf.Min(timeOffset * (1f + slow), Mathf.Max(MaxTimeOffset, timeOffset));
         }
     }
 
-    private IEnumerator MoveAToB(Vector3 start, Vector3 end)
+    private void Awake()
     {
-        float percent = 0;
-        float moveTime = Vector3.Distance(start, end) * timeOffset;
+        HP = GetComponent<EnemyHP>();
+    }
 
-        // 이동 방향을 바라보도록 캐릭터 이미지 회전 (스프라이트는 오른쪽을 바라보는 기준)
-        Vector3 direction = end - start;
+    public void Setup(Transform[] wayPoints)
+    {
+        this.wayPoints = wayPoints;
+
+        // 적 위치를 첫 번째 wayPoint로 설정
+        transform.position = wayPoints[0].position;
+        currentIndex = 1;
+        IsAlive = true;
+
+        StartCoroutine(Process());
+    }
+
+    public void AddSlow(SlowTower source) => slowSources.Add(source);
+    public void RemoveSlow(SlowTower source) => slowSources.Remove(source);
+
+    private IEnumerator Process()
+    {
+        while (currentIndex < wayPoints.Length)
+        {
+            yield return StartCoroutine(MoveTo(wayPoints[currentIndex].position));
+            currentIndex++;
+        }
+
+        // 목표 지점 도착
+        OnDie(EnemyDestroyType.Arrive);
+    }
+
+    private IEnumerator MoveTo(Vector3 end)
+    {
+        // 이동 방향을 바라보도록 회전 (스프라이트는 오른쪽을 바라보는 기준)
+        Vector3 direction = end - transform.position;
         if (direction.sqrMagnitude > 0.0001f)
         {
             float degree = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             rotator.rotation = Quaternion.Euler(0, 0, degree);
         }
 
-        while (percent < 1f)
+        // 매 프레임 현재 감속을 반영해서 이동 (이동 중에 감속 범위에 들어가도 바로 느려짐)
+        while ((transform.position - end).sqrMagnitude > 0.000001f)
         {
-            percent += Time.deltaTime / moveTime;
-            transform.position = Vector3.Lerp(start, end, percent);
-
+            float speed = 1f / CurrentTimeOffset;
+            transform.position = Vector3.MoveTowards(transform.position, end, speed * Time.deltaTime);
             yield return null;
         }
-
-    }
-    
-    public void ResetTimeOffset()
-    {
-        timeOffset = baseTimeOffset;
     }
 
     public void OnDie(EnemyDestroyType type)
     {
-        // EnemySpanwer에서 리스트로 적 정보를 관리하기 때문에 Destory()를 직접하지 않고,
-        // EnemySpanwer에게 본인이 삭제될 떄 필요한 처리를 하도록 DestoryEnemy() 호출
-        enemySpawner.DestroyEnemy(type, this, gold);
+        if (!IsAlive) return;
+        IsAlive = false;
+
+        // 리스트 관리와 오브젝트 반납은 EnemySpawner에서 처리
+        EnemySpawner.Instance.DestroyEnemy(type, this);
     }
 
+    public void OnSpawned()
+    {
+        SpawnVersion++;
+        slowSources.Clear();
+    }
+
+    public void OnDespawned()
+    {
+        StopAllCoroutines();
+        IsAlive = false;
+        slowSources.Clear();
+    }
 }

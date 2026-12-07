@@ -28,10 +28,8 @@ public class SoundSetting
 // 게임 전체 사운드 관리
 // 04Prefabs/AudioManager 프리팹을 씬에 배치하고 Inspector에서 오디오/볼륨을 조절
 // 플레이 중에도 Inspector 값을 바꾸면 바로 반영됨
-public class AudioManager : MonoBehaviour
+public class AudioManager : Singleton<AudioManager>
 {
-    public static AudioManager Instance { get; private set; }
-
     [Header("Master")]
     [SerializeField, Range(0f, 1f)]
     private float masterVolume = 1f;        // 전체 볼륨
@@ -93,14 +91,10 @@ public class AudioManager : MonoBehaviour
     private bool isMuted;
     private static bool warnedMissing;
 
-    private void Awake()
+    protected override void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
+        base.Awake();
+        if (Instance != this) return;
 
         // 효과음 채널 생성
         sfxSources = new AudioSource[Mathf.Max(1, sfxChannelCount)];
@@ -120,11 +114,6 @@ public class AudioManager : MonoBehaviour
     private void Start()
     {
         if (playBgmOnStart) PlayBGM(bgmClip);
-    }
-
-    private void OnDestroy()
-    {
-        if (Instance == this) Instance = null;
     }
 
     private void Update()

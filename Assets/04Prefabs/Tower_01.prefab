@@ -136,9 +136,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 798816030270469831}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 350682d164a522f4d953cc8a2e7d4542, type: 3}
+  m_Script: {fileID: 11500000, guid: 59f79c002f9c6c04293be2cd15dcaae5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::CannonTower
   towerTemplate: {fileID: 11400000, guid: ef3e5086b66fd3349a9098416d7e72c2, type: 2}
   spawnPoint: {fileID: 8983300446131943330}
   projectilePrefab: {fileID: 4750969154393385915, guid: b205e927828bfa343b870c2e615d3e39, type: 3}

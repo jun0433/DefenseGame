@@ -1,20 +1,20 @@
 using UnityEngine;
 
+/// <summary>SlowTower의 자식 트리거. 범위에 들어온 적에게 감속을 등록/해제</summary>
 public class Slow : MonoBehaviour
 {
-    private TowerWeapon towerWeapon;
+    private SlowTower slowTower;
 
     private void Awake()
     {
-        towerWeapon = GetComponentInParent<TowerWeapon>();    
+        slowTower = GetComponentInParent<SlowTower>();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.CompareTag("Enemy")) return;
 
-        var enemy = collision.GetComponent<Enemy>();
-        enemy.TimeOffset += enemy.TimeOffset * towerWeapon.Slow;
+        collision.GetComponent<Enemy>().AddSlow(slowTower);
         AudioManager.Play(SFX.SlowFrost);
     }
 
@@ -22,6 +22,6 @@ public class Slow : MonoBehaviour
     {
         if (!collision.CompareTag("Enemy")) return;
 
-        collision.GetComponent<Enemy>().ResetTimeOffset();
+        collision.GetComponent<Enemy>().RemoveSlow(slowTower);
     }
 }

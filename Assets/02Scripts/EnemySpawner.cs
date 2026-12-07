@@ -1,11 +1,10 @@
-using UnityEngine;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
-public class EnemySpawner : MonoBehaviour
+public class EnemySpawner : Singleton<EnemySpawner>
 {
-
-
     [SerializeField]
     private GameObject enemyHPPrefab;   // 적 체력 출력 Slider 프리팹
 
@@ -15,115 +14,112 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField]
     private Transform[] wayPoints;  // 현재 스테이지의 이동 경로
 
-    [SerializeField]
-    private PlayerHP playerHP;      // 플레이어 HP
-
-    [SerializeField]
-    private PlayerGold playerGold;  // 플레이어 골드 정보
-
-    private Wave currentWave;   // 현재 웨브
-    private List<Enemy> enemyList;  // 현재 맵에 존재하는 모든 적의 정보
+    private readonly List<Enemy> enemyList = new List<Enemy>();  // 현재 맵에 존재하는 모든 적
+    private Wave currentWave;       // 현재 웨이브 정보
     private int currentEnemyCount;  // 현재 웨이브에 남아있는 적
+    private bool isSpawning;        // 적을 생성하는 중인지
+    private bool isWaveActive;      // 웨이브 진행 중 (생성 중이거나 적이 남아있음)
 
-    // 적의 생성과 삭제는 EnemySpanwer에서 하기 때문에 Set 필요 X
-    public List<Enemy> EnemyList => enemyList;
+    // 적 생성/삭제는 EnemySpawner만 하기 때문에 외부에는 읽기 전용으로 공개
+    public IReadOnlyList<Enemy> EnemyList => enemyList;
 
-    // 현재 웨이브의 적, 최대 적
+    // 현재 웨이브의 남은 적, 최대 적
     public int CurrentEnemyCount => currentEnemyCount;
     public int MaxEnemyCount => currentWave.maxEnemyCount;
+    public bool IsWaveRunning => isWaveActive;
 
-
-    private void Awake()
-    {
-        // 적 리스트 메모리 할당
-        enemyList = new List<Enemy>();
-
-        // 적 생성 코루틴 메소드 호출
-        StartCoroutine(nameof(SpawnEnemy));
-    }
+    public event Action<int, int> OnEnemyCountChanged;  // (남은 적, 최대 적)
+    public event Action OnWaveFinished;                 // 웨이브의 적 생성이 끝나고 모두 사라짐
 
     public void StartWave(Wave wave)
     {
-        // 매개변수로 받아온 웨이브 정보 저장
-        currentWave = wave;
-        // 초기화
-        currentEnemyCount = currentWave.maxEnemyCount;
+        if (isWaveActive) return;
 
-        // 현재 웨이브 시작
-        StartCoroutine(nameof(SpawnEnemy));
+        currentWave = wave;
+        currentEnemyCount = currentWave.maxEnemyCount;
+        isWaveActive = true;
+        OnEnemyCountChanged?.Invoke(currentEnemyCount, MaxEnemyCount);
+
+        StartCoroutine(SpawnEnemy());
     }
 
     private IEnumerator SpawnEnemy()
     {
+        isSpawning = true;
 
-        // 현재 웨이브에서 생성한 적 숫자
-        int spawnEnemyCount = 0;
-
-        // 현재 웨이브에서 생성되어야 하는 적 숫자만큼 적을 생성
-        while (spawnEnemyCount < currentWave.maxEnemyCount)
+        for (int i = 0; i < currentWave.maxEnemyCount; ++i)
         {
-            // 웨이브에 등장하는 적의 종류가 여러 종류일때 랜덤 생성
-            int enemyIndex = Random.Range(0, currentWave.enemyPrefabs.Length);
+            // 웨이브에 등장하는 적 종류 중 임의로 선택
+            GameObject prefab = currentWave.enemyPrefabs[UnityEngine.Random.Range(0, currentWave.enemyPrefabs.Length)];
 
-            var clone = Instantiate(currentWave.enemyPrefabs[enemyIndex]);    // 적 오브젝트 생성
-            Enemy enemy = clone.GetComponent<Enemy>();      // 방금 생성된 적의 Enemy 컴포넌트
+            var clone = PoolManager.Instance.Spawn(prefab, wayPoints[0].position, Quaternion.identity);
+            Enemy enemy = clone.GetComponent<Enemy>();
 
-            // 자신의 정보 
-            enemy.Setup(this, wayPoints); //wayPoints 정보를 매개변수로 Setup 호출
-            enemyList.Add(enemy);   // 리스트에 방금 생선한 적 정보 저장
+            enemy.Setup(wayPoints);
+            enemyList.Add(enemy);
+            enemy.HPBar = SpawnEnemyHP(enemy);   // 적 체력을 출력하는 UI
 
-            SpawnEnemyHP(clone);    // 적 체력을 출력하는 UI 생성 및 설정
-
-            // 현재 웨이브 생성 숫자
-            spawnEnemyCount++;
-
-            // 각 웨이브마다 spawnTIme이 다름
-            yield return new WaitForSeconds(currentWave.spawnTime);     // spawnTime 시간 동안 대기
+            // 마지막 적 이후에는 기다리지 않음
+            if (i < currentWave.maxEnemyCount - 1)
+            {
+                yield return new WaitForSeconds(currentWave.spawnTime);
+            }
         }
+
+        isSpawning = false;
+        CheckWaveFinished();
     }
 
-    public void DestroyEnemy(EnemyDestroyType type, Enemy enemy, int gold)
+    // Enemy.OnDie()에서 호출
+    public void DestroyEnemy(EnemyDestroyType type, Enemy enemy)
     {
-        // 적이 목표 지점까지 도착했을 떄
-        if(type == EnemyDestroyType.Arrive)
+        // 이미 처리된 적 (중복 호출 방지)
+        if (!enemyList.Remove(enemy)) return;
+
+        if (type == EnemyDestroyType.Arrive)
         {
-            playerHP.TakeDamage(1);
+            // 적이 목표 지점까지 도착
+            PlayerHP.Instance.TakeDamage(1);
         }
-        // 적이 플레이어의 공격에 사망했을 때
-        else if(type == EnemyDestroyType.Kill)
+        else if (type == EnemyDestroyType.Kill)
         {
-            playerGold.CurrentGold += gold;
+            // 플레이어의 공격에 사망
+            PlayerGold.Instance.Add(enemy.Gold);
             AudioManager.Play(SFX.EnemyDie);
             AudioManager.Play(SFX.Coin);
         }
 
-        // 적이 사망할 때마다 현재 웨이브의 생존 적 숫자 감소
         currentEnemyCount--;
+        OnEnemyCountChanged?.Invoke(currentEnemyCount, MaxEnemyCount);
 
-        // 리스트에서 사망하는 적 정보 삭제
-        enemyList.Remove(enemy);
-        // 적 오브젝트 삭제
-        Destroy(enemy.gameObject); 
+        // 체력 UI와 적 오브젝트를 풀에 반납
+        PoolManager.Instance.Despawn(enemy.HPBar);
+        enemy.HPBar = null;
+        PoolManager.Instance.Despawn(enemy.gameObject);
+
+        CheckWaveFinished();
     }
 
-    private void SpawnEnemyHP(GameObject enemy)
+    private void CheckWaveFinished()
     {
-        // 적 체력을 출력하는 UI 생성
-        var clone = Instantiate(enemyHPPrefab);
+        if (!isWaveActive || isSpawning || enemyList.Count > 0) return;
 
-        // UI 오브젝트를 parent(Canvas or Canvas의 자식)의 자식으로 설정
-        // UI는 Canvas의 자식으로 설정
-        clone.transform.SetParent(hpUIParent);
+        isWaveActive = false;
+        OnWaveFinished?.Invoke();
+    }
 
-        // 계층 설정 바귄 크기 다시 설정
+    private GameObject SpawnEnemyHP(Enemy enemy)
+    {
+        // 적 체력 UI는 Canvas의 자식으로 생성
+        var clone = PoolManager.Instance.Spawn(enemyHPPrefab, hpUIParent);
+
+        // 계층 설정으로 바뀐 크기 다시 설정
         clone.transform.localScale = Vector3.one;
 
-        // UI가 추적할 대상을 방금 생성한 적 오브젝트로 설정
-        clone.GetComponent<FollowTargetUI>().SetTarget(enemy.GetComponent<Enemy>().HUDPoint);
+        // UI가 따라다닐 대상과 체력 정보 설정
+        clone.GetComponent<FollowTargetUI>().SetTarget(enemy.HUDPoint);
+        clone.GetComponent<EnemyHPViewer>().Setup(enemy.HP);
 
-        // UI에 방금 생성한 적 오브젝트의 체력 정보를 출력
-        clone.GetComponent<EnemyHPViewer>().Setup(enemy.GetComponent<EnemyHP>());
-
-
+        return clone;
     }
 }

@@ -16,19 +16,13 @@ public class FollowTargetUI : MonoBehaviour
 
     public void SetTarget(Transform target) => this.target = target;
 
+    // 오브젝트의 위치가 갱신된 이후에 UI도 함께 위치를 설정하도록 LateUpdate()에서 처리
+    // (대상이 사라지면 EnemySpawner가 이 UI도 풀에 반납함)
     private void LateUpdate()
     {
-        // 적이 파괴되면 UI 삭제
-        if (target == null)
-        {
-           Destroy(gameObject);
-            return;
-        }
+        if (target == null || !target.gameObject.activeInHierarchy) return;
 
-        // 오브젝트의 위치가 갱신된 이후에 UI도 함께 위치를 설정하도록 하기 위해 LateUpdate()에서 호출
-
-        // 오브젝트의 월드 좌표를 기준으로 화면의 좌표값을 구함
-
+        // 오브젝트의 월드 좌표를 기준으로 화면 좌표를 구함
         rectTransform.position = mainCamera.WorldToScreenPoint(target.position);
     }
 }

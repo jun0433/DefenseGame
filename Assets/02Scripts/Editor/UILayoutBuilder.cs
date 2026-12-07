@@ -55,10 +55,7 @@ public static class UILayoutBuilder
         var anyText = canvasGO.GetComponentInChildren<TextMeshProUGUI>(true);
         font = anyText != null ? anyText.font : TMP_Settings.defaultFontAsset;
 
-        var playerHP = Object.FindAnyObjectByType<PlayerHP>(FindObjectsInactive.Include);
-        var playerGold = Object.FindAnyObjectByType<PlayerGold>(FindObjectsInactive.Include);
         var waveSystem = Object.FindAnyObjectByType<WaveSystem>(FindObjectsInactive.Include);
-        var enemySpawner = Object.FindAnyObjectByType<EnemySpawner>(FindObjectsInactive.Include);
 
         // ---------------------------------------------------------------- Camera + Background
         var cam = Camera.main;
@@ -192,7 +189,6 @@ public static class UILayoutBuilder
             var card = Undo.AddComponent<UITowerShopCard>(b.gameObject);
             var cso = new SerializedObject(card);
             cso.FindProperty("towerTemplate").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TowerTemplateSO>("Assets/06Database/" + assets[i] + ".asset");
-            cso.FindProperty("playerGold").objectReferenceValue = playerGold;
             cso.FindProperty("icon").objectReferenceValue = iconImg;
             cso.FindProperty("nameText").objectReferenceValue = nm;
             cso.FindProperty("priceText").objectReferenceValue = priceT;
@@ -283,10 +279,6 @@ public static class UILayoutBuilder
         // ---------------------------------------------------------------- Controller
         var hud = Undo.AddComponent<UIHUDController>(canvasGO);
         var so2 = new SerializedObject(hud);
-        so2.FindProperty("playerHP").objectReferenceValue = playerHP;
-        so2.FindProperty("playerGold").objectReferenceValue = playerGold;
-        so2.FindProperty("waveSystem").objectReferenceValue = waveSystem;
-        so2.FindProperty("enemySpawner").objectReferenceValue = enemySpawner;
         so2.FindProperty("hpFill").objectReferenceValue = hpFill;
         so2.FindProperty("waveFill").objectReferenceValue = waveFill;
         so2.FindProperty("enemyFill").objectReferenceValue = enemyFill;

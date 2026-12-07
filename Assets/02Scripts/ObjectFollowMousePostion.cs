@@ -1,18 +1,10 @@
 using UnityEngine;
 
+// 타워 건설 모드에서 마우스를 따라다니는 임시 타워
 public class ObjectFollowMousePostion : MonoBehaviour
 {
-    private ObjectDetector objectDetector;
-
-    public void Setup(ObjectDetector objectDetector)
-    {
-        this.objectDetector = objectDetector;
-    }
-
     private void Update()
     {
-        if (objectDetector == null) return;
-
-        transform.position = objectDetector.GetPointerWolrdPosition();
+        transform.position = ObjectDetector.Instance.GetPointerWorldPosition();
     }
 }

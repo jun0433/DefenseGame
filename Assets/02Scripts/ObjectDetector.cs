@@ -1,23 +1,18 @@
-using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class ObjectDetector : MonoBehaviour
+public class ObjectDetector : Singleton<ObjectDetector>
 {
-    [SerializeField]
-    private TowerSpawner towerSpawner;
-    [SerializeField]
-    private UIPopupTower uiPopupTower;
-
     private Camera mainCamera;
     private Vector2 screenPoint;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         mainCamera = Camera.main;
     }
 
-    public Vector3 GetPointerWolrdPosition()
+    public Vector3 GetPointerWorldPosition()
     {
         Vector3 worldPoint = mainCamera.ScreenToWorldPoint(screenPoint);
         worldPoint.z = 0;
@@ -25,38 +20,34 @@ public class ObjectDetector : MonoBehaviour
         return worldPoint;
     }
 
+    // PlayerInput 이벤트에 연결 (포인터 위치)
     public void Onpoint(InputAction.CallbackContext context)
     {
         screenPoint = context.ReadValue<Vector2>();
     }
 
+    // PlayerInput 이벤트에 연결 (클릭)
     public void OnClick(InputAction.CallbackContext context)
     {
-        // 버튼 누르거나 뗄 떄 호출
+        // 버튼을 눌렀을 때 한 번만 처리
         if (!context.performed) return;
-
-        // 버튼 눌렀을 떄 true  반환 (뗄 때 호출 X)
         if (!context.ReadValueAsButton()) return;
 
-        // 카메라 위치에서 화면의 터치 위치를 관통하는 Raycast 생성
-        // ray.origin : 광선의 시작 위치
-        // ray.direction : 광선의 진행 방향
+        // 카메라 위치에서 화면의 클릭 위치를 관통하는 광선
         Ray ray = mainCamera.ScreenPointToRay(screenPoint);
 
-        // 2D 모니터를 통해 3D 월드의 오브젝트를 마우스로 선택하는 방법
-        // 광선과 충돌하는 오브젝트를 검출해 hit에 저장
+        // 2D 게임이지만 타일/타워는 3D 콜라이더(BoxCollider)로 클릭을 감지
         if (Physics.Raycast(ray, out var hit, Mathf.Infinity))
         {
-            // 광선과 충돌한 오브젝트의 태그가 Tile 이면
             if (hit.transform.CompareTag("Tile"))
             {
-                // 타워를 생성하는 TrySpawnTower() 호출
-                towerSpawner.TrySpawnTower(hit.transform);
+                // 타일 클릭: 타워 건설 시도
+                TowerSpawner.Instance.TrySpawnTower(hit.transform);
             }
-            // 타워를 선택하면 해당 타워 정보를 출력하는 타워 Popup On
             else if (hit.transform.CompareTag("Tower"))
             {
-                uiPopupTower.OnPopup(hit.transform);
+                // 타워 클릭: 타워 정보 팝업
+                UIPopupTower.Instance.OnPopup(hit.transform);
             }
         }
     }

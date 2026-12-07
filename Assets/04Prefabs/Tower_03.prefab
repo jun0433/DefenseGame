@@ -154,18 +154,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2725592736138658982}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 350682d164a522f4d953cc8a2e7d4542, type: 3}
+  m_Script: {fileID: 11500000, guid: db0041ac35af80846a532c23ba60e370, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::SlowTower
   towerTemplate: {fileID: 11400000, guid: 6053f7bf8ae73f2418acc5980772ec01, type: 2}
-  spawnPoint: {fileID: 0}
-  weaponType: 2
-  projectilePrefab: {fileID: 0}
-  lineRenderer: {fileID: 0}
-  hitEffect: {fileID: 0}
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!65 &1992566771651378403
 BoxCollider:
   m_ObjectHideFlags: 0

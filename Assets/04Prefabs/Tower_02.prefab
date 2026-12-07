@@ -138,13 +138,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1705098367538036215}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 350682d164a522f4d953cc8a2e7d4542, type: 3}
+  m_Script: {fileID: 11500000, guid: 25b7184f3df663345ac25e39ad065b1e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::LaserTower
   towerTemplate: {fileID: 11400000, guid: dc3bd42dccc0c394898e91c731b64fea, type: 2}
   spawnPoint: {fileID: 6757522361675383907}
-  weaponType: 1
-  projectilePrefab: {fileID: 0}
   lineRenderer: {fileID: 1999203400483114867}
   hitEffect: {fileID: 2523611553141448530}
   targetLayer:
