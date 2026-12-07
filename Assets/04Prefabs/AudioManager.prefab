@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1739204857261038465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5528174093716254821}
+  - component: {fileID: 8812093746152093114}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5528174093716254821
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739204857261038465}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8812093746152093114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739204857261038465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59d465a636fe445884d8205587a7de95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  masterVolume: 1
+  sfxVolume: 0.8
+  muteKeyEnabled: 1
+  sfxChannelCount: 16
+  bgmClip: {fileID: 8300000, guid: 442b71f02541443bb310666e1c94bfe0, type: 3}
+  bgmVolume: 0.45
+  playBgmOnStart: 1
+  cannonShoot:
+    clip: {fileID: 8300000, guid: 99fe6d30b1eb4ea59e92507bb36866d6, type: 3}
+    volume: 0.55
+    minInterval: 0.05
+    pitchRandom: 0.08
+  laserStart:
+    clip: {fileID: 8300000, guid: 7f766c62645640178a58790f802802e6, type: 3}
+    volume: 0.45
+    minInterval: 0.1
+    pitchRandom: 0.05
+  laserLoopClip: {fileID: 8300000, guid: 691ed57aced741408475938476a07acb, type: 3}
+  laserLoopVolume: 0.25
+  slowFrost:
+    clip: {fileID: 8300000, guid: 498d6139da834f45b85ae95ad43b7b72, type: 3}
+    volume: 0.45
+    minInterval: 0.3
+    pitchRandom: 0.06
+  buff:
+    clip: {fileID: 8300000, guid: d9c08585825c4e7ea577ecb3c2607ccb, type: 3}
+    volume: 0.7
+    minInterval: 0.2
+    pitchRandom: 0
+  build:
+    clip: {fileID: 8300000, guid: b869498f6a9b42ca8e3df3f131068ff5, type: 3}
+    volume: 0.8
+    minInterval: 0.05
+    pitchRandom: 0.03
+  upgrade:
+    clip: {fileID: 8300000, guid: d8171610c61b40feac5162a5bc204216, type: 3}
+    volume: 0.75
+    minInterval: 0.05
+    pitchRandom: 0
+  sell:
+    clip: {fileID: 8300000, guid: 6c5e7a91526e4d3e95535ad47f91f1cb, type: 3}
+    volume: 0.65
+    minInterval: 0.05
+    pitchRandom: 0
+  hit:
+    clip: {fileID: 8300000, guid: 94ef2c9c38e44aeda8f88677737e608d, type: 3}
+    volume: 0.5
+    minInterval: 0.04
+    pitchRandom: 0.12
+  enemyDie:
+    clip: {fileID: 8300000, guid: 3b291e3ad97b4b86a306042836f1a0d0, type: 3}
+    volume: 0.6
+    minInterval: 0.05
+    pitchRandom: 0.1
+  coin:
+    clip: {fileID: 8300000, guid: 12a63ac89dc745649fd48421acc5f6bd, type: 3}
+    volume: 0.35
+    minInterval: 0.06
+    pitchRandom: 0.04
+  waveStart:
+    clip: {fileID: 8300000, guid: bd73f6e80a6141f7bc7bfd538b31f078, type: 3}
+    volume: 0.8
+    minInterval: 0.5
+    pitchRandom: 0
+  baseDamage:
+    clip: {fileID: 8300000, guid: 317d2481b27b4062b8187672503bab9e, type: 3}
+    volume: 0.85
+    minInterval: 0.15
+    pitchRandom: 0.05
+  error:
+    clip: {fileID: 8300000, guid: 64623b9463ba4502bf97b0eb9a759fa0, type: 3}
+    volume: 0.55
+    minInterval: 0.15
+    pitchRandom: 0

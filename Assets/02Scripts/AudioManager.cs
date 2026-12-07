@@ -2,85 +2,96 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-// 효과음 종류 (Resources/Audio/SFX_<이름>.wav 파일과 이름이 같아야 함)
+// 효과음 종류
 public enum SFX
 {
     CannonShoot = 0, LaserStart, SlowFrost, Buff, Hit, EnemyDie, Coin,
     Build, Upgrade, Sell, WaveStart, BaseDamage, Error
 }
 
+// 효과음 하나의 설정 (Inspector에서 오디오 파일과 볼륨을 직접 지정)
+[System.Serializable]
+public class SoundSetting
+{
+    public AudioClip clip;                  // 재생할 오디오 파일
+    [Range(0f, 1f)]
+    public float volume = 0.7f;             // 볼륨
+    [Range(0f, 1f)]
+    public float minInterval = 0.05f;       // 같은 소리 최소 재생 간격(초), 너무 자주 겹치는 것 방지
+    [Range(0f, 0.3f)]
+    public float pitchRandom = 0.05f;       // 재생할 때마다 피치를 +-이 값만큼 랜덤 변경
+
+    [System.NonSerialized]
+    public float lastPlayTime = -100f;
+}
+
 // 게임 전체 사운드 관리
-// 씬에 따로 배치하지 않아도 게임 시작 시 자동으로 생성됨
-// 씬에 직접 배치하면 Inspector에서 볼륨을 조절할 수 있음
+// 04Prefabs/AudioManager 프리팹을 씬에 배치하고 Inspector에서 오디오/볼륨을 조절
+// 플레이 중에도 Inspector 값을 바꾸면 바로 반영됨
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    [Header("Volume")]
-    [SerializeField, Range(0, 1)]
-    private float bgmVolume = 0.45f;    // 배경음 볼륨
-    [SerializeField, Range(0, 1)]
-    private float sfxVolume = 0.8f;     // 효과음 볼륨
+    [Header("Master")]
+    [SerializeField, Range(0f, 1f)]
+    private float masterVolume = 1f;        // 전체 볼륨
+    [SerializeField, Range(0f, 1f)]
+    private float sfxVolume = 0.8f;         // 효과음 전체 볼륨 (각 효과음 볼륨에 곱해짐)
     [SerializeField]
-    private int sfxChannelCount = 16;   // 동시에 재생 가능한 효과음 수
+    private bool muteKeyEnabled = true;     // M 키로 음소거 토글
+    [SerializeField]
+    private int sfxChannelCount = 16;       // 동시에 재생 가능한 효과음 수
 
     [Header("BGM")]
     [SerializeField]
-    private string bgmName = "BGM_Main";
+    private AudioClip bgmClip;
+    [SerializeField, Range(0f, 1f)]
+    private float bgmVolume = 0.45f;
+    [SerializeField]
+    private bool playBgmOnStart = true;
 
-    // 효과음별 세부 설정 (볼륨, 같은 소리의 최소 재생 간격, 피치 랜덤 범위)
-    private struct SfxSetting
-    {
-        public float volume, minInterval, pitchRandom;
-        public SfxSetting(float volume, float minInterval, float pitchRandom)
-        {
-            this.volume = volume; this.minInterval = minInterval; this.pitchRandom = pitchRandom;
-        }
-    }
+    [Header("Tower")]
+    [SerializeField]
+    private SoundSetting cannonShoot = new SoundSetting();
+    [SerializeField]
+    private SoundSetting laserStart = new SoundSetting();
+    [SerializeField]
+    private AudioClip laserLoopClip;        // 레이저가 나가는 동안 반복 재생
+    [SerializeField, Range(0f, 1f)]
+    private float laserLoopVolume = 0.25f;
+    [SerializeField]
+    private SoundSetting slowFrost = new SoundSetting();
+    [SerializeField]
+    private SoundSetting buff = new SoundSetting();
+    [SerializeField]
+    private SoundSetting build = new SoundSetting();
+    [SerializeField]
+    private SoundSetting upgrade = new SoundSetting();
+    [SerializeField]
+    private SoundSetting sell = new SoundSetting();
 
-    private static readonly Dictionary<SFX, SfxSetting> settings = new Dictionary<SFX, SfxSetting>
-    {
-        { SFX.CannonShoot, new SfxSetting(0.55f, 0.05f, 0.08f) },
-        { SFX.LaserStart,  new SfxSetting(0.45f, 0.10f, 0.05f) },
-        { SFX.SlowFrost,   new SfxSetting(0.45f, 0.30f, 0.06f) },
-        { SFX.Buff,        new SfxSetting(0.70f, 0.20f, 0.00f) },
-        { SFX.Hit,         new SfxSetting(0.50f, 0.04f, 0.12f) },
-        { SFX.EnemyDie,    new SfxSetting(0.60f, 0.05f, 0.10f) },
-        { SFX.Coin,        new SfxSetting(0.35f, 0.06f, 0.04f) },
-        { SFX.Build,       new SfxSetting(0.80f, 0.05f, 0.03f) },
-        { SFX.Upgrade,     new SfxSetting(0.75f, 0.05f, 0.00f) },
-        { SFX.Sell,        new SfxSetting(0.65f, 0.05f, 0.00f) },
-        { SFX.WaveStart,   new SfxSetting(0.80f, 0.50f, 0.00f) },
-        { SFX.BaseDamage,  new SfxSetting(0.85f, 0.15f, 0.05f) },
-        { SFX.Error,       new SfxSetting(0.55f, 0.15f, 0.00f) },
-    };
+    [Header("Enemy")]
+    [SerializeField]
+    private SoundSetting hit = new SoundSetting();
+    [SerializeField]
+    private SoundSetting enemyDie = new SoundSetting();
+    [SerializeField]
+    private SoundSetting coin = new SoundSetting();
 
-    private readonly Dictionary<SFX, AudioClip> clips = new Dictionary<SFX, AudioClip>();
-    private readonly Dictionary<SFX, float> lastPlayTime = new Dictionary<SFX, float>();
+    [Header("System")]
+    [SerializeField]
+    private SoundSetting waveStart = new SoundSetting();
+    [SerializeField]
+    private SoundSetting baseDamage = new SoundSetting();
+    [SerializeField]
+    private SoundSetting error = new SoundSetting();
+
     private AudioSource[] sfxSources;
     private AudioSource bgmSource;
+    private readonly List<AudioSource> loopSources = new List<AudioSource>();
     private int nextChannel;
     private bool isMuted;
-
-    public float BgmVolume
-    {
-        get => bgmVolume;
-        set { bgmVolume = Mathf.Clamp01(value); ApplyVolume(); PlayerPrefs.SetFloat("BgmVolume", bgmVolume); }
-    }
-    public float SfxVolume
-    {
-        get => sfxVolume;
-        set { sfxVolume = Mathf.Clamp01(value); ApplyVolume(); PlayerPrefs.SetFloat("SfxVolume", sfxVolume); }
-    }
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void AutoCreate()
-    {
-        if (Instance == null && FindAnyObjectByType<AudioManager>() == null)
-        {
-            new GameObject("AudioManager").AddComponent<AudioManager>();
-        }
-    }
+    private static bool warnedMissing;
 
     private void Awake()
     {
@@ -90,65 +101,77 @@ public class AudioManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
-
-        bgmVolume = PlayerPrefs.GetFloat("BgmVolume", bgmVolume);
-        sfxVolume = PlayerPrefs.GetFloat("SfxVolume", sfxVolume);
-
-        // 효과음 로드
-        foreach (SFX type in System.Enum.GetValues(typeof(SFX)))
-        {
-            var clip = Resources.Load<AudioClip>("Audio/SFX_" + type);
-            if (clip != null) clips[type] = clip;
-            else Debug.LogWarning($"[AudioManager] Missing Resources/Audio/SFX_{type}");
-        }
 
         // 효과음 채널 생성
-        sfxSources = new AudioSource[sfxChannelCount];
-        for (int i = 0; i < sfxChannelCount; ++i)
+        sfxSources = new AudioSource[Mathf.Max(1, sfxChannelCount)];
+        for (int i = 0; i < sfxSources.Length; ++i)
         {
             sfxSources[i] = gameObject.AddComponent<AudioSource>();
             sfxSources[i].playOnAwake = false;
         }
 
-        // 배경음 재생
+        // 배경음 채널 생성
         bgmSource = gameObject.AddComponent<AudioSource>();
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
         bgmSource.priority = 0;
-        bgmSource.clip = Resources.Load<AudioClip>("Audio/" + bgmName);
-        bgmSource.volume = bgmVolume;
-        if (bgmSource.clip != null) bgmSource.Play();
+    }
+
+    private void Start()
+    {
+        if (playBgmOnStart) PlayBGM(bgmClip);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 
     private void Update()
     {
         // M 키로 전체 음소거 토글
-        if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
+        if (muteKeyEnabled && Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
         {
             isMuted = !isMuted;
-            AudioListener.volume = isMuted ? 0f : 1f;
+        }
+
+        // Inspector 볼륨 변경을 실시간 반영
+        AudioListener.volume = isMuted ? 0f : masterVolume;
+        bgmSource.volume = bgmVolume;
+
+        loopSources.RemoveAll(s => s == null);
+        for (int i = 0; i < loopSources.Count; ++i)
+        {
+            loopSources[i].volume = laserLoopVolume * sfxVolume;
         }
     }
 
     // 어디서든 AudioManager.Play(SFX.Hit) 형태로 호출
     public static void Play(SFX type)
     {
-        if (Instance != null) Instance.PlaySFX(type);
+        if (Instance == null)
+        {
+            if (!warnedMissing)
+            {
+                Debug.LogWarning("[AudioManager] No AudioManager in scene. Drag 04Prefabs/AudioManager prefab into the scene.");
+                warnedMissing = true;
+            }
+            return;
+        }
+        Instance.PlaySFX(type);
     }
 
     public void PlaySFX(SFX type)
     {
-        if (!clips.TryGetValue(type, out var clip)) return;
-
-        var setting = settings[type];
+        var setting = GetSetting(type);
+        if (setting == null || setting.clip == null) return;
 
         // 같은 소리가 너무 자주 겹치지 않도록 제한
         float now = Time.unscaledTime;
-        if (lastPlayTime.TryGetValue(type, out float last) && now - last < setting.minInterval) return;
-        lastPlayTime[type] = now;
+        if (now - setting.lastPlayTime < setting.minInterval) return;
+        setting.lastPlayTime = now;
 
-        // 비어있는 채널 찾기 (없으면 가장 오래된 채널 사용)
+        // 비어있는 채널 찾기 (없으면 순서대로 덮어씀)
         AudioSource source = null;
         for (int i = 0; i < sfxSources.Length; ++i)
         {
@@ -158,29 +181,55 @@ public class AudioManager : MonoBehaviour
         if (source == null) source = sfxSources[nextChannel];
         nextChannel = (nextChannel + 1) % sfxSources.Length;
 
-        source.clip = clip;
+        source.clip = setting.clip;
         source.volume = setting.volume * sfxVolume;
         source.pitch = 1f + Random.Range(-setting.pitchRandom, setting.pitchRandom);
         source.Play();
     }
 
-    // 레이저처럼 계속 재생되는 소리를 위한 AudioSource 생성 (owner 오브젝트에 붙음)
-    public static AudioSource CreateLoopSource(GameObject owner, string clipName, float volume)
+    public void PlayBGM(AudioClip clip)
     {
-        var clip = Resources.Load<AudioClip>("Audio/" + clipName);
-        if (clip == null) return null;
+        if (clip == null) return;
+        bgmSource.clip = clip;
+        bgmSource.volume = bgmVolume;
+        bgmSource.Play();
+    }
+
+    public void StopBGM() => bgmSource.Stop();
+
+    // 레이저 타워용 반복 재생 AudioSource 생성 (owner 오브젝트에 붙어서 같이 삭제됨)
+    public static AudioSource CreateLaserLoopSource(GameObject owner)
+    {
+        if (Instance == null || Instance.laserLoopClip == null) return null;
 
         var source = owner.AddComponent<AudioSource>();
-        source.clip = clip;
+        source.clip = Instance.laserLoopClip;
         source.loop = true;
         source.playOnAwake = false;
         source.spatialBlend = 0f;
-        source.volume = volume * (Instance != null ? Instance.sfxVolume : 1f);
+        source.volume = Instance.laserLoopVolume * Instance.sfxVolume;
+        Instance.loopSources.Add(source);
         return source;
     }
 
-    private void ApplyVolume()
+    private SoundSetting GetSetting(SFX type)
     {
-        if (bgmSource != null) bgmSource.volume = bgmVolume;
+        switch (type)
+        {
+            case SFX.CannonShoot: return cannonShoot;
+            case SFX.LaserStart:  return laserStart;
+            case SFX.SlowFrost:   return slowFrost;
+            case SFX.Buff:        return buff;
+            case SFX.Hit:         return hit;
+            case SFX.EnemyDie:    return enemyDie;
+            case SFX.Coin:        return coin;
+            case SFX.Build:       return build;
+            case SFX.Upgrade:     return upgrade;
+            case SFX.Sell:        return sell;
+            case SFX.WaveStart:   return waveStart;
+            case SFX.BaseDamage:  return baseDamage;
+            case SFX.Error:       return error;
+        }
+        return null;
     }
 }

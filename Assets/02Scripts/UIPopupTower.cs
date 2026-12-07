@@ -28,6 +28,9 @@ public class UIPopupTower : MonoBehaviour
     [SerializeField]
     private SystemTextViwer systemTextViewer;
 
+    [SerializeField]
+    private float iconScale = 1f;   // 타워 이미지 크기 배율 (UI 레이아웃용)
+
     private TowerWeapon currentTower;
 
     private void Awake()
@@ -68,12 +71,12 @@ public class UIPopupTower : MonoBehaviour
         // 타워 타입에 따라 UI 출력
         if (currentTower.WeaponType == WeaponType.Cannon || currentTower.WeaponType == WeaponType.Laser)
         {
-            imageTower.rectTransform.sizeDelta = new Vector2(88, 59);
+            imageTower.rectTransform.sizeDelta = new Vector2(88, 59) * iconScale;
             textDamage.text = $"Damage: {currentTower.Damage}" + $" + <color=red>{currentTower.AddedDamage:F1}</color>";
         }
         else
         {
-            imageTower.rectTransform.sizeDelta = new Vector2(59, 59);
+            imageTower.rectTransform.sizeDelta = new Vector2(59, 59) * iconScale;
 
             if(currentTower.WeaponType == WeaponType.Slow)
             {

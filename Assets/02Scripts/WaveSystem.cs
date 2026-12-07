@@ -13,6 +13,7 @@ public class WaveSystem : MonoBehaviour
     // 웨이브 정보 출력
     public int CurrnetWave => currentWaveIndex + 1;
     public int MaxWave => waves.Length;
+    public Wave[] Waves => waves;   // UI: 다음 웨이브 미리보기용
 
     public void StartWave()
     {

@@ -75,7 +75,7 @@ public class TowerWeapon : MonoBehaviour
         if (weaponType == WeaponType.Laser)
         {
             // 레이저 지속음 (타워에 붙어서 같이 삭제됨)
-            laserAudio = AudioManager.CreateLoopSource(gameObject, "SFX_LaserLoop", 0.25f);
+            laserAudio = AudioManager.CreateLaserLoopSource(gameObject);
             DisableLaser();
         }
 
