@@ -20,12 +20,16 @@ public class Enemy : MonoBehaviour, IPoolable
     [SerializeField]
     private int gold = 10;  // 적 사망 시 획득 골드
 
+    private float speedMultiplier = 1f;  // 웨이브 속도 배율
+    private float goldMultiplier = 1f;   // 웨이브 골드 배율
+    private Vector3 baseScale;           // 프리팹 원래 크기
+
     private Transform[] wayPoints;  // 이동 경로
     private int currentIndex;       // 현재 목표지점 인덱스
     private readonly HashSet<SlowTower> slowSources = new HashSet<SlowTower>();  // 현재 영향을 주는 감속 타워
 
     public Transform HUDPoint => hudPoint;
-    public int Gold => gold;
+    public int Gold => Mathf.Max(1, Mathf.RoundToInt(gold * goldMultiplier));
     public EnemyHP HP { get; private set; }
     public bool IsAlive { get; private set; }
 
@@ -45,13 +49,24 @@ public class Enemy : MonoBehaviour, IPoolable
             {
                 if (source != null) slow = Mathf.Max(slow, source.Slow);
             }
-            return Mathf.Min(timeOffset * (1f + slow), Mathf.Max(MaxTimeOffset, timeOffset));
+            float baseOffset = timeOffset / speedMultiplier;
+            return Mathf.Min(baseOffset * (1f + slow), Mathf.Max(MaxTimeOffset, baseOffset));
         }
     }
 
     private void Awake()
     {
         HP = GetComponent<EnemyHP>();
+        baseScale = transform.localScale;
+    }
+
+    /// <summary>EnemySpawner가 생성 직후 호출. 웨이브 배율을 적용 (풀에서 재사용될 때마다 새로 설정)</summary>
+    public void ApplyWaveModifiers(float hpMultiplier, float speedMultiplier, float goldMultiplier, float scale)
+    {
+        this.speedMultiplier = Mathf.Max(0.05f, speedMultiplier);
+        this.goldMultiplier = Mathf.Max(0f, goldMultiplier);
+        transform.localScale = baseScale * scale;
+        HP.SetHPMultiplier(hpMultiplier);
     }
 
     public void Setup(Transform[] wayPoints)

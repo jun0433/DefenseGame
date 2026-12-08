@@ -82,7 +82,7 @@ MonoBehaviour:
   hudPoint: {fileID: 7005886490957427543}
   rotator: {fileID: 7148696371105609278}
   timeOffset: 0.5
-  gold: 50
+  gold: 10
 --- !u!58 &-4782234417690891055
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -131,7 +131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e8b158972b5a09419af57e1df908f2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHP
-  maxHP: 20
+  maxHP: 14
 --- !u!1 &6642866355769892583
 GameObject:
   m_ObjectHideFlags: 0

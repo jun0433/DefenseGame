@@ -46,13 +46,18 @@ public class UIHUDController : MonoBehaviour
         PlayerHP.Instance.OnHPChanged += HandleHPChanged;
         PlayerGold.Instance.OnGoldChanged += HandleGoldChanged;
         WaveSystem.Instance.OnWaveStarted += HandleWaveStarted;
+        WaveSystem.Instance.OnWaveBonus += HandleWaveBonus;
     }
 
     private void OnDisable()
     {
         if (PlayerHP.HasInstance) PlayerHP.Instance.OnHPChanged -= HandleHPChanged;
         if (PlayerGold.HasInstance) PlayerGold.Instance.OnGoldChanged -= HandleGoldChanged;
-        if (WaveSystem.HasInstance) WaveSystem.Instance.OnWaveStarted -= HandleWaveStarted;
+        if (WaveSystem.HasInstance)
+        {
+            WaveSystem.Instance.OnWaveStarted -= HandleWaveStarted;
+            WaveSystem.Instance.OnWaveBonus -= HandleWaveBonus;
+        }
     }
 
     private void Start()
@@ -67,8 +72,15 @@ public class UIHUDController : MonoBehaviour
 
     private void HandleWaveStarted(int wave)
     {
-        ShowBanner($"WAVE {wave}");
+        Wave[] waves = WaveSystem.Instance.Waves;
+        bool boss = waves != null && wave - 1 < waves.Length && waves[wave - 1].isBoss;
+        ShowBanner(boss ? $"<color=#FF6060>BOSS</color> WAVE {wave}" : $"WAVE {wave}");
         RefreshNextWave();
+    }
+
+    private void HandleWaveBonus(int wave, int bonus)
+    {
+        ShowBanner($"WAVE {wave} CLEAR  <color=#FFE66E>+{bonus}G</color>");
     }
 
     private void Update()
@@ -230,6 +242,6 @@ public class UIHUDController : MonoBehaviour
             slot.SetActive(on);
             if (on) { nextWaveIcons[i].sprite = sprites[i]; nextWaveIcons[i].preserveAspect = true; }
         }
-        if (nextWaveCountText != null) nextWaveCountText.text = $"x{w.maxEnemyCount}";
+        if (nextWaveCountText != null) nextWaveCountText.text = w.isBoss ? $"BOSS x{w.maxEnemyCount}" : $"x{w.maxEnemyCount}";
     }
 }

@@ -25,6 +25,9 @@ public class UIPopupTower : Singleton<UIPopupTower>
     private Button buttonUpgrade;
 
     [SerializeField]
+    private UIBranchChoice branchChoice;    // Lv3 → Lv4 갈래 선택 창 (없으면 첫 번째 갈래로 자동 선택)
+
+    [SerializeField]
     private float iconScale = 1f;   // 타워 이미지 크기 배율 (UI 레이아웃용)
 
     private TowerWeapon currentTower;
@@ -45,6 +48,9 @@ public class UIPopupTower : Singleton<UIPopupTower>
 
     public void OnPopup(Transform towerWeapon)
     {
+        if (!GameManager.Instance.IsPlaying || GameManager.Instance.IsPaused) return;
+        if (branchChoice != null) branchChoice.Hide();
+
         currentTower = towerWeapon.GetComponent<TowerWeapon>();
         UpdateTowerData();
         gameObject.SetActive(true);
@@ -55,6 +61,7 @@ public class UIPopupTower : Singleton<UIPopupTower>
     {
         gameObject.SetActive(false);
         towerAttackRange.OffAttackRange();
+        if (branchChoice != null && branchChoice.IsOpen) branchChoice.Hide();
     }
 
     private void UpdateTowerData()
@@ -68,8 +75,12 @@ public class UIPopupTower : Singleton<UIPopupTower>
         textDamage.text = currentTower.MainStatText;
         textRate.text = $"Rate: {currentTower.Rate}";
         textRange.text = $"Range: {currentTower.Range}";
-        textLevel.text = $"Level: {currentTower.Level}";
-        textUpgradeCost.text = $"{currentTower.UpgradeCost}";
+        textLevel.text = currentTower.HasBranch
+            ? $"Level: {currentTower.Level}/{currentTower.MaxLevel}  {currentTower.BranchName}"
+            : $"Level: {currentTower.Level}/{currentTower.MaxLevel}";
+        textUpgradeCost.text = currentTower.IsMaxLevel ? "MAX"
+            : currentTower.NeedsBranchChoice ? $"{Mathf.Min(currentTower.BranchUpgradeCost(0), currentTower.BranchUpgradeCost(1 % currentTower.Template.branches.Length))}+"
+            : $"{currentTower.UpgradeCost}";
         textSellCost.text = $"{currentTower.SellCost}";
 
         buttonUpgrade.interactable = !currentTower.IsMaxLevel;
@@ -77,10 +88,24 @@ public class UIPopupTower : Singleton<UIPopupTower>
 
     public void OnClickEventTowerUpgrade()
     {
+        if (currentTower == null || currentTower.IsMaxLevel) return;
+
+        // Lv3 → Lv4: 갈래 선택 창 열기
+        if (currentTower.NeedsBranchChoice)
+        {
+            if (branchChoice != null)
+            {
+                branchChoice.Show(currentTower, ok => { if (ok) OnUpgraded(); });
+                return;
+            }
+            if (currentTower.Upgrade(0)) OnUpgraded();
+            else SystemTextViwer.Instance.PrintText(MESSAGE.MONEY);
+            return;
+        }
+
         if (currentTower.Upgrade())
         {
-            UpdateTowerData();
-            towerAttackRange.OnAttackRange(currentTower.transform.position, currentTower.Range);
+            OnUpgraded();
         }
         else
         {
@@ -88,9 +113,18 @@ public class UIPopupTower : Singleton<UIPopupTower>
         }
     }
 
+    private void OnUpgraded()
+    {
+        if (currentTower == null) return;
+        UpdateTowerData();
+        towerAttackRange.OnAttackRange(currentTower.transform.position, currentTower.Range);
+    }
+
     public void OnClickEventTowerSell()
     {
+        if (currentTower == null) return;
         currentTower.Sell();
+        currentTower = null;
         OffPopup();
     }
 }

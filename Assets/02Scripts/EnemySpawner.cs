@@ -30,6 +30,7 @@ public class EnemySpawner : Singleton<EnemySpawner>
 
     public event Action<int, int> OnEnemyCountChanged;  // (남은 적, 최대 적)
     public event Action OnWaveFinished;                 // 웨이브의 적 생성이 끝나고 모두 사라짐
+    public event Action<Enemy, int> OnEnemyKilled;      // (처치된 적, 획득 골드)
 
     public void StartWave(Wave wave)
     {
@@ -55,6 +56,8 @@ public class EnemySpawner : Singleton<EnemySpawner>
             var clone = PoolManager.Instance.Spawn(prefab, wayPoints[0].position, Quaternion.identity);
             Enemy enemy = clone.GetComponent<Enemy>();
 
+            // 웨이브 배율(체력, 속도, 골드, 크기) 적용 후 이동 시작
+            enemy.ApplyWaveModifiers(currentWave.HP, currentWave.Speed, currentWave.Gold, currentWave.Scale);
             enemy.Setup(wayPoints);
             enemyList.Add(enemy);
             enemy.HPBar = SpawnEnemyHP(enemy);   // 적 체력을 출력하는 UI
@@ -85,6 +88,7 @@ public class EnemySpawner : Singleton<EnemySpawner>
         {
             // 플레이어의 공격에 사망
             PlayerGold.Instance.Add(enemy.Gold);
+            OnEnemyKilled?.Invoke(enemy, enemy.Gold);
             AudioManager.Play(SFX.EnemyDie);
             AudioManager.Play(SFX.Coin);
         }

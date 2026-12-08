@@ -48,6 +48,7 @@ public class TowerSpawner : Singleton<TowerSpawner>
     public void TrySpawnTower(Transform tileTransform)
     {
         if (!isOnTowerButton) return;
+        if (!GameManager.Instance.IsPlaying || GameManager.Instance.IsPaused) return;
 
         Tile tile = tileTransform.GetComponent<Tile>();
 

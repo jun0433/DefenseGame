@@ -82,7 +82,7 @@ MonoBehaviour:
   hudPoint: {fileID: 7005886490957427543}
   rotator: {fileID: 7148696371105609278}
   timeOffset: 0.75
-  gold: 15
+  gold: 8
 --- !u!58 &-4782234417690891055
 CircleCollider2D:
   m_ObjectHideFlags: 0

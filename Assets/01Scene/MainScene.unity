@@ -2334,7 +2334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83cc4e91732084d439f30ae5d17244a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGold
-  currentGold: 10000
+  currentGold: 150
 --- !u!1001 &295287211
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14423,6 +14423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f40cc5a7a3a8ee245a7bd2a7372fb080, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSystem
+  waveDatabase: {fileID: 11400000, guid: e00f11b183a4438a96dcbfb8d1b1081f, type: 2}
   waves:
   - spawnTime: 0.5
     maxEnemyCount: 10

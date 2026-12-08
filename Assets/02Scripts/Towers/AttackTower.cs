@@ -14,13 +14,24 @@ public abstract class AttackTower : TowerWeapon
 
     // 버프 타워에게 받은 공격력 증가 비율 (여러 버프가 겹치면 가장 높은 값)
     public float BuffRate { get; private set; }
+    // 버프 타워(공격 속도 갈래)에게 받은 공격 속도 증가 비율
+    public float HasteRate { get; private set; }
     public float AddedDamage => Damage * BuffRate;
     public float TotalDamage => Damage + AddedDamage;
 
     public override string MainStatText => $"Damage: {Damage} + <color=red>{AddedDamage:F1}</color>";
 
-    public void ApplyBuff(float rate) => BuffRate = Mathf.Max(BuffRate, rate);
-    public void ClearBuff() => BuffRate = 0f;
+    public void ApplyBuff(float rate, float haste = 0f)
+    {
+        BuffRate = Mathf.Max(BuffRate, rate);
+        HasteRate = Mathf.Max(HasteRate, haste);
+    }
+
+    public void ClearBuff()
+    {
+        BuffRate = 0f;
+        HasteRate = 0f;
+    }
 
     protected override void OnBuilt()
     {

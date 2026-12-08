@@ -12,24 +12,107 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e920c3e8a322041419ef4e03e132f5fe, type: 3}
   m_Name: Tower_01_Cannon
   m_EditorClassIdentifier: Assembly-CSharp::TowerTemplateSO
+  displayName: Cannon
   towerPrefab: {fileID: 798816030270469831, guid: b6faadaa57775894196362c915aa5125, type: 3}
   followerTowerPrefab: {fileID: 446440543976858566, guid: 9590f0fc112d0f44abced69c8790ab0d, type: 3}
   weapon:
   - sprite: {fileID: 21300000, guid: 13873cc7578093547a6fd34245a1b9c9, type: 3}
-    damage: 1
-    rate: 0.5
-    range: 2
-    cost: 50
-    sell: 25
-  - sprite: {fileID: 21300000, guid: 15672000093d2ba4483ee055c208d477, type: 3}
-    damage: 1.5
-    rate: 0.4
-    range: 2.3
-    cost: 100
-    sell: 75
-  - sprite: {fileID: 21300000, guid: 4a2e218b865489a4b9ff8921607b0ff0, type: 3}
     damage: 2
-    rate: 0.3
-    range: 2.5
-    cost: 150
-    sell: 150
+    slow: 0
+    buff: 0
+    rate: 0.6
+    range: 2.2
+    cost: 60
+    sell: 30
+    splash: 0
+    ramp: 0
+    pierce: 0
+    dot: 0
+    haste: 0
+  - sprite: {fileID: 21300000, guid: 15672000093d2ba4483ee055c208d477, type: 3}
+    damage: 4.5
+    slow: 0
+    buff: 0
+    rate: 0.55
+    range: 2.4
+    cost: 70
+    sell: 65
+    splash: 0
+    ramp: 0
+    pierce: 0
+    dot: 0
+    haste: 0
+  - sprite: {fileID: 21300000, guid: 4a2e218b865489a4b9ff8921607b0ff0, type: 3}
+    damage: 8
+    slow: 0
+    buff: 0
+    rate: 0.5
+    range: 2.6
+    cost: 130
+    sell: 130
+    splash: 0
+    ramp: 0
+    pierce: 0
+    dot: 0
+    haste: 0
+  branches:
+  - name: Heavy Shell
+    description: Huge hits. Explosions also deal 50% damage to nearby enemies.
+    tint: {r: 1, g: 0.78, b: 0.55, a: 1}
+    levels:
+    - sprite: {fileID: 0}
+      damage: 30
+      slow: 0
+      buff: 0
+      rate: 0.6
+      range: 2.7
+      cost: 300
+      sell: 280
+      splash: 0.9
+      ramp: 0
+      pierce: 0
+      dot: 0
+      haste: 0
+    - sprite: {fileID: 0}
+      damage: 60
+      slow: 0
+      buff: 0
+      rate: 0.6
+      range: 2.8
+      cost: 500
+      sell: 530
+      splash: 1.1
+      ramp: 0
+      pierce: 0
+      dot: 0
+      haste: 0
+  - name: Rapid Fire
+    description: Fires 2.5x faster. Best single-target damage.
+    tint: {r: 0.7, g: 0.9, b: 1, a: 1}
+    levels:
+    - sprite: {fileID: 0}
+      damage: 10
+      slow: 0
+      buff: 0
+      rate: 0.2
+      range: 2.7
+      cost: 300
+      sell: 280
+      splash: 0
+      ramp: 0
+      pierce: 0
+      dot: 0
+      haste: 0
+    - sprite: {fileID: 0}
+      damage: 16
+      slow: 0
+      buff: 0
+      rate: 0.15
+      range: 2.8
+      cost: 500
+      sell: 530
+      splash: 0
+      ramp: 0
+      pierce: 0
+      dot: 0
+      haste: 0

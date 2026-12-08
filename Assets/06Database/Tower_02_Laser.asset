@@ -12,24 +12,107 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e920c3e8a322041419ef4e03e132f5fe, type: 3}
   m_Name: Tower_02_Laser
   m_EditorClassIdentifier: Assembly-CSharp::TowerTemplateSO
+  displayName: Laser
   towerPrefab: {fileID: 1705098367538036215, guid: f1bd234e8102f36419c9a17354db585c, type: 3}
   followerTowerPrefab: {fileID: 446440543976858566, guid: b332a8b12447b95409d2eea6680930cb, type: 3}
   weapon:
   - sprite: {fileID: 21300000, guid: a16b2a77a0801fe4dba6bcdc378297f6, type: 3}
-    damage: 1.5
-    rate: 0
-    range: 3
-    cost: 200
-    sell: 100
-  - sprite: {fileID: 21300000, guid: 0918b0e1359785e459ac89ce81c2c9d1, type: 3}
-    damage: 3
-    rate: 0
-    range: 3
-    cost: 350
-    sell: 150
-  - sprite: {fileID: 21300000, guid: 208a1e2e7f0a78b41bc8b74d64864f2a, type: 3}
     damage: 5
+    slow: 0
+    buff: 0
     rate: 0
-    range: 5
-    cost: 400
+    range: 2.8
+    cost: 100
+    sell: 50
+    splash: 0
+    ramp: 0
+    pierce: 0
+    dot: 0
+    haste: 0
+  - sprite: {fileID: 21300000, guid: 0918b0e1359785e459ac89ce81c2c9d1, type: 3}
+    damage: 11
+    slow: 0
+    buff: 0
+    rate: 0
+    range: 2.9
+    cost: 110
+    sell: 105
+    splash: 0
+    ramp: 0
+    pierce: 0
+    dot: 0
+    haste: 0
+  - sprite: {fileID: 21300000, guid: 208a1e2e7f0a78b41bc8b74d64864f2a, type: 3}
+    damage: 22
+    slow: 0
+    buff: 0
+    rate: 0
+    range: 3
+    cost: 190
     sell: 200
+    splash: 0
+    ramp: 0
+    pierce: 0
+    dot: 0
+    haste: 0
+  branches:
+  - name: Overcharge
+    description: Damage keeps rising (up to +200%) while locked on the same target. Boss killer.
+    tint: {r: 1, g: 0.62, b: 0.62, a: 1}
+    levels:
+    - sprite: {fileID: 0}
+      damage: 45
+      slow: 0
+      buff: 0
+      rate: 0
+      range: 3.2
+      cost: 400
+      sell: 400
+      splash: 0
+      ramp: 1
+      pierce: 0
+      dot: 0
+      haste: 0
+    - sprite: {fileID: 0}
+      damage: 90
+      slow: 0
+      buff: 0
+      rate: 0
+      range: 3.4
+      cost: 600
+      sell: 700
+      splash: 0
+      ramp: 1
+      pierce: 0
+      dot: 0
+      haste: 0
+  - name: Prism Pierce
+    description: Also burns every other enemy in range for 50% damage.
+    tint: {r: 0.75, g: 0.75, b: 1, a: 1}
+    levels:
+    - sprite: {fileID: 0}
+      damage: 40
+      slow: 0
+      buff: 0
+      rate: 0
+      range: 3.4
+      cost: 400
+      sell: 400
+      splash: 0
+      ramp: 0
+      pierce: 1
+      dot: 0
+      haste: 0
+    - sprite: {fileID: 0}
+      damage: 80
+      slow: 0
+      buff: 0
+      rate: 0
+      range: 3.6
+      cost: 600
+      sell: 700
+      splash: 0
+      ramp: 0
+      pierce: 1
+      dot: 0
+      haste: 0

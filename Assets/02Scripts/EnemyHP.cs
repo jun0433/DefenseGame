@@ -6,6 +6,7 @@ public class EnemyHP : MonoBehaviour, IPoolable
     [SerializeField]
     private float maxHP;    // 최대 체력
 
+    private float baseMaxHP; // 프리팹에 설정된 최대 체력
     private float currentHP; // 현재 체력
     private bool isDie = false; // 적 사망 여부
     private Enemy enemy;
@@ -19,6 +20,14 @@ public class EnemyHP : MonoBehaviour, IPoolable
         enemy = GetComponent<Enemy>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
+        baseMaxHP = maxHP;
+        currentHP = maxHP;
+    }
+
+    /// <summary>웨이브 체력 배율 적용 (체력을 가득 채움)</summary>
+    public void SetHPMultiplier(float multiplier)
+    {
+        maxHP = baseMaxHP * Mathf.Max(0.01f, multiplier);
         currentHP = maxHP;
     }
 
@@ -56,7 +65,8 @@ public class EnemyHP : MonoBehaviour, IPoolable
 
     public void OnSpawned()
     {
-        // 재사용될 때 체력, 상태 초기화
+        // 재사용될 때 체력, 상태 초기화 (웨이브 배율은 EnemySpawner가 다시 적용)
+        maxHP = baseMaxHP;
         currentHP = maxHP;
         isDie = false;
         SetAlpha(1.0f);
