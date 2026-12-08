@@ -189,6 +189,7 @@ public static class GameFlowUIBuilder
 
         AddTowerPanelCloseButton(canvas);
         ApplyBalanceSetup();
+        LayoutSpeedAndNextWave(canvas);
 
         // 처음 상태: 타이틀만 보이고 나머지 창은 꺼짐
         branchRT.gameObject.SetActive(false);
@@ -201,13 +202,14 @@ public static class GameFlowUIBuilder
     }
 
     /// <summary>
-    /// 메뉴: Tools > DefenseGame > Update Game Loop UI (v2)
-    /// 이미 Add Game Loop UI 를 실행한 씬에 플레이 테스트 피드백을 반영:
+    /// 메뉴: Tools > DefenseGame > Update Game Loop UI (v3)
+    /// 이미 Add Game Loop UI 를 실행한 씬에 플레이 테스트 피드백을 반영 (여러 번 실행해도 안전):
+    ///   - (v3) 2배속 버튼을 START 버튼 바로 위로, 다음 웨이브 마릿수 글자를 칸 안으로
     ///   - 일시정지 버튼 제거 (P 키는 유지), 2배속 버튼 가운데로
     ///   - 타워 정보 창에 닫기(X) 버튼 추가
     ///   - WaveSystem 에 WaveDatabase 연결, 시작 골드 설정
     /// </summary>
-    [MenuItem("Tools/DefenseGame/Update Game Loop UI (v2)")]
+    [MenuItem("Tools/DefenseGame/Update Game Loop UI (v3)")]
     public static void UpdateV2()
     {
         var canvasGO = GameObject.Find("Canvas");
@@ -235,10 +237,53 @@ public static class GameFlowUIBuilder
 
         AddTowerPanelCloseButton(canvas);
         ApplyBalanceSetup();
+        LayoutSpeedAndNextWave(canvas);
 
         Undo.CollapseUndoOperations(group);
         EditorSceneManager.MarkSceneDirty(canvasGO.scene);
-        Debug.Log("[GameLoop] v2 적용 완료 (일시정지 버튼 제거, 타워 창 닫기 버튼, 웨이브 데이터 연결). 씬을 저장(Ctrl+S)하세요.");
+        Debug.Log("[GameLoop] v3 적용 완료 (배속 버튼 위치, 다음 웨이브 표시, 일시정지 버튼 제거, 타워 창 닫기 버튼, 웨이브 데이터 연결). 씬을 저장(Ctrl+S)하세요.");
+    }
+
+    // 2배속 버튼을 왼쪽 패널의 START 버튼 바로 위로 옮기고,
+    // 다음 웨이브 마릿수 글자를 아이콘 오른쪽(패널 밖으로 넘침)에서 "NEXT WAVE" 제목 줄 오른쪽으로 옮김
+    static void LayoutSpeedAndNextWave(Transform canvas)
+    {
+        var start = Find(canvas, "StartWaveBtn") as RectTransform;
+        var speed = Find(canvas, "Btn_Speed") as RectTransform;
+        if (start != null && speed != null && start.parent != null)
+        {
+            var panel = start.parent;
+            Undo.SetTransformParent(speed, panel, "speed");
+            Undo.RecordObject(speed, "speed");
+            float startTop = start.anchoredPosition.y + start.sizeDelta.y;   // START 버튼 위쪽 끝 (패널 아래 기준)
+            SetRT(speed, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, startTop + 12), new Vector2(start.sizeDelta.x, 72));
+            speed.localScale = Vector3.one;
+            var label = speed.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (label != null) { Undo.RecordObject(label, "speedLabel"); label.fontSize = 36; label.enableAutoSizing = false; }
+
+            // 비어 있는 상단 버튼 줄 제거
+            var topBar = Find(canvas, "GameFlow_TopBar");
+            if (topBar != null && topBar.childCount == 0) Undo.DestroyObjectImmediate(topBar.gameObject);
+        }
+
+        var count = Find(canvas, "HUD_Count") as RectTransform;
+        var next = Find(canvas, "HUD_NextWave");
+        if (count != null && next != null)
+        {
+            Undo.RecordObject(count, "count");
+            // 제목 줄(높이 30) 오른쪽 끝에 오른쪽 정렬, 폭은 패널 안쪽
+            SetRT(count, new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-26, 2), new Vector2(-200, 34));
+            var t = count.GetComponent<TextMeshProUGUI>();
+            if (t != null)
+            {
+                Undo.RecordObject(t, "countText");
+                t.alignment = TextAlignmentOptions.Right;
+                t.fontSize = 28;
+                t.fontSizeMax = 28; t.fontSizeMin = 14; t.enableAutoSizing = true;
+                t.textWrappingMode = TextWrappingModes.NoWrap;
+                t.overflowMode = TextOverflowModes.Truncate;
+            }
+        }
     }
 
     const string WaveDatabasePath = "Assets/06Database/WaveDatabase.asset";

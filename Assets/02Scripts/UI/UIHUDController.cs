@@ -250,6 +250,6 @@ public class UIHUDController : MonoBehaviour
                 nextWaveIcons[i].preserveAspect = true;
             }
         }
-        if (nextWaveCountText != null) nextWaveCountText.text = w.bossPrefab != null ? $"BOSS+{w.maxEnemyCount}" : $"x{w.maxEnemyCount}";
+        if (nextWaveCountText != null) nextWaveCountText.text = w.bossPrefab != null ? $"BOSS + x{w.maxEnemyCount}" : $"x{w.maxEnemyCount}";
     }
 }
