@@ -33,6 +33,9 @@ public class ObjectDetector : Singleton<ObjectDetector>
         if (!context.performed) return;
         if (!context.ReadValueAsButton()) return;
 
+        // 환경설정 창이 열려 있으면 맵 클릭 무시
+        if (UISettingsPanel.IsOpen) return;
+
         // 카메라 위치에서 화면의 클릭 위치를 관통하는 광선
         Ray ray = mainCamera.ScreenPointToRay(screenPoint);
 
