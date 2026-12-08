@@ -38,12 +38,12 @@ public class WaveDatabaseSO : ScriptableObject
     public int clearBonusBase = 20;
     public int clearBonusPerWave = 3;
 
-    [Header("Boss (bossEvery 웨이브마다, 호위 적 + 마지막에 보스 1마리)")]
+    [Header("Boss (bossEvery 웨이브마다 보스 1마리, 도착하면 게임 오버)")]
     public int bossEvery = 10;
     [Tooltip("보스 체력 = 보스 프리팹 체력 x 웨이브 체력 배율 x 이 값")]
-    public float bossHpMultiplier = 25f;
-    [Tooltip("보스 웨이브 호위 적 수 = 일반 웨이브 적 수 x 이 값")]
-    public float bossEscortRatio = 0.6f;
+    public float bossHpMultiplier = 7f;
+    [Tooltip("보스 웨이브 호위 적 수 = 일반 웨이브 적 수 x 이 값 (0이면 보스만)")]
+    public float bossEscortRatio = 0f;
 
     [Header("Generated Waves (직접 수정 가능)")]
     [SerializeField]
@@ -94,7 +94,7 @@ public class WaveDatabaseSO : ScriptableObject
             if (bossEvery > 0 && w % bossEvery == 0 && bossPrefabs != null && bossPrefabs.Length > 0)
             {
                 boss = bossPrefabs[Mathf.Clamp(w / bossEvery - 1, 0, bossPrefabs.Length - 1)];
-                if (boss != null) count = Mathf.Max(1, Mathf.RoundToInt(count * bossEscortRatio));
+                if (boss != null) count = Mathf.Max(0, Mathf.RoundToInt(count * bossEscortRatio));
             }
 
             waves.Add(new Wave

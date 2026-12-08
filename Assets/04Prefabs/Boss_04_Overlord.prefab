@@ -84,7 +84,8 @@ MonoBehaviour:
   rotator: {fileID: 7148696371105609278}
   timeOffset: 1.6
   gold: 250
-  arriveDamage: 10
+  arriveDamage: 1
+  gameOverOnArrive: 1
 --- !u!58 &-4782234417690891055
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -240,7 +241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTraits
   armor: 0.35
   slowImmune: 1
-  regenPerSecond: 0.005
+  regenPerSecond: 0.002
   healRadius: 0
   healPercent: 0.06
   healInterval: 2

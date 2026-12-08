@@ -202,14 +202,15 @@ public static class GameFlowUIBuilder
     }
 
     /// <summary>
-    /// 메뉴: Tools > DefenseGame > Update Game Loop UI (v3)
+    /// 메뉴: Tools > DefenseGame > Update Game Loop UI (v4)
+    ///   - (v4) 보스 전용 이미지 가져오기 (Import Boss Sprites)
     /// 이미 Add Game Loop UI 를 실행한 씬에 플레이 테스트 피드백을 반영 (여러 번 실행해도 안전):
     ///   - (v3) 2배속 버튼을 START 버튼 바로 위로, 다음 웨이브 마릿수 글자를 칸 안으로
     ///   - 일시정지 버튼 제거 (P 키는 유지), 2배속 버튼 가운데로
     ///   - 타워 정보 창에 닫기(X) 버튼 추가
     ///   - WaveSystem 에 WaveDatabase 연결, 시작 골드 설정
     /// </summary>
-    [MenuItem("Tools/DefenseGame/Update Game Loop UI (v3)")]
+    [MenuItem("Tools/DefenseGame/Update Game Loop UI (v4)")]
     public static void UpdateV2()
     {
         var canvasGO = GameObject.Find("Canvas");
@@ -241,7 +242,8 @@ public static class GameFlowUIBuilder
 
         Undo.CollapseUndoOperations(group);
         EditorSceneManager.MarkSceneDirty(canvasGO.scene);
-        Debug.Log("[GameLoop] v3 적용 완료 (배속 버튼 위치, 다음 웨이브 표시, 일시정지 버튼 제거, 타워 창 닫기 버튼, 웨이브 데이터 연결). 씬을 저장(Ctrl+S)하세요.");
+        BossSpriteImporter.Import();
+        Debug.Log("[GameLoop] v4 적용 완료 (보스 이미지, 배속 버튼 위치, 다음 웨이브 표시, 일시정지 버튼 제거, 타워 창 닫기 버튼, 웨이브 데이터 연결). 씬을 저장(Ctrl+S)하세요.");
     }
 
     // 2배속 버튼을 왼쪽 패널의 START 버튼 바로 위로 옮기고,

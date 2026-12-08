@@ -21,7 +21,10 @@ public class Enemy : MonoBehaviour, IPoolable
     private int gold = 10;  // 적 사망 시 획득 골드
 
     [SerializeField]
-    private int arriveDamage = 1;   // 목표 지점 도착 시 플레이어가 잃는 체력 (보스는 크게)
+    private int arriveDamage = 1;   // 목표 지점 도착 시 플레이어가 잃는 체력
+
+    [SerializeField]
+    private bool gameOverOnArrive;  // 도착하면 바로 게임 오버 (보스)
 
     private float speedMultiplier = 1f;  // 웨이브 속도 배율
     private float goldMultiplier = 1f;   // 웨이브 골드 배율
@@ -35,6 +38,7 @@ public class Enemy : MonoBehaviour, IPoolable
     public EnemyTraits Traits { get; private set; }     // 특수 능력 (없으면 null)
     public int CurrentWayPointIndex => currentIndex;    // 다음에 향할 wayPoint 인덱스
     public int ArriveDamage => arriveDamage;
+    public bool GameOverOnArrive => gameOverOnArrive;
     public int Gold => Mathf.Max(1, Mathf.RoundToInt(gold * goldMultiplier));
     public EnemyHP HP { get; private set; }
     public bool IsAlive { get; private set; }

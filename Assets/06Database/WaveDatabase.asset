@@ -57,8 +57,8 @@ MonoBehaviour:
   clearBonusBase: 20
   clearBonusPerWave: 3
   bossEvery: 10
-  bossHpMultiplier: 25
-  bossEscortRatio: 0.6
+  bossHpMultiplier: 7
+  bossEscortRatio: 0
   waves:
   - spawnTime: 1.1
     maxEnemyCount: 8
@@ -177,7 +177,7 @@ MonoBehaviour:
     bossPrefab: {fileID: 0}
     bossHpMultiplier: 0
   - spawnTime: 0.965
-    maxEnemyCount: 10
+    maxEnemyCount: 0
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
@@ -189,7 +189,7 @@ MonoBehaviour:
     clearBonus: 100
     isBoss: 1
     bossPrefab: {fileID: 3084436244353214070, guid: 4b305a3277234ef2a57c6c176ec08c24, type: 3}
-    bossHpMultiplier: 69.327
+    bossHpMultiplier: 19.4116
   - spawnTime: 0.95
     maxEnemyCount: 18
     enemyPrefabs:
@@ -341,7 +341,7 @@ MonoBehaviour:
     bossPrefab: {fileID: 0}
     bossHpMultiplier: 0
   - spawnTime: 0.815
-    maxEnemyCount: 16
+    maxEnemyCount: 0
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
@@ -358,7 +358,7 @@ MonoBehaviour:
     clearBonus: 160
     isBoss: 1
     bossPrefab: {fileID: 3084436244353214070, guid: 638a88bcf7d24a4698cd27bc9bfab6f2, type: 3}
-    bossHpMultiplier: 215.319
+    bossHpMultiplier: 60.2893
   - spawnTime: 0.8
     maxEnemyCount: 28
     enemyPrefabs:
@@ -529,7 +529,7 @@ MonoBehaviour:
     bossPrefab: {fileID: 0}
     bossHpMultiplier: 0
   - spawnTime: 0.665
-    maxEnemyCount: 22
+    maxEnemyCount: 0
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
     - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
@@ -545,7 +545,7 @@ MonoBehaviour:
     clearBonus: 220
     isBoss: 1
     bossPrefab: {fileID: 3084436244353214070, guid: 52404efb0e6d44cab23f9f9b2cdf7e4c, type: 3}
-    bossHpMultiplier: 668.7483
+    bossHpMultiplier: 187.2495
   - spawnTime: 0.65
     maxEnemyCount: 38
     enemyPrefabs:
@@ -709,7 +709,7 @@ MonoBehaviour:
     bossPrefab: {fileID: 0}
     bossHpMultiplier: 0
   - spawnTime: 0.515
-    maxEnemyCount: 28
+    maxEnemyCount: 0
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
     - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
@@ -725,4 +725,4 @@ MonoBehaviour:
     clearBonus: 280
     isBoss: 1
     bossPrefab: {fileID: 3084436244353214070, guid: 15b902330c9e4cf88a827d2b7ea5e42d, type: 3}
-    bossHpMultiplier: 2077.0306
+    bossHpMultiplier: 581.5686

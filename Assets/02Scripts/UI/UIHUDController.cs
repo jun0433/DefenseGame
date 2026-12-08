@@ -46,7 +46,6 @@ public class UIHUDController : MonoBehaviour
         PlayerHP.Instance.OnHPChanged += HandleHPChanged;
         PlayerGold.Instance.OnGoldChanged += HandleGoldChanged;
         WaveSystem.Instance.OnWaveStarted += HandleWaveStarted;
-        WaveSystem.Instance.OnWaveBonus += HandleWaveBonus;
     }
 
     private void OnDisable()
@@ -56,7 +55,6 @@ public class UIHUDController : MonoBehaviour
         if (WaveSystem.HasInstance)
         {
             WaveSystem.Instance.OnWaveStarted -= HandleWaveStarted;
-            WaveSystem.Instance.OnWaveBonus -= HandleWaveBonus;
         }
     }
 
@@ -76,11 +74,6 @@ public class UIHUDController : MonoBehaviour
         bool boss = waves != null && wave - 1 < waves.Length && waves[wave - 1].isBoss;
         ShowBanner(boss ? $"<color=#FF6060>BOSS</color> WAVE {wave}" : $"WAVE {wave}");
         RefreshNextWave();
-    }
-
-    private void HandleWaveBonus(int wave, int bonus)
-    {
-        ShowBanner($"WAVE {wave} CLEAR  <color=#FFE66E>+{bonus}G</color>");
     }
 
     private void Update()
@@ -234,7 +227,7 @@ public class UIHUDController : MonoBehaviour
             if (!icons.Contains(pair)) icons.Add(pair);
         }
         AddIcon(w.bossPrefab);
-        if (w.enemyPrefabs != null) foreach (var prefab in w.enemyPrefabs) AddIcon(prefab);
+        if (w.enemyPrefabs != null && w.maxEnemyCount > 0) foreach (var prefab in w.enemyPrefabs) AddIcon(prefab);
 
         if (nextWaveIcons == null) nextWaveIcons = new Image[0];
         for (int i = 0; i < nextWaveIcons.Length; ++i)
@@ -250,6 +243,6 @@ public class UIHUDController : MonoBehaviour
                 nextWaveIcons[i].preserveAspect = true;
             }
         }
-        if (nextWaveCountText != null) nextWaveCountText.text = w.bossPrefab != null ? $"BOSS + x{w.maxEnemyCount}" : $"x{w.maxEnemyCount}";
+        if (nextWaveCountText != null) nextWaveCountText.text = w.bossPrefab == null ? $"x{w.maxEnemyCount}" : w.maxEnemyCount > 0 ? $"BOSS + x{w.maxEnemyCount}" : "BOSS";
     }
 }

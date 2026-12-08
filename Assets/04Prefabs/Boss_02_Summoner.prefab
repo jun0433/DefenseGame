@@ -84,7 +84,8 @@ MonoBehaviour:
   rotator: {fileID: 7148696371105609278}
   timeOffset: 1.5
   gold: 150
-  arriveDamage: 5
+  arriveDamage: 1
+  gameOverOnArrive: 1
 --- !u!58 &-4782234417690891055
 CircleCollider2D:
   m_ObjectHideFlags: 0

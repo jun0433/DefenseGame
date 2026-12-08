@@ -124,7 +124,9 @@ public class EnemySpawner : Singleton<EnemySpawner>
         if (type == EnemyDestroyType.Arrive)
         {
             // 적이 목표 지점까지 도착
-            PlayerHP.Instance.TakeDamage(enemy.ArriveDamage);
+            // 보스가 도착하면 남은 체력과 관계없이 게임 오버
+            float damage = enemy.GameOverOnArrive ? PlayerHP.Instance.CurrentHP : enemy.ArriveDamage;
+            PlayerHP.Instance.TakeDamage(damage);
         }
         else if (type == EnemyDestroyType.Kill)
         {
