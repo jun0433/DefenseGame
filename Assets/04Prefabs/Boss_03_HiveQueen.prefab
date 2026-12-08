@@ -68,6 +68,34 @@ Transform:
   - {fileID: 7005886490957427543}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5853417495899830928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3084436244353214070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8986b0fc6a94074a5910fb9f7e0312c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTraits
+  armor: 0
+  slowImmune: 0
+  regenPerSecond: 0
+  healRadius: 2
+  healPercent: 0.08
+  healInterval: 2.5
+  dashInterval: 0
+  dashDuration: 0.8
+  dashSpeedMultiplier: 3
+  summonPrefab: {fileID: 0}
+  summonCount: 2
+  summonInterval: 4
+  summonHpScale: 0.6
+  splitPrefab: {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+  splitCount: 3
+  splitHpScale: 0.5
 --- !u!114 &3499913384977789325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,8 +244,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7a2c109107d30e94d8de3a56d4e7ee1b, type: 3}
-  m_Color: {r: 0.42, g: 1, b: 0.6, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 425bce45a9e6bff49aadc8a5704aeea9, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -227,31 +255,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &5853417495899830928
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3084436244353214070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8986b0fc6a94074a5910fb9f7e0312c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyTraits
-  armor: 0
-  slowImmune: 0
-  regenPerSecond: 0
-  healRadius: 2
-  healPercent: 0.08
-  healInterval: 2.5
-  dashInterval: 0
-  dashDuration: 0.8
-  dashSpeedMultiplier: 3
-  summonPrefab: {fileID: 0}
-  summonCount: 2
-  summonInterval: 4
-  summonHpScale: 0.6
-  splitPrefab: {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
-  splitCount: 3
-  splitHpScale: 0.5
