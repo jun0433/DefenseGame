@@ -28,6 +28,7 @@ public class SoundSetting
 // 게임 전체 사운드 관리
 // 04Prefabs/AudioManager 프리팹을 씬에 배치하고 Inspector에서 오디오/볼륨을 조절
 // 플레이 중에도 Inspector 값을 바꾸면 바로 반영됨
+// Inspector 볼륨은 기본 믹스, 플레이어가 환경설정에서 조절한 볼륨(GameSettings)이 그 위에 곱해짐
 public class AudioManager : Singleton<AudioManager>
 {
     [Header("Master")]
@@ -36,7 +37,7 @@ public class AudioManager : Singleton<AudioManager>
     [SerializeField, Range(0f, 1f)]
     private float sfxVolume = 0.8f;         // 효과음 전체 볼륨 (각 효과음 볼륨에 곱해짐)
     [SerializeField]
-    private bool muteKeyEnabled = true;     // M 키로 음소거 토글
+    private bool muteKeyEnabled = true;     // M 키로 음소거 토글 (환경설정의 음소거와 같은 값)
     [SerializeField]
     private int sfxChannelCount = 16;       // 동시에 재생 가능한 효과음 수
 
@@ -88,7 +89,6 @@ public class AudioManager : Singleton<AudioManager>
     private AudioSource bgmSource;
     private readonly List<AudioSource> loopSources = new List<AudioSource>();
     private int nextChannel;
-    private bool isMuted;
     private static bool warnedMissing;
 
     protected override void Awake()
@@ -121,17 +121,18 @@ public class AudioManager : Singleton<AudioManager>
         // M 키로 전체 음소거 토글
         if (muteKeyEnabled && Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
         {
-            isMuted = !isMuted;
+            GameSettings.Muted = !GameSettings.Muted;
+            GameSettings.Save();
         }
 
-        // Inspector 볼륨 변경을 실시간 반영
-        AudioListener.volume = isMuted ? 0f : masterVolume;
-        bgmSource.volume = bgmVolume;
+        // Inspector 볼륨 + 환경설정 볼륨을 실시간 반영
+        AudioListener.volume = GameSettings.Muted ? 0f : masterVolume;
+        bgmSource.volume = BgmVolumeFinal;
 
         loopSources.RemoveAll(s => s == null);
         for (int i = 0; i < loopSources.Count; ++i)
         {
-            loopSources[i].volume = laserLoopVolume * sfxVolume;
+            loopSources[i].volume = LaserLoopVolumeFinal;
         }
     }
 
@@ -171,7 +172,7 @@ public class AudioManager : Singleton<AudioManager>
         nextChannel = (nextChannel + 1) % sfxSources.Length;
 
         source.clip = setting.clip;
-        source.volume = setting.volume * sfxVolume;
+        source.volume = setting.volume * SfxVolumeFinal;
         source.pitch = 1f + Random.Range(-setting.pitchRandom, setting.pitchRandom);
         source.Play();
     }
@@ -180,11 +181,16 @@ public class AudioManager : Singleton<AudioManager>
     {
         if (clip == null) return;
         bgmSource.clip = clip;
-        bgmSource.volume = bgmVolume;
+        bgmSource.volume = BgmVolumeFinal;
         bgmSource.Play();
     }
 
     public void StopBGM() => bgmSource.Stop();
+
+    // Inspector 볼륨 x 환경설정 볼륨
+    private float BgmVolumeFinal => bgmVolume * GameSettings.BgmVolume;
+    private float SfxVolumeFinal => sfxVolume * GameSettings.SfxVolume;
+    private float LaserLoopVolumeFinal => laserLoopVolume * SfxVolumeFinal;
 
     // 레이저 타워용 반복 재생 AudioSource 생성 (owner 오브젝트에 붙어서 같이 삭제됨)
     public static AudioSource CreateLaserLoopSource(GameObject owner)
@@ -196,7 +202,7 @@ public class AudioManager : Singleton<AudioManager>
         source.loop = true;
         source.playOnAwake = false;
         source.spatialBlend = 0f;
-        source.volume = Instance.laserLoopVolume * Instance.sfxVolume;
+        source.volume = Instance.LaserLoopVolumeFinal;
         Instance.loopSources.Add(source);
         return source;
     }
