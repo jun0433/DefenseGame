@@ -6,8 +6,8 @@ public class BuffTower : TowerWeapon
     public float Haste => Stat.haste;
 
     public override string MainStatText => Haste > 0f
-        ? $"Buff {Buff * 100:F0}% Spd {Haste * 100:F0}%"
-        : $"Buff {Buff * 100:F0}%";
+        ? Loc.F("Buff {0}%", (Buff * 100).ToString("F0")) + " " + Loc.F("Spd {0}%", (Haste * 100).ToString("F0"))
+        : Loc.F("Buff {0}%", (Buff * 100).ToString("F0"));
 
     protected override void OnBuilt() => AudioManager.Play(SFX.Buff);
     protected override void OnUpgraded() => AudioManager.Play(SFX.Buff);

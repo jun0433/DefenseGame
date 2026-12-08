@@ -20,8 +20,19 @@ public abstract class AttackTower : TowerWeapon
     public float TotalDamage => Damage + AddedDamage;
 
     public override string MainStatText => AddedDamage > 0f
-        ? $"Dmg {Damage:0.#} <color=red>+{AddedDamage:0.#}</color>"
-        : $"Dmg {Damage:0.#}";
+        ? $"{Loc.T("Dmg")} {Damage:0.#} <color=red>+{AddedDamage:0.#}</color>"
+        : $"{Loc.T("Dmg")} {Damage:0.#}";
+
+    // ---- 다혈질: 가끔 삐져서 잠깐 공격을 멈춤
+    private const float SulkCheckInterval = 3f;
+    private const float SulkChance = 0.15f;
+    private const float SulkDuration = 1.5f;
+    private float sulkCheckTimer = SulkCheckInterval;
+    private float sulkUntil;
+    private bool sulkTinted;
+
+    /// <summary>삐져서 공격을 멈춘 상태</summary>
+    public bool IsSulking => Time.time < sulkUntil;
 
     public void ApplyBuff(float rate, float haste = 0f)
     {
@@ -43,6 +54,30 @@ public abstract class AttackTower : TowerWeapon
     private void Update()
     {
         if (IsTargetValid()) RotateToTarget();
+        UpdateSulk();
+    }
+
+    private void UpdateSulk()
+    {
+        if (Personality != Personality.Hothead) return;
+
+        // 공격 중일 때만 가끔 삐짐
+        if (attackTarget != null && !IsSulking)
+        {
+            sulkCheckTimer -= Time.deltaTime;
+            if (sulkCheckTimer <= 0f)
+            {
+                sulkCheckTimer = SulkCheckInterval;
+                if (Random.value < SulkChance) sulkUntil = Time.time + SulkDuration;
+            }
+        }
+
+        bool sulking = IsSulking;
+        if (sulking != sulkTinted)
+        {
+            sulkTinted = sulking;
+            SetSulkTint(sulking);
+        }
     }
 
     // 목표 탐색 -> 공격 -> (목표를 잃으면) 다시 탐색

@@ -18,11 +18,18 @@ public class UITitleScreen : MonoBehaviour
     private void OnEnable()
     {
         GameManager.Instance.OnStateChanged += HandleStateChanged;
+        Loc.Changed += HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged()
+    {
+        if (GameManager.HasInstance) Refresh(GameManager.Instance.State);
     }
 
     private void OnDisable()
     {
         if (GameManager.HasInstance) GameManager.Instance.OnStateChanged -= HandleStateChanged;
+        Loc.Changed -= HandleLanguageChanged;
     }
 
     private void Start()
@@ -41,7 +48,7 @@ public class UITitleScreen : MonoBehaviour
         {
             int best = GameManager.Instance.BestWave;
             int max = WaveSystem.Instance.MaxWave;
-            bestWaveText.text = best > 0 ? $"BEST: WAVE {best} / {max}" : $"SURVIVE {max} WAVES";
+            bestWaveText.text = best > 0 ? Loc.F("BEST: WAVE {0} / {1}", best, max) : Loc.F("SURVIVE {0} WAVES", max);
         }
     }
 

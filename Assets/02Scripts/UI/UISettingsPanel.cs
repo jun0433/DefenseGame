@@ -36,6 +36,10 @@ public class UISettingsPanel : MonoBehaviour
     [SerializeField] private Slider strengthSlider;
     [SerializeField] private TextMeshProUGUI strengthValueText;
 
+    [Header("Language")]
+    [SerializeField] private Button languageButton;          // 누를 때마다 한국어 ↔ English
+    [SerializeField] private TextMeshProUGUI languageValueText;
+
     public static bool IsOpen { get; private set; }
 
     private float savedTimeScale = 1f;
@@ -58,6 +62,8 @@ public class UISettingsPanel : MonoBehaviour
         if (vibrationSwitch != null) vibrationSwitch.OnValueChanged += v => { GameSettings.Vibration = v; if (v) PreviewFeedback(true); };
         if (shakeSwitch != null) shakeSwitch.OnValueChanged += v => { GameSettings.ScreenShake = v; if (v) PreviewFeedback(true); };
 
+        if (languageButton != null) languageButton.onClick.AddListener(() => { Loc.Toggle(); AudioManager.Play(SFX.Build); });
+
         IsOpen = false;
         if (window != null) window.SetActive(false);
     }
@@ -65,12 +71,14 @@ public class UISettingsPanel : MonoBehaviour
     private void OnEnable()
     {
         GameSettings.Changed += Refresh;
+        Loc.Changed += Refresh;
         Refresh();
     }
 
     private void OnDisable()
     {
         GameSettings.Changed -= Refresh;
+        Loc.Changed -= Refresh;
     }
 
     private void OnDestroy()
@@ -187,6 +195,8 @@ public class UISettingsPanel : MonoBehaviour
         if (muteSwitch != null) muteSwitch.SetValue(GameSettings.Muted);
         if (vibrationSwitch != null) vibrationSwitch.SetValue(GameSettings.Vibration);
         if (shakeSwitch != null) shakeSwitch.SetValue(GameSettings.ScreenShake);
+
+        if (languageValueText != null) languageValueText.text = Loc.CurrentName;
 
         SetPercent(bgmValueText, GameSettings.BgmVolume);
         SetPercent(sfxValueText, GameSettings.SfxVolume);

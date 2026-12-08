@@ -13,11 +13,11 @@ public class SlowTower : TowerWeapon
     private float baseRange;        // 프리팹 기준 범위 (크기 조절용)
     private Vector3 baseAreaScale;
 
-    public float Dot => Stat.dot;
+    public float Dot => Stat.dot * PowerMultiplier;
 
     public override string MainStatText => Dot > 0f
-        ? $"Slow {Slow * 100:F0}% Dmg {Dot:F0}/s"
-        : $"Slow {Slow * 100:F0}%";
+        ? Loc.F("Slow {0}%", (Slow * 100).ToString("F0")) + " " + Loc.F("Dmg {0}/s", Dot.ToString("F0"))
+        : Loc.F("Slow {0}%", (Slow * 100).ToString("F0"));
 
     protected override void OnBuilt()
     {
@@ -27,12 +27,15 @@ public class SlowTower : TowerWeapon
             if (slow != null) slowArea = slow.transform;
         }
         if (slowArea != null) baseAreaScale = slowArea.localScale;
-        baseRange = Range;
+        baseRange = Stat.range;   // 프리팹 감속 영역은 성격 보정 전 기본 사거리 기준
+        ApplyAreaScale();
     }
 
-    protected override void OnUpgraded()
+    protected override void OnUpgraded() => ApplyAreaScale();
+
+    // 범위가 늘어나면 감속 영역(트리거)도 같이 키움
+    private void ApplyAreaScale()
     {
-        // 범위가 늘어나면 감속 영역(트리거)도 같이 키움
         if (slowArea != null && baseRange > 0f) slowArea.localScale = baseAreaScale * (Range / baseRange);
     }
 

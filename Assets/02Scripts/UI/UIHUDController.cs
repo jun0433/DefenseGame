@@ -46,10 +46,12 @@ public class UIHUDController : MonoBehaviour
         PlayerHP.Instance.OnHPChanged += HandleHPChanged;
         PlayerGold.Instance.OnGoldChanged += HandleGoldChanged;
         WaveSystem.Instance.OnWaveStarted += HandleWaveStarted;
+        Loc.Changed += RefreshNextWave;
     }
 
     private void OnDisable()
     {
+        Loc.Changed -= RefreshNextWave;
         if (PlayerHP.HasInstance) PlayerHP.Instance.OnHPChanged -= HandleHPChanged;
         if (PlayerGold.HasInstance) PlayerGold.Instance.OnGoldChanged -= HandleGoldChanged;
         if (WaveSystem.HasInstance)
@@ -72,7 +74,7 @@ public class UIHUDController : MonoBehaviour
     {
         Wave[] waves = WaveSystem.Instance.Waves;
         bool boss = waves != null && wave - 1 < waves.Length && waves[wave - 1].isBoss;
-        ShowBanner(boss ? $"<color=#FF6060>BOSS</color> WAVE {wave}" : $"WAVE {wave}");
+        ShowBanner(boss ? Loc.F("<color=#FF6060>BOSS</color> WAVE {0}", wave) : Loc.F("WAVE {0}", wave));
         RefreshNextWave();
     }
 
@@ -243,6 +245,6 @@ public class UIHUDController : MonoBehaviour
                 nextWaveIcons[i].preserveAspect = true;
             }
         }
-        if (nextWaveCountText != null) nextWaveCountText.text = w.bossPrefab == null ? $"x{w.maxEnemyCount}" : w.maxEnemyCount > 0 ? $"BOSS + x{w.maxEnemyCount}" : "BOSS";
+        if (nextWaveCountText != null) nextWaveCountText.text = w.bossPrefab == null ? $"x{w.maxEnemyCount}" : w.maxEnemyCount > 0 ? Loc.F("BOSS + x{0}", w.maxEnemyCount) : Loc.T("BOSS");
     }
 }

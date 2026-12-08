@@ -42,6 +42,6 @@ public class UIOnOffSwitch : MonoBehaviour
             var s = isOn ? onSprite : offSprite;
             if (s != null) background.sprite = s;
         }
-        if (label != null) label.text = isOn ? onText : offText;
+        if (label != null) label.text = Loc.T(isOn ? onText : offText);
     }
 }

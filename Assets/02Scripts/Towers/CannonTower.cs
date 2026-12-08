@@ -12,7 +12,7 @@ public class CannonTower : AttackTower
     private GameObject projectilePrefab; // 발사체 프리팹
 
     public override string MainStatText => Stat.splash > 0f
-        ? base.MainStatText + " Splash"
+        ? base.MainStatText + " " + Loc.T("Splash")
         : base.MainStatText;
 
     protected override IEnumerator AttackRoutine()
@@ -21,6 +21,9 @@ public class CannonTower : AttackTower
         {
             // 버프 타워의 공격 속도 증가 반영
             yield return new WaitForSeconds(Rate / (1f + HasteRate));
+
+            // 다혈질 타워가 삐졌으면 풀릴 때까지 대기
+            while (IsSulking) yield return null;
 
             // 기다리는 동안 목표가 죽거나 범위를 벗어났을 수 있음
             if (!IsTargetValid()) yield break;

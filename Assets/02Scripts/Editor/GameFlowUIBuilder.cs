@@ -202,7 +202,8 @@ public static class GameFlowUIBuilder
     }
 
     /// <summary>
-    /// 메뉴: Tools > DefenseGame > Update Game Loop UI (v4)
+    /// 메뉴: Tools > DefenseGame > Update Game Loop UI (v5)
+    ///   - (v5) 타워 정보 창에 성격 줄, 환경설정에 언어(한국어/English) 줄, 한글 폰트 설치
     ///   - (v4) 보스 전용 이미지 가져오기 (Import Boss Sprites)
     /// 이미 Add Game Loop UI 를 실행한 씬에 플레이 테스트 피드백을 반영 (여러 번 실행해도 안전):
     ///   - (v3) 2배속 버튼을 START 버튼 바로 위로, 다음 웨이브 마릿수 글자를 칸 안으로
@@ -210,7 +211,7 @@ public static class GameFlowUIBuilder
     ///   - 타워 정보 창에 닫기(X) 버튼 추가
     ///   - WaveSystem 에 WaveDatabase 연결, 시작 골드 설정
     /// </summary>
-    [MenuItem("Tools/DefenseGame/Update Game Loop UI (v4)")]
+    [MenuItem("Tools/DefenseGame/Update Game Loop UI (v5)")]
     public static void UpdateV2()
     {
         var canvasGO = GameObject.Find("Canvas");
@@ -239,11 +240,15 @@ public static class GameFlowUIBuilder
         AddTowerPanelCloseButton(canvas);
         ApplyBalanceSetup();
         LayoutSpeedAndNextWave(canvas);
+        AddPersonalityText();
+        SettingsUIBuilder.AddLanguageRow();
 
         Undo.CollapseUndoOperations(group);
         EditorSceneManager.MarkSceneDirty(canvasGO.scene);
         BossSpriteImporter.Import();
-        Debug.Log("[GameLoop] v4 적용 완료 (보스 이미지, 배속 버튼 위치, 다음 웨이브 표시, 일시정지 버튼 제거, 타워 창 닫기 버튼, 웨이브 데이터 연결). 씬을 저장(Ctrl+S)하세요.");
+        bool fontOk = KoreanFontInstaller.Install();
+        Debug.Log("[GameLoop] v5 적용 완료 (타워 성격 표시, 언어 설정, 보스 이미지, 배속 버튼 위치, 타워 창 닫기 버튼, 웨이브 데이터 연결). 씬을 저장(Ctrl+S)하세요."
+                  + (fontOk ? "" : "\n한글 폰트 설치는 실패했습니다. Console 의 안내를 보고 Tools > DefenseGame > Install Korean Font 를 다시 실행하세요."));
     }
 
     // 2배속 버튼을 왼쪽 패널의 START 버튼 바로 위로 옮기고,
@@ -286,6 +291,45 @@ public static class GameFlowUIBuilder
                 t.overflowMode = TextOverflowModes.Truncate;
             }
         }
+    }
+
+    // 타워 정보 창: 레벨 줄을 조금 올리고 그 아래에 성격 줄 추가 (UIPopupTower.textPersonality)
+    static void AddPersonalityText()
+    {
+        var popup = Object.FindAnyObjectByType<UIPopupTower>(FindObjectsInactive.Include);
+        if (popup == null) { Debug.LogWarning("[GameLoop] UIPopupTower 를 찾지 못해 성격 줄을 만들지 못했습니다."); return; }
+        var so = new SerializedObject(popup);
+        var prop = so.FindProperty("textPersonality");
+        if (prop == null || prop.objectReferenceValue != null) return;
+
+        var panel = (RectTransform)popup.transform;
+        var lv = Find(panel, "Level_Text") as RectTransform;
+        if (lv != null)
+        {
+            Undo.RecordObject(lv, "lv");
+            // 오른쪽 끝(닫기 버튼 앞)까지 넓게
+            SetRT(lv, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, 0.5f), new Vector2(150, -86), new Vector2(-214, 40));
+        }
+
+        var go = new GameObject("HUD_Personality", typeof(RectTransform));
+        Undo.RegisterCreatedObjectUndo(go, "personality");
+        go.layer = LayerMask.NameToLayer("UI");
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(panel, false);
+        SetRT(rt, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, 0.5f), new Vector2(150, -124), new Vector2(-164, 34));
+        var t = go.AddComponent<TextMeshProUGUI>();
+        if (font != null) t.font = font;
+        t.text = "Steady";
+        t.fontSize = 22; t.fontSizeMax = 22; t.fontSizeMin = 11; t.enableAutoSizing = true;
+        t.color = Color.white;
+        t.alignment = TextAlignmentOptions.Left;
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+        t.overflowMode = TextOverflowModes.Truncate;
+        t.raycastTarget = false;
+        t.richText = true;
+
+        prop.objectReferenceValue = t;
+        so.ApplyModifiedProperties();
     }
 
     const string WaveDatabasePath = "Assets/06Database/WaveDatabase.asset";

@@ -22,7 +22,7 @@ public class UIBranchChoice : MonoBehaviour
     [SerializeField] private Card[] cards = new Card[2];
 
     private TowerWeapon tower;
-    private System.Action<bool> onDone;  // 업그레이드 성공 여부
+    private System.Action<UpgradeResult> onDone;  // 업그레이드 성공 여부
 
     private void Awake()
     {
@@ -37,13 +37,13 @@ public class UIBranchChoice : MonoBehaviour
 
     public bool IsOpen => gameObject.activeSelf;
 
-    public void Show(TowerWeapon tower, System.Action<bool> onDone)
+    public void Show(TowerWeapon tower, System.Action<UpgradeResult> onDone)
     {
         this.tower = tower;
         this.onDone = onDone;
 
         var template = tower.Template;
-        if (titleText != null) titleText.text = $"CHOOSE UPGRADE  (Lv{tower.Level + 1})";
+        if (titleText != null) titleText.text = Loc.F("CHOOSE UPGRADE  (Lv{0})", tower.Level + 1);
 
         for (int i = 0; i < cards.Length; ++i)
         {
@@ -53,12 +53,13 @@ public class UIBranchChoice : MonoBehaviour
 
             var b = template.branches[i];
             int cost = tower.BranchUpgradeCost(i);
-            if (cards[i].nameText != null) cards[i].nameText.text = b.name;
-            if (cards[i].descText != null) cards[i].descText.text = b.description;
+            if (cards[i].nameText != null) cards[i].nameText.text = Loc.T(b.name);
+            if (cards[i].descText != null) cards[i].descText.text = Loc.T(b.description);
             if (cards[i].costText != null)
             {
                 bool ok = PlayerGold.Instance.CurrentGold >= cost;
-                cards[i].costText.text = ok ? $"{cost}" : $"<color=#EB5C5C>{cost}</color>";
+                string chance = tower.IsGamble ? $" <size=70%><color=#B9C8D2>({Mathf.RoundToInt(tower.SuccessChance * 100)}%)</color></size>" : "";
+                cards[i].costText.text = (ok ? $"{cost}" : $"<color=#EB5C5C>{cost}</color>") + chance;
             }
             if (cards[i].colorBar != null && b.tint.a > 0f) cards[i].colorBar.color = b.tint;
         }
@@ -77,10 +78,15 @@ public class UIBranchChoice : MonoBehaviour
     {
         if (tower == null) { Hide(); return; }
 
-        bool ok = tower.Upgrade(index);
+        var result = tower.TryUpgrade(index);
         var callback = onDone;
-        if (ok) Hide();
-        else SystemTextViwer.Instance.PrintText(MESSAGE.MONEY);
-        callback?.Invoke(ok);
+        if (result == UpgradeResult.NoGold)
+        {
+            // 골드 부족: 창은 열어 둔 채 안내만
+            SystemTextViwer.Instance.PrintText(MESSAGE.MONEY);
+            return;
+        }
+        Hide();
+        callback?.Invoke(result);
     }
 }

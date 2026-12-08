@@ -28,8 +28,8 @@ public class LaserTower : AttackTower
         get
         {
             string text = base.MainStatText + "/s";
-            if (Stat.ramp > 0f) text += " Ramp";
-            if (Stat.pierce > 0f) text += " Pierce";
+            if (Stat.ramp > 0f) text += " " + Loc.T("Ramp");
+            if (Stat.pierce > 0f) text += " " + Loc.T("Pierce");
             return text;
         }
     }
@@ -57,6 +57,15 @@ public class LaserTower : AttackTower
 
         while (IsTargetValid())
         {
+            // 다혈질 타워가 삐졌으면 레이저를 끄고 대기
+            if (IsSulking)
+            {
+                SetLaserActive(false);
+                while (IsSulking && IsTargetValid()) yield return null;
+                if (!IsTargetValid()) break;
+                SetLaserActive(true);
+            }
+
             FireLaser();
             yield return null;
         }

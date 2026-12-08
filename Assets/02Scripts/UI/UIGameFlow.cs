@@ -97,7 +97,7 @@ public class UIGameFlow : MonoBehaviour
         int sec = Mathf.CeilToInt(waves.Countdown);
         if (sec == lastCountdownSecond) return;
         lastCountdownSecond = sec;
-        if (countdownText != null) countdownText.text = $"NEXT WAVE IN {sec}";
+        if (countdownText != null) countdownText.text = Loc.F("NEXT WAVE IN {0}", sec);
     }
 
     private void UpdateStartLabel()
@@ -106,9 +106,9 @@ public class UIGameFlow : MonoBehaviour
         var waves = WaveSystem.Instance;
 
         string text;
-        if (!waves.HasStarted) text = "START WAVE";
-        else if (waves.IsCountingDown) text = $"NEXT  {Mathf.CeilToInt(waves.Countdown)}";
-        else text = $"WAVE {waves.CurrentWave}";
+        if (!waves.HasStarted) text = Loc.T("START WAVE");
+        else if (waves.IsCountingDown) text = Loc.F("NEXT  {0}", Mathf.CeilToInt(waves.Countdown));
+        else text = Loc.F("WAVE {0}", waves.CurrentWave);
 
         if (startLabel.text != text) startLabel.text = text;
     }
@@ -143,19 +143,19 @@ public class UIGameFlow : MonoBehaviour
         var gm = GameManager.Instance;
         if (resultTitle != null)
         {
-            resultTitle.text = victory ? "VICTORY!" : "GAME OVER";
+            resultTitle.text = Loc.T(victory ? "VICTORY!" : "GAME OVER");
             resultTitle.color = victory ? victoryColor : defeatColor;
         }
 
         if (resultStats != null)
         {
             int t = Mathf.FloorToInt(gm.PlayTime);
-            string best = gm.IsNewBest ? "  <color=#FFE25A>NEW BEST!</color>" : $"  (BEST {gm.BestWave})";
+            string best = gm.IsNewBest ? $"  <color=#FFE25A>{Loc.T("NEW BEST!")}</color>" : $"  ({Loc.F("BEST {0}", gm.BestWave)})";
             resultStats.text =
-                $"WAVES CLEARED   {gm.WavesCleared} / {WaveSystem.Instance.MaxWave}{best}\n" +
-                $"ENEMIES KILLED  {gm.Kills}\n" +
-                $"GOLD EARNED     {gm.GoldEarned}\n" +
-                $"PLAY TIME       {t / 60:00}:{t % 60:00}";
+                $"{Loc.T("WAVES CLEARED")}   {gm.WavesCleared} / {WaveSystem.Instance.MaxWave}{best}\n" +
+                $"{Loc.T("ENEMIES KILLED")}  {gm.Kills}\n" +
+                $"{Loc.T("GOLD EARNED")}     {gm.GoldEarned}\n" +
+                $"{Loc.T("PLAY TIME")}       {t / 60:00}:{t % 60:00}";
         }
     }
 

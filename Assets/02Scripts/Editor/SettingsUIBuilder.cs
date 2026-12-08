@@ -156,6 +156,40 @@ public static class SettingsUIBuilder
         Debug.Log("[Settings] 환경설정 UI 와 HitFeedback 추가 완료. 씬을 저장(Ctrl+S)하세요. 되돌리려면 Ctrl+Z.");
     }
 
+    /// <summary>
+    /// (v5) 이미 만든 환경설정 창에 언어(한국어 / English) 줄 추가. 창을 한 줄만큼 키움. 여러 번 실행해도 안전.
+    /// Update Game Loop UI (v5) 메뉴에서 호출됩니다.
+    /// </summary>
+    public static void AddLanguageRow()
+    {
+        var panel = Object.FindAnyObjectByType<UISettingsPanel>(FindObjectsInactive.Include);
+        if (panel == null) { Debug.LogWarning("[Settings] 환경설정 창이 없어 언어 설정을 추가하지 못했습니다. (Add Settings & Hit Feedback 먼저 실행)"); return; }
+        var so = new SerializedObject(panel);
+        if (so.FindProperty("languageButton").objectReferenceValue != null) return;
+        var frame = so.FindProperty("windowFrame").objectReferenceValue as RectTransform;
+        if (frame == null) { Debug.LogWarning("[Settings] HUD_Frame 을 찾지 못했습니다."); return; }
+        if (!LoadSprites()) return;
+        var anyText = frame.GetComponentInChildren<TextMeshProUGUI>(true);
+        font = anyText != null ? anyText.font : TMP_Settings.defaultFontAsset;
+
+        // 창을 아래로 한 줄(90)만큼 키움: 위쪽 기준 줄들은 그대로, 아래 버튼은 아래에 붙어 있음
+        Undo.RecordObject(frame, "frame");
+        frame.sizeDelta += new Vector2(0, 90);
+
+        var row = RowCard(frame, "HUD_RowLanguage", "LANGUAGE", -636);
+        var b = NewUI("HUD_LanguageButton", row);
+        SetRT(b, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(230, 54));
+        var img = Img(b, sGreen, new Color(0.75f, 0.9f, 1f), true);
+        var btn = b.gameObject.AddComponent<Button>(); btn.targetGraphic = img;
+        b.gameObject.AddComponent<UIButtonFX>();
+        var t = Text(b, "HUD_Label", "English", 26, Color.white, TextAlignmentOptions.Center, true);
+        SetRT(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(0, 3), Vector2.zero);
+
+        so.FindProperty("languageButton").objectReferenceValue = btn;
+        so.FindProperty("languageValueText").objectReferenceValue = t;
+        so.ApplyModifiedProperties();
+    }
+
     // ==================================================================== rows
     static void Section(RectTransform frame, string text, float y)
     {

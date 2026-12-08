@@ -14,10 +14,20 @@ public class TMPAlpha : MonoBehaviour
         text = GetComponent<TextMeshProUGUI>();
     }
 
-    public void FadeOut()
+    public void FadeOut() => FadeOut(0f);
+
+    /// <summary>hold 초 동안 보여준 뒤 사라짐</summary>
+    public void FadeOut(float hold)
     {
         StopAllCoroutines();
-        StartCoroutine(OnFade(1, 0));
+        StartCoroutine(HoldThenFade(hold));
+    }
+
+    private IEnumerator HoldThenFade(float hold)
+    {
+        SetAlpha(1f);
+        if (hold > 0f) yield return new WaitForSecondsRealtime(hold);
+        yield return OnFade(1, 0);
     }
 
     // 사라지지 않고 계속 표시

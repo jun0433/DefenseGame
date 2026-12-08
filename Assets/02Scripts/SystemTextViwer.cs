@@ -25,21 +25,42 @@ public class SystemTextViwer : Singleton<SystemTextViwer>
         if (GameManager.HasInstance) GameManager.Instance.OnStateChanged -= HandleGameStateChanged;
     }
 
+    private Color defaultColor;
+    private bool colorSaved;
+
+    /// <summary>원하는 문구를 색을 지정해 잠깐 표시 (강화 결과 등)</summary>
+    public void PrintCustom(string message, Color color)
+    {
+        SaveColor();
+        textSystem.text = message;
+        textSystem.color = new Color(color.r, color.g, color.b, 1f);
+        tmpAlpha.FadeOut(0.9f);
+    }
+
+    private void SaveColor()
+    {
+        if (colorSaved) return;
+        colorSaved = true;
+        defaultColor = textSystem.color;
+    }
+
     public void PrintText(MESSAGE type)
     {
+        SaveColor();
+        textSystem.color = new Color(defaultColor.r, defaultColor.g, defaultColor.b, textSystem.color.a);
         switch (type)
         {
             case MESSAGE.MONEY:
-                textSystem.text = "System : Not enough money";
+                textSystem.text = Loc.T("System : Not enough money");
                 break;
             case MESSAGE.BUILD:
-                textSystem.text = "System : Invalid build tower";
+                textSystem.text = Loc.T("System : Invalid build tower");
                 break;
             case MESSAGE.GAMEOVER:
-                textSystem.text = "GAME OVER";
+                textSystem.text = Loc.T("GAME OVER");
                 break;
             case MESSAGE.VICTORY:
-                textSystem.text = "STAGE CLEAR!";
+                textSystem.text = Loc.T("STAGE CLEAR!");
                 break;
         }
 
