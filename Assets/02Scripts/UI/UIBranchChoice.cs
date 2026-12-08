@@ -32,6 +32,7 @@ public class UIBranchChoice : MonoBehaviour
             if (cards[i].button != null) cards[i].button.onClick.AddListener(() => Choose(index));
         }
         // 처음에는 꺼진 상태로 씬에 배치 (Awake는 처음 켜질 때 실행됨)
+        UITextFit.FitAll(transform);
     }
 
     public bool IsOpen => gameObject.activeSelf;

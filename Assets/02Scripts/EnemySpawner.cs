@@ -17,6 +17,7 @@ public class EnemySpawner : Singleton<EnemySpawner>
     private readonly List<Enemy> enemyList = new List<Enemy>();  // 현재 맵에 존재하는 모든 적
     private Wave currentWave;       // 현재 웨이브 정보
     private int currentEnemyCount;  // 현재 웨이브에 남아있는 적
+    private int extraEnemyCount;    // 소환/분열로 추가된 적 (최대 적 수에 더함)
     private bool isSpawning;        // 적을 생성하는 중인지
     private bool isWaveActive;      // 웨이브 진행 중 (생성 중이거나 적이 남아있음)
 
@@ -25,7 +26,7 @@ public class EnemySpawner : Singleton<EnemySpawner>
 
     // 현재 웨이브의 남은 적, 최대 적
     public int CurrentEnemyCount => currentEnemyCount;
-    public int MaxEnemyCount => currentWave.maxEnemyCount;
+    public int MaxEnemyCount => currentWave.maxEnemyCount + (currentWave.bossPrefab != null ? 1 : 0) + extraEnemyCount;
     public bool IsWaveRunning => isWaveActive;
 
     public event Action<int, int> OnEnemyCountChanged;  // (남은 적, 최대 적)
@@ -37,7 +38,8 @@ public class EnemySpawner : Singleton<EnemySpawner>
         if (isWaveActive) return;
 
         currentWave = wave;
-        currentEnemyCount = currentWave.maxEnemyCount;
+        extraEnemyCount = 0;
+        currentEnemyCount = MaxEnemyCount;
         isWaveActive = true;
         OnEnemyCountChanged?.Invoke(currentEnemyCount, MaxEnemyCount);
 
@@ -48,29 +50,69 @@ public class EnemySpawner : Singleton<EnemySpawner>
     {
         isSpawning = true;
 
-        for (int i = 0; i < currentWave.maxEnemyCount; ++i)
+        bool hasEnemies = currentWave.enemyPrefabs != null && currentWave.enemyPrefabs.Length > 0;
+        int count = hasEnemies ? currentWave.maxEnemyCount : 0;
+
+        for (int i = 0; i < count; ++i)
         {
             // 웨이브에 등장하는 적 종류 중 임의로 선택
             GameObject prefab = currentWave.enemyPrefabs[UnityEngine.Random.Range(0, currentWave.enemyPrefabs.Length)];
 
-            var clone = PoolManager.Instance.Spawn(prefab, wayPoints[0].position, Quaternion.identity);
-            Enemy enemy = clone.GetComponent<Enemy>();
-
             // 웨이브 배율(체력, 속도, 골드, 크기) 적용 후 이동 시작
-            enemy.ApplyWaveModifiers(currentWave.HP, currentWave.Speed, currentWave.Gold, currentWave.Scale);
-            enemy.Setup(wayPoints);
-            enemyList.Add(enemy);
-            enemy.HPBar = SpawnEnemyHP(enemy);   // 적 체력을 출력하는 UI
+            SpawnOnPath(prefab, currentWave.HP, currentWave.Speed, currentWave.Gold, currentWave.Scale, currentWave.HP);
 
-            // 마지막 적 이후에는 기다리지 않음
-            if (i < currentWave.maxEnemyCount - 1)
+            // 마지막 적 이후에는 기다리지 않음 (보스가 있으면 보스 전에 한 번 더 대기)
+            if (i < count - 1 || currentWave.bossPrefab != null)
             {
                 yield return new WaitForSeconds(currentWave.spawnTime);
             }
         }
 
+        // 보스는 호위 적이 모두 나온 뒤 마지막에 등장 (졸개 체력은 웨이브 기본 배율 기준)
+        if (currentWave.bossPrefab != null)
+        {
+            yield return new WaitForSeconds(currentWave.spawnTime);
+            SpawnOnPath(currentWave.bossPrefab, currentWave.BossHP, currentWave.Speed, currentWave.Gold, 1f, currentWave.HP);
+        }
+
         isSpawning = false;
         CheckWaveFinished();
+    }
+
+    private Enemy SpawnOnPath(GameObject prefab, float hp, float speed, float gold, float scale, float childHp)
+    {
+        var clone = PoolManager.Instance.Spawn(prefab, wayPoints[0].position, Quaternion.identity);
+        Enemy enemy = clone.GetComponent<Enemy>();
+
+        enemy.ApplyWaveModifiers(hp, speed, gold, scale, childHp);
+        enemy.Setup(wayPoints);
+        enemyList.Add(enemy);
+        enemy.HPBar = SpawnEnemyHP(enemy);   // 적 체력을 출력하는 UI
+        return enemy;
+    }
+
+    /// <summary>
+    /// 소환/분열로 경로 중간에 적 추가 (EnemyTraits에서 호출).
+    /// source 위치에서 경로 뒤쪽으로 backOffset만큼 물러난 자리에 생성. 처치 골드는 절반.
+    /// </summary>
+    public void SpawnExtra(GameObject prefab, Enemy source, float hpMultiplier, float backOffset)
+    {
+        if (prefab == null || source == null || !isWaveActive) return;
+
+        int next = Mathf.Clamp(source.CurrentWayPointIndex, 1, wayPoints.Length - 1);
+        Vector3 position = Vector3.MoveTowards(source.transform.position, wayPoints[next - 1].position, backOffset);
+
+        var clone = PoolManager.Instance.Spawn(prefab, position, Quaternion.identity);
+        Enemy enemy = clone.GetComponent<Enemy>();
+
+        enemy.ApplyWaveModifiers(hpMultiplier, currentWave.Speed, currentWave.Gold * 0.5f, 1f, hpMultiplier);
+        enemy.Setup(wayPoints, next, position);
+        enemyList.Add(enemy);
+        enemy.HPBar = SpawnEnemyHP(enemy);
+
+        extraEnemyCount++;
+        currentEnemyCount++;
+        OnEnemyCountChanged?.Invoke(currentEnemyCount, MaxEnemyCount);
     }
 
     // Enemy.OnDie()에서 호출
@@ -82,13 +124,16 @@ public class EnemySpawner : Singleton<EnemySpawner>
         if (type == EnemyDestroyType.Arrive)
         {
             // 적이 목표 지점까지 도착
-            PlayerHP.Instance.TakeDamage(1);
+            PlayerHP.Instance.TakeDamage(enemy.ArriveDamage);
         }
         else if (type == EnemyDestroyType.Kill)
         {
             // 플레이어의 공격에 사망
             PlayerGold.Instance.Add(enemy.Gold);
             OnEnemyKilled?.Invoke(enemy, enemy.Gold);
+
+            // 분열하는 적은 죽은 자리에서 작은 적 생성
+            if (enemy.Traits != null) enemy.Traits.OnKilled();
             AudioManager.Play(SFX.EnemyDie);
             AudioManager.Play(SFX.Coin);
         }

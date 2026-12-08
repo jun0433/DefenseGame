@@ -28,8 +28,8 @@ public class LaserTower : AttackTower
         get
         {
             string text = base.MainStatText + "/s";
-            if (Stat.ramp > 0f) text += "  Overcharge";
-            if (Stat.pierce > 0f) text += "  Pierce";
+            if (Stat.ramp > 0f) text += " Ramp";
+            if (Stat.pierce > 0f) text += " Pierce";
             return text;
         }
     }

@@ -16,8 +16,8 @@ public class SlowTower : TowerWeapon
     public float Dot => Stat.dot;
 
     public override string MainStatText => Dot > 0f
-        ? $"Slow: {Slow * 100:F0}%  Frost: {Dot:F0}/s"
-        : $"Slow: {Slow * 100:F0}%";
+        ? $"Slow {Slow * 100:F0}% Dmg {Dot:F0}/s"
+        : $"Slow {Slow * 100:F0}%";
 
     protected override void OnBuilt()
     {

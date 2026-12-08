@@ -20,6 +20,9 @@ public class Enemy : MonoBehaviour, IPoolable
     [SerializeField]
     private int gold = 10;  // 적 사망 시 획득 골드
 
+    [SerializeField]
+    private int arriveDamage = 1;   // 목표 지점 도착 시 플레이어가 잃는 체력 (보스는 크게)
+
     private float speedMultiplier = 1f;  // 웨이브 속도 배율
     private float goldMultiplier = 1f;   // 웨이브 골드 배율
     private Vector3 baseScale;           // 프리팹 원래 크기
@@ -29,6 +32,9 @@ public class Enemy : MonoBehaviour, IPoolable
     private readonly HashSet<SlowTower> slowSources = new HashSet<SlowTower>();  // 현재 영향을 주는 감속 타워
 
     public Transform HUDPoint => hudPoint;
+    public EnemyTraits Traits { get; private set; }     // 특수 능력 (없으면 null)
+    public int CurrentWayPointIndex => currentIndex;    // 다음에 향할 wayPoint 인덱스
+    public int ArriveDamage => arriveDamage;
     public int Gold => Mathf.Max(1, Mathf.RoundToInt(gold * goldMultiplier));
     public EnemyHP HP { get; private set; }
     public bool IsAlive { get; private set; }
@@ -45,11 +51,15 @@ public class Enemy : MonoBehaviour, IPoolable
         get
         {
             float slow = 0f;
-            foreach (var source in slowSources)
+            if (Traits == null || !Traits.slowImmune)
             {
-                if (source != null) slow = Mathf.Max(slow, source.Slow);
+                foreach (var source in slowSources)
+                {
+                    if (source != null) slow = Mathf.Max(slow, source.Slow);
+                }
             }
             float baseOffset = timeOffset / speedMultiplier;
+            if (Traits != null && Traits.IsDashing) baseOffset /= Mathf.Max(0.1f, Traits.dashSpeedMultiplier);
             return Mathf.Min(baseOffset * (1f + slow), Mathf.Max(MaxTimeOffset, baseOffset));
         }
     }
@@ -57,25 +67,30 @@ public class Enemy : MonoBehaviour, IPoolable
     private void Awake()
     {
         HP = GetComponent<EnemyHP>();
+        Traits = GetComponent<EnemyTraits>();
         baseScale = transform.localScale;
     }
 
     /// <summary>EnemySpawner가 생성 직후 호출. 웨이브 배율을 적용 (풀에서 재사용될 때마다 새로 설정)</summary>
-    public void ApplyWaveModifiers(float hpMultiplier, float speedMultiplier, float goldMultiplier, float scale)
+    /// <param name="childHpMultiplier">소환/분열로 나오는 졸개의 체력 배율 기준 (음수면 hpMultiplier 사용)</param>
+    public void ApplyWaveModifiers(float hpMultiplier, float speedMultiplier, float goldMultiplier, float scale, float childHpMultiplier = -1f)
     {
+        if (Traits != null) Traits.SetChildHpMultiplier(childHpMultiplier > 0f ? childHpMultiplier : hpMultiplier);
         this.speedMultiplier = Mathf.Max(0.05f, speedMultiplier);
         this.goldMultiplier = Mathf.Max(0f, goldMultiplier);
         transform.localScale = baseScale * scale;
         HP.SetHPMultiplier(hpMultiplier);
     }
 
-    public void Setup(Transform[] wayPoints)
+    public void Setup(Transform[] wayPoints) => Setup(wayPoints, 1, wayPoints[0].position);
+
+    /// <summary>경로 중간에서 시작 (소환/분열된 적). startIndex는 다음에 향할 wayPoint</summary>
+    public void Setup(Transform[] wayPoints, int startIndex, Vector3 startPosition)
     {
         this.wayPoints = wayPoints;
 
-        // 적 위치를 첫 번째 wayPoint로 설정
-        transform.position = wayPoints[0].position;
-        currentIndex = 1;
+        transform.position = startPosition;
+        currentIndex = Mathf.Clamp(startIndex, 1, wayPoints.Length);
         IsAlive = true;
 
         StartCoroutine(Process());

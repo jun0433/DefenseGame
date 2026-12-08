@@ -36,6 +36,8 @@ public class EnemyHP : MonoBehaviour, IPoolable
         // 여러 타워의 공격을 동시에 받아도 OnDie()가 한 번만 실행되도록
         if (isDie) return;
 
+        // 방어구: 받는 피해 감소
+        if (enemy.Traits != null) damage *= enemy.Traits.DamageTakenMultiplier;
         currentHP -= damage;
 
         StopCoroutine(nameof(HitAlphaAnimation));
@@ -46,6 +48,13 @@ public class EnemyHP : MonoBehaviour, IPoolable
             isDie = true;
             enemy.OnDie(EnemyDestroyType.Kill);
         }
+    }
+
+    /// <summary>체력 회복 (최대 체력을 넘지 않음)</summary>
+    public void Heal(float amount)
+    {
+        if (isDie || amount <= 0f) return;
+        currentHP = Mathf.Min(maxHP, currentHP + amount);
     }
 
     private IEnumerator HitAlphaAnimation()

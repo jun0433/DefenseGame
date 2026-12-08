@@ -223,25 +223,33 @@ public class UIHUDController : MonoBehaviour
         nextWaveRoot.SetActive(true);
         Wave w = waves[next];
 
-        var sprites = new List<Sprite>();
-        if (w.enemyPrefabs != null)
+        // (이미지, 색) 목록: 같은 이미지라도 색이 다르면 다른 적 (변종)
+        var icons = new List<KeyValuePair<Sprite, Color>>();
+        void AddIcon(GameObject prefab)
         {
-            foreach (var prefab in w.enemyPrefabs)
-            {
-                if (prefab == null) continue;
-                var sr = prefab.GetComponentInChildren<SpriteRenderer>();
-                if (sr != null && sr.sprite != null && !sprites.Contains(sr.sprite)) sprites.Add(sr.sprite);
-            }
+            if (prefab == null) return;
+            var sr = prefab.GetComponentInChildren<SpriteRenderer>();
+            if (sr == null || sr.sprite == null) return;
+            var pair = new KeyValuePair<Sprite, Color>(sr.sprite, sr.color);
+            if (!icons.Contains(pair)) icons.Add(pair);
         }
+        AddIcon(w.bossPrefab);
+        if (w.enemyPrefabs != null) foreach (var prefab in w.enemyPrefabs) AddIcon(prefab);
+
         if (nextWaveIcons == null) nextWaveIcons = new Image[0];
         for (int i = 0; i < nextWaveIcons.Length; ++i)
         {
             if (nextWaveIcons[i] == null) continue;
             var slot = nextWaveIcons[i].transform.parent != null ? nextWaveIcons[i].transform.parent.gameObject : nextWaveIcons[i].gameObject;
-            bool on = i < sprites.Count;
+            bool on = i < icons.Count;
             slot.SetActive(on);
-            if (on) { nextWaveIcons[i].sprite = sprites[i]; nextWaveIcons[i].preserveAspect = true; }
+            if (on)
+            {
+                nextWaveIcons[i].sprite = icons[i].Key;
+                nextWaveIcons[i].color = icons[i].Value;
+                nextWaveIcons[i].preserveAspect = true;
+            }
         }
-        if (nextWaveCountText != null) nextWaveCountText.text = w.isBoss ? $"BOSS x{w.maxEnemyCount}" : $"x{w.maxEnemyCount}";
+        if (nextWaveCountText != null) nextWaveCountText.text = w.bossPrefab != null ? $"BOSS+{w.maxEnemyCount}" : $"x{w.maxEnemyCount}";
     }
 }

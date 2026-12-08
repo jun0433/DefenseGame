@@ -12,7 +12,7 @@ public class CannonTower : AttackTower
     private GameObject projectilePrefab; // 발사체 프리팹
 
     public override string MainStatText => Stat.splash > 0f
-        ? base.MainStatText + $"  Splash: {Stat.splash:F1}"
+        ? base.MainStatText + " Splash"
         : base.MainStatText;
 
     protected override IEnumerator AttackRoutine()

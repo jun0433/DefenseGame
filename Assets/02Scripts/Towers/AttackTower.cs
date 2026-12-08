@@ -19,7 +19,9 @@ public abstract class AttackTower : TowerWeapon
     public float AddedDamage => Damage * BuffRate;
     public float TotalDamage => Damage + AddedDamage;
 
-    public override string MainStatText => $"Damage: {Damage} + <color=red>{AddedDamage:F1}</color>";
+    public override string MainStatText => AddedDamage > 0f
+        ? $"Dmg {Damage:0.#} <color=red>+{AddedDamage:0.#}</color>"
+        : $"Dmg {Damage:0.#}";
 
     public void ApplyBuff(float rate, float haste = 0f)
     {

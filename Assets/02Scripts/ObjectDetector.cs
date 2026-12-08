@@ -1,10 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class ObjectDetector : Singleton<ObjectDetector>
 {
     private Camera mainCamera;
     private Vector2 screenPoint;
+    private static readonly List<RaycastResult> uiHits = new List<RaycastResult>();
 
     protected override void Awake()
     {
@@ -36,6 +39,10 @@ public class ObjectDetector : Singleton<ObjectDetector>
         // 환경설정 창이 열려 있으면 맵 클릭 무시
         if (UISettingsPanel.IsOpen) return;
 
+        // UI(타워 정보 창, 갈래 선택 창, 버튼 등) 위를 클릭했으면 맵 클릭 무시
+        // (UI 뒤에 있는 타워가 같이 눌려서 창이 바뀌거나 꺼지는 문제 방지)
+        if (IsPointerOverUI()) return;
+
         // 카메라 위치에서 화면의 클릭 위치를 관통하는 광선
         Ray ray = mainCamera.ScreenPointToRay(screenPoint);
 
@@ -53,5 +60,28 @@ public class ObjectDetector : Singleton<ObjectDetector>
                 UIPopupTower.Instance.OnPopup(hit.transform);
             }
         }
+    }
+
+    private bool IsPointerOverUI()
+    {
+        var eventSystem = EventSystem.current;
+        if (eventSystem == null) return false;
+
+        var pointer = new PointerEventData(eventSystem) { position = screenPoint };
+        uiHits.Clear();
+        eventSystem.RaycastAll(pointer, uiHits);
+
+        for (int i = 0; i < uiHits.Count; ++i)
+        {
+            var go = uiHits[i].gameObject;
+            if (go == null) continue;
+
+            // 적 체력바, 버튼이 아닌 글자(시스템 메시지 등)는 맵 클릭을 막지 않음
+            if (go.GetComponentInParent<EnemyHPViewer>() != null) continue;
+            if (go.GetComponent<TMPro.TMP_Text>() != null && go.GetComponentInParent<UnityEngine.UI.Selectable>() == null) continue;
+
+            return true;
+        }
+        return false;
     }
 }

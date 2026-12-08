@@ -31,6 +31,10 @@ public class UIGameFlow : MonoBehaviour
     [Header("Hide while not playing (HUD 패널 등)")]
     [SerializeField] private GameObject[] hideOnTitle;
 
+    [Header("Text")]
+    [Tooltip("시작할 때 Canvas의 모든 글자에 자동 크기 조절을 켜서 칸 밖으로 넘치지 않게 함")]
+    [SerializeField] private bool autoFitTexts = true;
+
     private int lastCountdownSecond = -1;
 
     private void OnEnable()
@@ -50,6 +54,12 @@ public class UIGameFlow : MonoBehaviour
 
     private void Start()
     {
+        if (autoFitTexts)
+        {
+            var canvas = GetComponentInParent<Canvas>();
+            UITextFit.FitAll(canvas != null ? canvas.rootCanvas.transform : transform.parent);
+        }
+
         var gm = GameManager.Instance;
         HandleSpeedChanged(gm.GameSpeed);
         HandlePauseChanged(gm.IsPaused);

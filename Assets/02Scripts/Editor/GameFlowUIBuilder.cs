@@ -55,12 +55,11 @@ public static class GameFlowUIBuilder
         Stretch(flowRT);
         var flow = flowRT.gameObject.AddComponent<UIGameFlow>();
 
+        // 일시정지는 버튼 없이 P 키로만 (플레이 테스트 피드백)
         var topBar = NewUI("GameFlow_TopBar", flowRT);
-        SetRT(topBar, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(300, 90));
-        var pauseBtn = MakeButton(topBar, "Btn_Pause", "II", sCard, new Vector2(-75, 0), new Vector2(130, 90), 40);
-        var speedBtn = MakeButton(topBar, "Btn_Speed", "x1", sCard, new Vector2(75, 0), new Vector2(130, 90), 40);
+        SetRT(topBar, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(150, 90));
+        var speedBtn = MakeButton(topBar, "Btn_Speed", "x1", sCard, Vector2.zero, new Vector2(130, 90), 40);
         var speedLabel = speedBtn.GetComponentInChildren<TextMeshProUGUI>();
-        UnityEditor.Events.UnityEventTools.AddPersistentListener(pauseBtn.onClick, new UnityAction(flow.OnClickPause));
         UnityEditor.Events.UnityEventTools.AddPersistentListener(speedBtn.onClick, new UnityAction(flow.OnClickSpeed));
 
         var countdown = NewUI("GameFlow_Countdown", flowRT);
@@ -188,6 +187,9 @@ public static class GameFlowUIBuilder
             foreach (var go in segs) Undo.DestroyObjectImmediate(go);
         }
 
+        AddTowerPanelCloseButton(canvas);
+        ApplyBalanceSetup();
+
         // 처음 상태: 타이틀만 보이고 나머지 창은 꺼짐
         branchRT.gameObject.SetActive(false);
         pauseRT.gameObject.SetActive(false);
@@ -196,6 +198,85 @@ public static class GameFlowUIBuilder
         Undo.CollapseUndoOperations(group);
         EditorSceneManager.MarkSceneDirty(canvasGO.scene);
         Debug.Log("[GameLoop] 게임 루프 UI 추가 완료. 씬을 저장(Ctrl+S)하세요. 되돌리려면 Ctrl+Z.");
+    }
+
+    /// <summary>
+    /// 메뉴: Tools > DefenseGame > Update Game Loop UI (v2)
+    /// 이미 Add Game Loop UI 를 실행한 씬에 플레이 테스트 피드백을 반영:
+    ///   - 일시정지 버튼 제거 (P 키는 유지), 2배속 버튼 가운데로
+    ///   - 타워 정보 창에 닫기(X) 버튼 추가
+    ///   - WaveSystem 에 WaveDatabase 연결, 시작 골드 설정
+    /// </summary>
+    [MenuItem("Tools/DefenseGame/Update Game Loop UI (v2)")]
+    public static void UpdateV2()
+    {
+        var canvasGO = GameObject.Find("Canvas");
+        if (canvasGO == null) { Debug.LogError("[GameLoop] Canvas 를 찾지 못했습니다. MainScene 을 열고 실행하세요."); return; }
+        var canvas = canvasGO.transform;
+        if (Find(canvas, MARK) == null)
+        {
+            EditorUtility.DisplayDialog("Game Loop UI", "먼저 Tools > DefenseGame > Add Game Loop UI 를 실행하세요.", "OK");
+            return;
+        }
+
+        sCard = Load(HUD + "UI_Card.png"); sRed = Load(HUD + "UI_Button_Red.png");
+        var anyText = canvasGO.GetComponentInChildren<TextMeshProUGUI>(true);
+        font = anyText != null ? anyText.font : TMP_Settings.defaultFontAsset;
+
+        Undo.SetCurrentGroupName("Update Game Loop UI v2");
+        int group = Undo.GetCurrentGroup();
+
+        var pause = Find(canvas, "Btn_Pause");
+        if (pause != null) Undo.DestroyObjectImmediate(pause.gameObject);
+        var speed = Find(canvas, "Btn_Speed") as RectTransform;
+        if (speed != null) { Undo.RecordObject(speed, "speed"); speed.anchoredPosition = Vector2.zero; }
+        var topBar = Find(canvas, "GameFlow_TopBar") as RectTransform;
+        if (topBar != null) { Undo.RecordObject(topBar, "top"); topBar.sizeDelta = new Vector2(150, 90); }
+
+        AddTowerPanelCloseButton(canvas);
+        ApplyBalanceSetup();
+
+        Undo.CollapseUndoOperations(group);
+        EditorSceneManager.MarkSceneDirty(canvasGO.scene);
+        Debug.Log("[GameLoop] v2 적용 완료 (일시정지 버튼 제거, 타워 창 닫기 버튼, 웨이브 데이터 연결). 씬을 저장(Ctrl+S)하세요.");
+    }
+
+    const string WaveDatabasePath = "Assets/06Database/WaveDatabase.asset";
+    const int StartGold = 120;   // MainScene 의 PlayerGold 와 같은 값
+
+    // 타워 정보 창 오른쪽 위에 X 버튼 (UIPopupTower.OffPopup)
+    static void AddTowerPanelCloseButton(Transform canvas)
+    {
+        var popup = Object.FindAnyObjectByType<UIPopupTower>(FindObjectsInactive.Include);
+        if (popup == null) { Debug.LogWarning("[GameLoop] UIPopupTower 를 찾지 못해 닫기 버튼을 만들지 못했습니다."); return; }
+        var panel = (RectTransform)popup.transform;
+        if (Find(panel, "Btn_Close") != null) return;
+
+        var close = MakeButton(panel, "Btn_Close", "X", sRed != null ? sRed : sCard, Vector2.zero, new Vector2(64, 64), 34);
+        SetRT((RectTransform)close.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-10, -10), new Vector2(64, 64));
+        UnityEditor.Events.UnityEventTools.AddPersistentListener(close.onClick, new UnityAction(popup.OffPopup));
+    }
+
+    // WaveSystem 에 40웨이브 데이터 연결 + 시작 골드
+    static void ApplyBalanceSetup()
+    {
+        var waveSystem = Object.FindAnyObjectByType<WaveSystem>(FindObjectsInactive.Include);
+        var db = AssetDatabase.LoadAssetAtPath<WaveDatabaseSO>(WaveDatabasePath);
+        if (waveSystem != null && db != null)
+        {
+            var so = new SerializedObject(waveSystem);
+            so.FindProperty("waveDatabase").objectReferenceValue = db;
+            so.ApplyModifiedProperties();
+        }
+        else Debug.LogWarning("[GameLoop] WaveSystem 또는 " + WaveDatabasePath + " 를 찾지 못했습니다.");
+
+        var gold = Object.FindAnyObjectByType<PlayerGold>(FindObjectsInactive.Include);
+        if (gold != null)
+        {
+            var so = new SerializedObject(gold);
+            so.FindProperty("currentGold").intValue = StartGold;
+            so.ApplyModifiedProperties();
+        }
     }
 
     // ==================================================================== parts

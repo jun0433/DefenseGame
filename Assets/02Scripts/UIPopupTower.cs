@@ -35,6 +35,7 @@ public class UIPopupTower : Singleton<UIPopupTower>
     protected override void Awake()
     {
         base.Awake();
+        UITextFit.FitAll(transform);
         OffPopup();
     }
 
@@ -73,11 +74,11 @@ public class UIPopupTower : Singleton<UIPopupTower>
 
         // 타워 종류별 대표 능력치는 각 타워 클래스가 결정
         textDamage.text = currentTower.MainStatText;
-        textRate.text = $"Rate: {currentTower.Rate}";
-        textRange.text = $"Range: {currentTower.Range}";
+        textRate.text = currentTower.Rate > 0f ? $"Rate {currentTower.Rate:0.##}s" : "Rate -";
+        textRange.text = $"Range {currentTower.Range:0.#}";
         textLevel.text = currentTower.HasBranch
-            ? $"Level: {currentTower.Level}/{currentTower.MaxLevel}  {currentTower.BranchName}"
-            : $"Level: {currentTower.Level}/{currentTower.MaxLevel}";
+            ? $"Lv {currentTower.Level}/{currentTower.MaxLevel} {currentTower.BranchName}"
+            : $"Lv {currentTower.Level}/{currentTower.MaxLevel}";
         textUpgradeCost.text = currentTower.IsMaxLevel ? "MAX"
             : currentTower.NeedsBranchChoice ? $"{Mathf.Min(currentTower.BranchUpgradeCost(0), currentTower.BranchUpgradeCost(1 % currentTower.Template.branches.Length))}+"
             : $"{currentTower.UpgradeCost}";

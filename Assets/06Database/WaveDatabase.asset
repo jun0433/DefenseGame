@@ -22,30 +22,43 @@ MonoBehaviour:
   - prefab: {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
     fromWave: 8
     untilWave: 0
+  - prefab: {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    fromWave: 11
+    untilWave: 0
   - prefab: {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
     fromWave: 13
+    untilWave: 0
+  - prefab: {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    fromWave: 15
     untilWave: 0
   - prefab: {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
     fromWave: 17
     untilWave: 0
-  bossPrefab: {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+  - prefab: {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    fromWave: 20
+    untilWave: 0
+  - prefab: {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    fromWave: 24
+    untilWave: 0
+  bossPrefabs:
+  - {fileID: 3084436244353214070, guid: 4b305a3277234ef2a57c6c176ec08c24, type: 3}
+  - {fileID: 3084436244353214070, guid: 638a88bcf7d24a4698cd27bc9bfab6f2, type: 3}
+  - {fileID: 3084436244353214070, guid: 52404efb0e6d44cab23f9f9b2cdf7e4c, type: 3}
+  - {fileID: 3084436244353214070, guid: 15b902330c9e4cf88a827d2b7ea5e42d, type: 3}
   waveCount: 40
-  hpGrowth: 1.1
+  hpGrowth: 1.12
   startEnemyCount: 8
-  enemyCountPerWave: 0.9
-  maxEnemyCount: 45
+  enemyCountPerWave: 1
+  maxEnemyCount: 50
   startSpawnTime: 1.1
   spawnTimeDecreasePerWave: 0.015
   minSpawnTime: 0.45
-  goldGrowthPerWave: 0.03
+  goldGrowthPerWave: 0.025
   clearBonusBase: 20
   clearBonusPerWave: 3
   bossEvery: 10
-  bossHpMultiplier: 12
-  bossSpeedMultiplier: 0.7
-  bossGoldMultiplier: 4
-  bossScale: 1.5
-  bossSpawnTime: 1.5
+  bossHpMultiplier: 25
+  bossEscortRatio: 0.6
   waves:
   - spawnTime: 1.1
     maxEnemyCount: 8
@@ -57,475 +70,659 @@ MonoBehaviour:
     scale: 1
     clearBonus: 23
     isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
   - spawnTime: 1.085
-    maxEnemyCount: 8
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
-    hpMultiplier: 1.1
-    speedMultiplier: 1
-    goldMultiplier: 1.03
-    scale: 1
-    clearBonus: 26
-    isBoss: 0
-  - spawnTime: 1.07
     maxEnemyCount: 9
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
-    hpMultiplier: 1.21
+    hpMultiplier: 1.12
     speedMultiplier: 1
-    goldMultiplier: 1.06
+    goldMultiplier: 1.025
     scale: 1
-    clearBonus: 29
+    clearBonus: 26
     isBoss: 0
-  - spawnTime: 1.055
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 1.07
     maxEnemyCount: 10
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
-    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    hpMultiplier: 1.331
+    hpMultiplier: 1.2544
     speedMultiplier: 1
-    goldMultiplier: 1.09
+    goldMultiplier: 1.05
     scale: 1
-    clearBonus: 32
+    clearBonus: 29
     isBoss: 0
-  - spawnTime: 1.04
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 1.055
     maxEnemyCount: 11
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    hpMultiplier: 1.4641
+    hpMultiplier: 1.4049
     speedMultiplier: 1
-    goldMultiplier: 1.12
+    goldMultiplier: 1.075
     scale: 1
-    clearBonus: 35
+    clearBonus: 32
     isBoss: 0
-  - spawnTime: 1.025
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 1.04
     maxEnemyCount: 12
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    hpMultiplier: 1.6105
+    hpMultiplier: 1.5735
     speedMultiplier: 1
-    goldMultiplier: 1.15
+    goldMultiplier: 1.1
     scale: 1
-    clearBonus: 38
+    clearBonus: 35
     isBoss: 0
-  - spawnTime: 1.01
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 1.025
     maxEnemyCount: 13
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    hpMultiplier: 1.7716
+    hpMultiplier: 1.7623
     speedMultiplier: 1
-    goldMultiplier: 1.18
+    goldMultiplier: 1.125
     scale: 1
-    clearBonus: 41
+    clearBonus: 38
     isBoss: 0
-  - spawnTime: 0.995
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 1.01
     maxEnemyCount: 14
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    hpMultiplier: 1.9487
+    hpMultiplier: 1.9738
     speedMultiplier: 1
-    goldMultiplier: 1.21
+    goldMultiplier: 1.15
     scale: 1
-    clearBonus: 44
+    clearBonus: 41
     isBoss: 0
-  - spawnTime: 0.98
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.995
     maxEnemyCount: 15
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    hpMultiplier: 2.1436
+    hpMultiplier: 2.2107
     speedMultiplier: 1
-    goldMultiplier: 1.24
+    goldMultiplier: 1.175
+    scale: 1
+    clearBonus: 44
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.98
+    maxEnemyCount: 16
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    hpMultiplier: 2.476
+    speedMultiplier: 1
+    goldMultiplier: 1.2
     scale: 1
     clearBonus: 47
     isBoss: 0
-  - spawnTime: 1.5
-    maxEnemyCount: 3
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.965
+    maxEnemyCount: 10
     enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 28.2954
-    speedMultiplier: 0.7
-    goldMultiplier: 5.08
-    scale: 1.5
-    clearBonus: 50
+    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    hpMultiplier: 2.7731
+    speedMultiplier: 1
+    goldMultiplier: 1.225
+    scale: 1
+    clearBonus: 100
     isBoss: 1
+    bossPrefab: {fileID: 3084436244353214070, guid: 4b305a3277234ef2a57c6c176ec08c24, type: 3}
+    bossHpMultiplier: 69.327
   - spawnTime: 0.95
-    maxEnemyCount: 17
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
-    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    hpMultiplier: 2.5937
-    speedMultiplier: 1
-    goldMultiplier: 1.3
-    scale: 1
-    clearBonus: 53
-    isBoss: 0
-  - spawnTime: 0.935
-    maxEnemyCount: 17
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
-    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    hpMultiplier: 2.8531
-    speedMultiplier: 1
-    goldMultiplier: 1.33
-    scale: 1
-    clearBonus: 56
-    isBoss: 0
-  - spawnTime: 0.92
     maxEnemyCount: 18
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 3.1384
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    hpMultiplier: 3.1058
     speedMultiplier: 1
-    goldMultiplier: 1.36
+    goldMultiplier: 1.25
     scale: 1
-    clearBonus: 59
+    clearBonus: 53
     isBoss: 0
-  - spawnTime: 0.905
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.935
     maxEnemyCount: 19
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 3.4523
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    hpMultiplier: 3.4785
     speedMultiplier: 1
-    goldMultiplier: 1.39
+    goldMultiplier: 1.275
     scale: 1
-    clearBonus: 62
+    clearBonus: 56
     isBoss: 0
-  - spawnTime: 0.89
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.92
     maxEnemyCount: 20
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 3.7975
+    hpMultiplier: 3.896
     speedMultiplier: 1
-    goldMultiplier: 1.42
+    goldMultiplier: 1.3
     scale: 1
-    clearBonus: 65
+    clearBonus: 59
     isBoss: 0
-  - spawnTime: 0.875
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.905
     maxEnemyCount: 21
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 4.1772
+    hpMultiplier: 4.3635
     speedMultiplier: 1
-    goldMultiplier: 1.45
+    goldMultiplier: 1.325
     scale: 1
-    clearBonus: 68
+    clearBonus: 62
     isBoss: 0
-  - spawnTime: 0.86
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.89
     maxEnemyCount: 22
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 4.595
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    hpMultiplier: 4.8871
     speedMultiplier: 1
-    goldMultiplier: 1.48
+    goldMultiplier: 1.35
     scale: 1
-    clearBonus: 71
+    clearBonus: 65
     isBoss: 0
-  - spawnTime: 0.845
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.875
     maxEnemyCount: 23
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 5.0545
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    hpMultiplier: 5.4736
     speedMultiplier: 1
-    goldMultiplier: 1.51
+    goldMultiplier: 1.375
     scale: 1
-    clearBonus: 74
+    clearBonus: 68
     isBoss: 0
-  - spawnTime: 0.83
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.86
     maxEnemyCount: 24
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 5.5599
+    hpMultiplier: 6.1304
     speedMultiplier: 1
-    goldMultiplier: 1.54
+    goldMultiplier: 1.4
     scale: 1
-    clearBonus: 77
+    clearBonus: 71
     isBoss: 0
-  - spawnTime: 1.5
-    maxEnemyCount: 5
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.845
+    maxEnemyCount: 25
     enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 73.3909
-    speedMultiplier: 0.7
-    goldMultiplier: 6.28
-    scale: 1.5
-    clearBonus: 80
-    isBoss: 1
-  - spawnTime: 0.8
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    hpMultiplier: 6.866
+    speedMultiplier: 1
+    goldMultiplier: 1.425
+    scale: 1
+    clearBonus: 74
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.83
     maxEnemyCount: 26
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 6.7275
+    hpMultiplier: 7.69
     speedMultiplier: 1
-    goldMultiplier: 1.6
+    goldMultiplier: 1.45
+    scale: 1
+    clearBonus: 77
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.815
+    maxEnemyCount: 16
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    hpMultiplier: 8.6128
+    speedMultiplier: 1
+    goldMultiplier: 1.475
+    scale: 1
+    clearBonus: 160
+    isBoss: 1
+    bossPrefab: {fileID: 3084436244353214070, guid: 638a88bcf7d24a4698cd27bc9bfab6f2, type: 3}
+    bossHpMultiplier: 215.319
+  - spawnTime: 0.8
+    maxEnemyCount: 28
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 4886d6927273322408e45553a8438ab7, type: 3}
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    hpMultiplier: 9.6463
+    speedMultiplier: 1
+    goldMultiplier: 1.5
     scale: 1
     clearBonus: 83
     isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
   - spawnTime: 0.785
-    maxEnemyCount: 26
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 7.4002
-    speedMultiplier: 1
-    goldMultiplier: 1.63
-    scale: 1
-    clearBonus: 86
-    isBoss: 0
-  - spawnTime: 0.77
-    maxEnemyCount: 27
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 8.1403
-    speedMultiplier: 1
-    goldMultiplier: 1.66
-    scale: 1
-    clearBonus: 89
-    isBoss: 0
-  - spawnTime: 0.755
-    maxEnemyCount: 28
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 8.9543
-    speedMultiplier: 1
-    goldMultiplier: 1.69
-    scale: 1
-    clearBonus: 92
-    isBoss: 0
-  - spawnTime: 0.74
     maxEnemyCount: 29
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 9.8497
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    hpMultiplier: 10.8038
     speedMultiplier: 1
-    goldMultiplier: 1.72
+    goldMultiplier: 1.525
     scale: 1
-    clearBonus: 95
+    clearBonus: 86
     isBoss: 0
-  - spawnTime: 0.725
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.77
     maxEnemyCount: 30
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 10.8347
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    hpMultiplier: 12.1003
     speedMultiplier: 1
-    goldMultiplier: 1.75
+    goldMultiplier: 1.55
     scale: 1
-    clearBonus: 98
+    clearBonus: 89
     isBoss: 0
-  - spawnTime: 0.71
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.755
     maxEnemyCount: 31
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 11.9182
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 13.5523
     speedMultiplier: 1
-    goldMultiplier: 1.78
+    goldMultiplier: 1.575
     scale: 1
-    clearBonus: 101
+    clearBonus: 92
     isBoss: 0
-  - spawnTime: 0.695
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.74
     maxEnemyCount: 32
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 13.11
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 15.1786
     speedMultiplier: 1
-    goldMultiplier: 1.81
+    goldMultiplier: 1.6
     scale: 1
-    clearBonus: 104
+    clearBonus: 95
     isBoss: 0
-  - spawnTime: 0.68
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.725
     maxEnemyCount: 33
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 14.421
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 17.0001
     speedMultiplier: 1
-    goldMultiplier: 1.84
+    goldMultiplier: 1.625
+    scale: 1
+    clearBonus: 98
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.71
+    maxEnemyCount: 34
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 19.0401
+    speedMultiplier: 1
+    goldMultiplier: 1.65
+    scale: 1
+    clearBonus: 101
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.695
+    maxEnemyCount: 35
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 21.3249
+    speedMultiplier: 1
+    goldMultiplier: 1.675
+    scale: 1
+    clearBonus: 104
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.68
+    maxEnemyCount: 36
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: ee6b632c5d5a65d4cb326d11b06fcb9a, type: 3}
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 23.8839
+    speedMultiplier: 1
+    goldMultiplier: 1.7
     scale: 1
     clearBonus: 107
     isBoss: 0
-  - spawnTime: 1.5
-    maxEnemyCount: 7
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.665
+    maxEnemyCount: 22
     enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 190.3571
-    speedMultiplier: 0.7
-    goldMultiplier: 7.48
-    scale: 1.5
-    clearBonus: 110
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 26.7499
+    speedMultiplier: 1
+    goldMultiplier: 1.725
+    scale: 1
+    clearBonus: 220
     isBoss: 1
+    bossPrefab: {fileID: 3084436244353214070, guid: 52404efb0e6d44cab23f9f9b2cdf7e4c, type: 3}
+    bossHpMultiplier: 668.7483
   - spawnTime: 0.65
-    maxEnemyCount: 35
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 17.4494
-    speedMultiplier: 1
-    goldMultiplier: 1.9
-    scale: 1
-    clearBonus: 113
-    isBoss: 0
-  - spawnTime: 0.635
-    maxEnemyCount: 35
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 19.1943
-    speedMultiplier: 1
-    goldMultiplier: 1.93
-    scale: 1
-    clearBonus: 116
-    isBoss: 0
-  - spawnTime: 0.62
-    maxEnemyCount: 36
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 21.1138
-    speedMultiplier: 1
-    goldMultiplier: 1.96
-    scale: 1
-    clearBonus: 119
-    isBoss: 0
-  - spawnTime: 0.605
-    maxEnemyCount: 37
-    enemyPrefabs:
-    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
-    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 23.2252
-    speedMultiplier: 1
-    goldMultiplier: 1.99
-    scale: 1
-    clearBonus: 122
-    isBoss: 0
-  - spawnTime: 0.59
     maxEnemyCount: 38
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 25.5477
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 29.9599
     speedMultiplier: 1
-    goldMultiplier: 2.02
+    goldMultiplier: 1.75
     scale: 1
-    clearBonus: 125
+    clearBonus: 113
     isBoss: 0
-  - spawnTime: 0.575
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.635
     maxEnemyCount: 39
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 28.1024
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 33.5551
     speedMultiplier: 1
-    goldMultiplier: 2.05
+    goldMultiplier: 1.775
     scale: 1
-    clearBonus: 128
+    clearBonus: 116
     isBoss: 0
-  - spawnTime: 0.56
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.62
     maxEnemyCount: 40
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 30.9127
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 37.5817
     speedMultiplier: 1
-    goldMultiplier: 2.08
+    goldMultiplier: 1.8
     scale: 1
-    clearBonus: 131
+    clearBonus: 119
     isBoss: 0
-  - spawnTime: 0.545
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.605
     maxEnemyCount: 41
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 34.0039
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 42.0915
     speedMultiplier: 1
-    goldMultiplier: 2.11
+    goldMultiplier: 1.825
     scale: 1
-    clearBonus: 134
+    clearBonus: 122
     isBoss: 0
-  - spawnTime: 0.53
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.59
     maxEnemyCount: 42
     enemyPrefabs:
     - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
     - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
-    hpMultiplier: 37.4043
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 47.1425
     speedMultiplier: 1
-    goldMultiplier: 2.14
+    goldMultiplier: 1.85
+    scale: 1
+    clearBonus: 125
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.575
+    maxEnemyCount: 43
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 52.7996
+    speedMultiplier: 1
+    goldMultiplier: 1.875
+    scale: 1
+    clearBonus: 128
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.56
+    maxEnemyCount: 44
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 59.1356
+    speedMultiplier: 1
+    goldMultiplier: 1.9
+    scale: 1
+    clearBonus: 131
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.545
+    maxEnemyCount: 45
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 66.2318
+    speedMultiplier: 1
+    goldMultiplier: 1.925
+    scale: 1
+    clearBonus: 134
+    isBoss: 0
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.53
+    maxEnemyCount: 46
+    enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
+    - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 74.1797
+    speedMultiplier: 1
+    goldMultiplier: 1.95
     scale: 1
     clearBonus: 137
     isBoss: 0
-  - spawnTime: 1.5
-    maxEnemyCount: 9
+    bossPrefab: {fileID: 0}
+    bossHpMultiplier: 0
+  - spawnTime: 0.515
+    maxEnemyCount: 28
     enemyPrefabs:
+    - {fileID: 3084436244353214070, guid: 018a93f417eab3446b0f8ec0c48c4c71, type: 3}
+    - {fileID: 3084436244353214070, guid: b676d2ba4f5a41a8bf78101218f6de68, type: 3}
     - {fileID: 3084436244353214070, guid: 155796c0798d359409a3653db44ac378, type: 3}
-    hpMultiplier: 493.7373
-    speedMultiplier: 0.7
-    goldMultiplier: 8.68
-    scale: 1.5
-    clearBonus: 140
+    - {fileID: 3084436244353214070, guid: fb9acebe66124263a3d4c8db62d8a612, type: 3}
+    - {fileID: 3084436244353214070, guid: a1b16d7b31cfb944282f08e4ae022041, type: 3}
+    - {fileID: 3084436244353214070, guid: 9bb3e12334334f45b0dab0e3de9a24a7, type: 3}
+    - {fileID: 3084436244353214070, guid: 69a5705ba44a47cd8ab553546b59b42f, type: 3}
+    hpMultiplier: 83.0812
+    speedMultiplier: 1
+    goldMultiplier: 1.975
+    scale: 1
+    clearBonus: 280
     isBoss: 1
+    bossPrefab: {fileID: 3084436244353214070, guid: 15b902330c9e4cf88a827d2b7ea5e42d, type: 3}
+    bossHpMultiplier: 2077.0306

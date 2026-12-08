@@ -131,8 +131,13 @@ public struct Wave
     public int clearBonus;          // 웨이브 클리어 보너스 골드
     public bool isBoss;             // 보스 웨이브 (배너/미리보기 표시용)
 
+    [Header("Boss (호위 적이 다 나온 뒤 마지막에 등장)")]
+    public GameObject bossPrefab;
+    public float bossHpMultiplier;  // 보스 체력 배율 (0이면 hpMultiplier)
+
     public float HP => hpMultiplier > 0f ? hpMultiplier : 1f;
     public float Speed => speedMultiplier > 0f ? speedMultiplier : 1f;
     public float Gold => goldMultiplier > 0f ? goldMultiplier : 1f;
     public float Scale => scale > 0f ? scale : 1f;
+    public float BossHP => bossHpMultiplier > 0f ? bossHpMultiplier : HP;
 }
