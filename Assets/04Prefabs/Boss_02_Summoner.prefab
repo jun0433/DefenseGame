@@ -110,6 +110,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hudPoint: {fileID: 7005886490957427543}
   rotator: {fileID: 7148696371105609278}
+  bobHeight: 0.04
+  bobSpeed: 9
   timeOffset: 1.5
   gold: 150
   arriveDamage: 1
