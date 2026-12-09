@@ -15,7 +15,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from df_engine import render, hexc, noise, over, to_img, INK, MAT, E, C, R, P, L, star, mir
 from df_units import ENEMIES, BOSSES
-from df_heroes import HEROES
+from df_heroes2 import HEROES2, IDLE_DY
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 MANIFEST = []
@@ -33,12 +33,35 @@ def c(name): return tuple(int(v) for v in hexc(MAT[name]))
 TOWER_PX, TOWER_WORLD, TOWER_LIFT = 256, 1.1, 0.15
 tower_ppu = TOWER_PX / (TOWER_WORLD / 0.8)
 tower_pivot = [0.5, 0.5 - TOWER_LIFT / TOWER_WORLD]
-for name, fn in HEROES.items():
+S_LOCAL = TOWER_WORLD / 0.8 / 2            # box unit -> renderer-local unit
+LIFT_LOCAL = TOWER_LIFT / 0.8
+HERO_META = []
+for name, h in HEROES2.items():
+    entry = dict(tower=name, aims=h['aims'], cosmeticInterval=h['cosmetic'], levels=[])
+    gx, gy = h['grip']; ax, ay = h['attach']
+    wpivot = [round((gx + 1) / 2, 4), round(1 - (gy + 1) / 2, 4)]
     for lv in (1, 2, 3):
-        spr, muzzle = fn(lv)
-        save(render(spr, TOWER_PX), f'Assets/Textures/Tower/{name}_Lv0{lv}.png', round(tower_ppu, 2), tower_pivot)
-        if lv == 2:   # SpawnPoint (attack origin) in tower-local units, for the prefabs
-            print(name, 'attack point', round(muzzle[0] * TOWER_WORLD / 2, 2), round(-muzzle[1] * TOWER_WORLD / 2 + TOWER_LIFT, 2))
+        folder = f'Assets/Textures/Hero/{name}'
+        idle = [render(h['body'](lv, dy), TOWER_PX) for dy in IDLE_DY]
+        atk = [render(h['body'](lv, *p), TOWER_PX) for p in h['poses']]
+        wpn = render(h['weapon'](lv, False), TOWER_PX); wfire = render(h['weapon'](lv, True), TOWER_PX)
+        LV = dict(idle=[], attack=[])
+        for i, im in enumerate(idle):
+            p_ = f'{folder}/Lv{lv}_idle{i}.png'; save(im, p_, round(tower_ppu, 2), tower_pivot); LV['idle'].append(p_)
+        for i, im in enumerate(atk):
+            p_ = f'{folder}/Lv{lv}_attack{i}.png'; save(im, p_, round(tower_ppu, 2), tower_pivot); LV['attack'].append(p_)
+        LV['weapon'] = f'{folder}/Lv{lv}_weapon.png'; save(wpn, LV['weapon'], round(tower_ppu, 2), wpivot)
+        LV['weaponFire'] = f'{folder}/Lv{lv}_weapon_fire.png'; save(wfire, LV['weaponFire'], round(tower_ppu, 2), wpivot)
+        LV['attach'] = dict(x=round(ax * S_LOCAL, 4), y=round(-ay * S_LOCAL + LIFT_LOCAL, 4))
+        LV['tip'] = dict(x=round((h['tip'][0] - gx) * S_LOCAL, 4), y=round(-(h['tip'][1] - gy) * S_LOCAL, 4))
+        LV['idleDy'] = [round(v * S_LOCAL, 4) for v in IDLE_DY]
+        LV['attackDx'] = [round(v * S_LOCAL, 4) for v in h['kick']]
+        entry['levels'].append(LV)
+        # shop / upgrade icon: first idle frame with the weapon in its hands
+        icon = idle[0].copy()
+        icon.alpha_composite(wpn, (round((ax - gx) / 2 * TOWER_PX), round((ay - gy) / 2 * TOWER_PX)))
+        save(icon, f'Assets/Textures/Tower/{name}_Lv0{lv}.png', round(tower_ppu, 2), tower_pivot)
+    HERO_META.append(entry)
 # Enemies/bosses: renderer child is scaled 0.5.
 for name, (d, px, size) in {**ENEMIES, **BOSSES}.items():
     save(render(d, px), f'Assets/Textures/Enemy/{name}.png', round(px / (size / 0.5), 2), [0.5, 0.42])
@@ -318,6 +341,8 @@ save(ICON(FLAG, 150, 155), 'Assets/Textures/UI/UI_Wave.png')
 save(ICON(SKULLI, 148, 156), 'Assets/Textures/UI/UI_Enemy.png')
 save(ICON(SWORDS, 192, 192), 'Assets/Textures/UI/UI_StartWave.png')
 
+with open(os.path.join(OUT, 'heroes.json'), 'w') as f:
+    json.dump(dict(heroes=HERO_META), f, indent=1)
 with open(os.path.join(OUT, 'manifest.json'), 'w') as f:
     json.dump(MANIFEST, f, indent=1)
 print(len(MANIFEST), 'textures written to', OUT)

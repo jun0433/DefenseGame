@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// 적을 탐색해서 공격하는 타워의 공통 동작 (목표 탐색, 목표 쪽으로 몸 돌리기, 버프 적용).
+/// 적을 탐색해서 공격하는 타워의 공통 동작 (목표 탐색, 버프 적용). 조준/공격 모션은 HeroAnimator.
 /// 실제 공격 방식은 하위 클래스의 AttackRoutine()에서 구현.
 /// </summary>
 public abstract class AttackTower : TowerWeapon
@@ -51,30 +51,25 @@ public abstract class AttackTower : TowerWeapon
         StartCoroutine(CombatLoop());
     }
 
-    // 캐릭터가 목표 쪽으로 몸을 돌림 (이미지는 오른쪽을 보는 기준, 회전 대신 좌우 뒤집기)
-    private SpriteRenderer body;
-    private Vector3 spawnPointBase;
-    private bool spawnPointCached;
+    private HeroAnimator hero;
+    private bool heroChecked;
+
+    /// <summary>현재 공격 대상 (없으면 null). 캐릭터 애니메이션이 조준에 사용</summary>
+    public Enemy Target => attackTarget;
+
+    /// <summary>캐릭터 애니메이션 (Apply Dark Fantasy Art 메뉴를 실행하기 전이면 null)</summary>
+    protected HeroAnimator Hero
+    {
+        get
+        {
+            if (!heroChecked) { hero = GetComponent<HeroAnimator>(); heroChecked = true; }
+            return hero;
+        }
+    }
 
     private void Update()
     {
-        if (IsTargetValid()) FaceTarget();
         UpdateSulk();
-    }
-
-    private void FaceTarget()
-    {
-        if (body == null) body = GetComponentInChildren<SpriteRenderer>();
-        if (body == null) return;
-        float dx = attackTarget.transform.position.x - transform.position.x;
-        if (Mathf.Abs(dx) < 0.05f) return;
-        bool left = dx < 0f;
-        body.flipX = left;
-        if (spawnPoint != null)
-        {
-            if (!spawnPointCached) { spawnPointBase = spawnPoint.localPosition; spawnPointCached = true; }
-            spawnPoint.localPosition = new Vector3(left ? -spawnPointBase.x : spawnPointBase.x, spawnPointBase.y, spawnPointBase.z);
-        }
     }
 
     private void UpdateSulk()

@@ -1,0 +1,440 @@
+{
+ "heroes": [
+  {
+   "tower": "Tower01",
+   "aims": true,
+   "cosmeticInterval": 0.0,
+   "levels": [
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower01/Lv1_idle0.png",
+      "Assets/Textures/Hero/Tower01/Lv1_idle1.png",
+      "Assets/Textures/Hero/Tower01/Lv1_idle2.png",
+      "Assets/Textures/Hero/Tower01/Lv1_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower01/Lv1_attack0.png",
+      "Assets/Textures/Hero/Tower01/Lv1_attack1.png",
+      "Assets/Textures/Hero/Tower01/Lv1_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower01/Lv1_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower01/Lv1_weapon_fire.png",
+     "attach": {
+      "x": 0.0,
+      "y": 0.05
+     },
+     "tip": {
+      "x": 0.5088,
+      "y": 0.055
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      -0.0275,
+      -0.0825,
+      -0.0344
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower01/Lv2_idle0.png",
+      "Assets/Textures/Hero/Tower01/Lv2_idle1.png",
+      "Assets/Textures/Hero/Tower01/Lv2_idle2.png",
+      "Assets/Textures/Hero/Tower01/Lv2_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower01/Lv2_attack0.png",
+      "Assets/Textures/Hero/Tower01/Lv2_attack1.png",
+      "Assets/Textures/Hero/Tower01/Lv2_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower01/Lv2_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower01/Lv2_weapon_fire.png",
+     "attach": {
+      "x": 0.0,
+      "y": 0.05
+     },
+     "tip": {
+      "x": 0.5088,
+      "y": 0.055
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      -0.0275,
+      -0.0825,
+      -0.0344
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower01/Lv3_idle0.png",
+      "Assets/Textures/Hero/Tower01/Lv3_idle1.png",
+      "Assets/Textures/Hero/Tower01/Lv3_idle2.png",
+      "Assets/Textures/Hero/Tower01/Lv3_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower01/Lv3_attack0.png",
+      "Assets/Textures/Hero/Tower01/Lv3_attack1.png",
+      "Assets/Textures/Hero/Tower01/Lv3_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower01/Lv3_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower01/Lv3_weapon_fire.png",
+     "attach": {
+      "x": 0.0,
+      "y": 0.05
+     },
+     "tip": {
+      "x": 0.5088,
+      "y": 0.055
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      -0.0275,
+      -0.0825,
+      -0.0344
+     ]
+    }
+   ]
+  },
+  {
+   "tower": "Tower02",
+   "aims": true,
+   "cosmeticInterval": 0.0,
+   "levels": [
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower02/Lv1_idle0.png",
+      "Assets/Textures/Hero/Tower02/Lv1_idle1.png",
+      "Assets/Textures/Hero/Tower02/Lv1_idle2.png",
+      "Assets/Textures/Hero/Tower02/Lv1_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower02/Lv1_attack0.png",
+      "Assets/Textures/Hero/Tower02/Lv1_attack1.png",
+      "Assets/Textures/Hero/Tower02/Lv1_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower02/Lv1_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower02/Lv1_weapon_fire.png",
+     "attach": {
+      "x": 0.0825,
+      "y": 0.1187
+     },
+     "tip": {
+      "x": 0.495,
+      "y": -0.0
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      0.0,
+      0.0275,
+      0.0138
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower02/Lv2_idle0.png",
+      "Assets/Textures/Hero/Tower02/Lv2_idle1.png",
+      "Assets/Textures/Hero/Tower02/Lv2_idle2.png",
+      "Assets/Textures/Hero/Tower02/Lv2_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower02/Lv2_attack0.png",
+      "Assets/Textures/Hero/Tower02/Lv2_attack1.png",
+      "Assets/Textures/Hero/Tower02/Lv2_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower02/Lv2_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower02/Lv2_weapon_fire.png",
+     "attach": {
+      "x": 0.0825,
+      "y": 0.1187
+     },
+     "tip": {
+      "x": 0.495,
+      "y": -0.0
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      0.0,
+      0.0275,
+      0.0138
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower02/Lv3_idle0.png",
+      "Assets/Textures/Hero/Tower02/Lv3_idle1.png",
+      "Assets/Textures/Hero/Tower02/Lv3_idle2.png",
+      "Assets/Textures/Hero/Tower02/Lv3_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower02/Lv3_attack0.png",
+      "Assets/Textures/Hero/Tower02/Lv3_attack1.png",
+      "Assets/Textures/Hero/Tower02/Lv3_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower02/Lv3_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower02/Lv3_weapon_fire.png",
+     "attach": {
+      "x": 0.0825,
+      "y": 0.1187
+     },
+     "tip": {
+      "x": 0.495,
+      "y": -0.0
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      0.0,
+      0.0275,
+      0.0138
+     ]
+    }
+   ]
+  },
+  {
+   "tower": "Tower03",
+   "aims": true,
+   "cosmeticInterval": 1.4,
+   "levels": [
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower03/Lv1_idle0.png",
+      "Assets/Textures/Hero/Tower03/Lv1_idle1.png",
+      "Assets/Textures/Hero/Tower03/Lv1_idle2.png",
+      "Assets/Textures/Hero/Tower03/Lv1_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower03/Lv1_attack0.png",
+      "Assets/Textures/Hero/Tower03/Lv1_attack1.png",
+      "Assets/Textures/Hero/Tower03/Lv1_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower03/Lv1_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower03/Lv1_weapon_fire.png",
+     "attach": {
+      "x": 0.0138,
+      "y": 0.1325
+     },
+     "tip": {
+      "x": 0.495,
+      "y": 0.055
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      -0.0138,
+      -0.0481,
+      -0.0206
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower03/Lv2_idle0.png",
+      "Assets/Textures/Hero/Tower03/Lv2_idle1.png",
+      "Assets/Textures/Hero/Tower03/Lv2_idle2.png",
+      "Assets/Textures/Hero/Tower03/Lv2_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower03/Lv2_attack0.png",
+      "Assets/Textures/Hero/Tower03/Lv2_attack1.png",
+      "Assets/Textures/Hero/Tower03/Lv2_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower03/Lv2_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower03/Lv2_weapon_fire.png",
+     "attach": {
+      "x": 0.0138,
+      "y": 0.1325
+     },
+     "tip": {
+      "x": 0.495,
+      "y": 0.055
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      -0.0138,
+      -0.0481,
+      -0.0206
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower03/Lv3_idle0.png",
+      "Assets/Textures/Hero/Tower03/Lv3_idle1.png",
+      "Assets/Textures/Hero/Tower03/Lv3_idle2.png",
+      "Assets/Textures/Hero/Tower03/Lv3_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower03/Lv3_attack0.png",
+      "Assets/Textures/Hero/Tower03/Lv3_attack1.png",
+      "Assets/Textures/Hero/Tower03/Lv3_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower03/Lv3_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower03/Lv3_weapon_fire.png",
+     "attach": {
+      "x": 0.0138,
+      "y": 0.1325
+     },
+     "tip": {
+      "x": 0.495,
+      "y": 0.055
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      -0.0138,
+      -0.0481,
+      -0.0206
+     ]
+    }
+   ]
+  },
+  {
+   "tower": "Tower04",
+   "aims": false,
+   "cosmeticInterval": 3.0,
+   "levels": [
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower04/Lv1_idle0.png",
+      "Assets/Textures/Hero/Tower04/Lv1_idle1.png",
+      "Assets/Textures/Hero/Tower04/Lv1_idle2.png",
+      "Assets/Textures/Hero/Tower04/Lv1_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower04/Lv1_attack0.png",
+      "Assets/Textures/Hero/Tower04/Lv1_attack1.png",
+      "Assets/Textures/Hero/Tower04/Lv1_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower04/Lv1_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower04/Lv1_weapon_fire.png",
+     "attach": {
+      "x": 0.2888,
+      "y": 0.1187
+     },
+     "tip": {
+      "x": 0.0,
+      "y": 0.4812
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower04/Lv2_idle0.png",
+      "Assets/Textures/Hero/Tower04/Lv2_idle1.png",
+      "Assets/Textures/Hero/Tower04/Lv2_idle2.png",
+      "Assets/Textures/Hero/Tower04/Lv2_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower04/Lv2_attack0.png",
+      "Assets/Textures/Hero/Tower04/Lv2_attack1.png",
+      "Assets/Textures/Hero/Tower04/Lv2_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower04/Lv2_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower04/Lv2_weapon_fire.png",
+     "attach": {
+      "x": 0.2888,
+      "y": 0.1187
+     },
+     "tip": {
+      "x": 0.0,
+      "y": 0.4812
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "idle": [
+      "Assets/Textures/Hero/Tower04/Lv3_idle0.png",
+      "Assets/Textures/Hero/Tower04/Lv3_idle1.png",
+      "Assets/Textures/Hero/Tower04/Lv3_idle2.png",
+      "Assets/Textures/Hero/Tower04/Lv3_idle3.png"
+     ],
+     "attack": [
+      "Assets/Textures/Hero/Tower04/Lv3_attack0.png",
+      "Assets/Textures/Hero/Tower04/Lv3_attack1.png",
+      "Assets/Textures/Hero/Tower04/Lv3_attack2.png"
+     ],
+     "weapon": "Assets/Textures/Hero/Tower04/Lv3_weapon.png",
+     "weaponFire": "Assets/Textures/Hero/Tower04/Lv3_weapon_fire.png",
+     "attach": {
+      "x": 0.2888,
+      "y": 0.1187
+     },
+     "tip": {
+      "x": 0.0,
+      "y": 0.4812
+     },
+     "idleDy": [
+      0.0,
+      0.0138,
+      0.0275,
+      0.0138
+     ],
+     "attackDx": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ]
+}

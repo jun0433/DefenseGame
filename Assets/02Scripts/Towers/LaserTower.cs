@@ -118,6 +118,7 @@ public class LaserTower : AttackTower
     {
         lineRenderer.gameObject.SetActive(active);
         hitEffect.gameObject.SetActive(active);
+        Hero?.SetChanneling(active);
 
         if (active)
         {

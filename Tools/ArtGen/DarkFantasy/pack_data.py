@@ -10,4 +10,6 @@ for m in json.load(open(os.path.join(out, 'manifest.json'))):
         g.write(base64.b64encode(f.read()).decode())
     items.append(dict(path=m['path'], data=name, ppu=m['ppu'] or 0, pivot=m['pivot'] or []))
 json.dump(dict(items=items), open(os.path.join(data, 'manifest.json'), 'w'), indent=1)
+import shutil
+shutil.copy(os.path.join(out, 'heroes.json'), os.path.join(data, 'heroes.json'))
 print(len(items), 'packed')
