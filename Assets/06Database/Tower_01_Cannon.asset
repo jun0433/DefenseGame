@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e920c3e8a322041419ef4e03e132f5fe, type: 3}
   m_Name: Tower_01_Cannon
   m_EditorClassIdentifier: Assembly-CSharp::TowerTemplateSO
-  displayName: Cannon
+  displayName: Dwarf Gunner
   towerPrefab: {fileID: 798816030270469831, guid: b6faadaa57775894196362c915aa5125, type: 3}
   followerTowerPrefab: {fileID: 446440543976858566, guid: 9590f0fc112d0f44abced69c8790ab0d, type: 3}
   weapon:

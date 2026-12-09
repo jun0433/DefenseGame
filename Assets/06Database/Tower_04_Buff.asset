@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e920c3e8a322041419ef4e03e132f5fe, type: 3}
   m_Name: Tower_04_Buff
   m_EditorClassIdentifier: Assembly-CSharp::TowerTemplateSO
-  displayName: Buff
+  displayName: Banner Knight
   towerPrefab: {fileID: 2205628615786253647, guid: 536b6065f292fad4cb1ddfb86bf45428, type: 3}
   followerTowerPrefab: {fileID: 446440543976858566, guid: ea2f2ffc982d4c74a8af45d9e511a52b, type: 3}
   weapon:

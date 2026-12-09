@@ -5,7 +5,8 @@ battlefield background, effects, HUD panels and icons) is drawn by code here. No
 
 - `df_engine.py`: renderer. Shapes in a -1..1 box, thick ink outline, two hard shadow steps with hatching,
   warm rim light, light grain. No soft glows or gradients.
-- `df_units.py`: tower, enemy and boss designs (3/4 front view, facing right).
+- `df_heroes.py`: the defenders (dwarf gunner, arcane mage, frost witch, banner knight), Lv1-3 shown by the pad under their feet.
+- `df_units.py`: enemy and boss designs (3/4 front view, facing right). Its old tower buildings are no longer used.
 - `build_darkfantasy.py`: builds everything plus `manifest.json` (pixels per unit and pivot per sprite).
 
 Rebuild:
@@ -23,6 +24,6 @@ Sizes: towers 256px, drawn 1.1 units tall with the pivot low so the base sits on
 enemies 160-192px, bosses 256px. UI textures keep their old sizes so the 9-slice borders in the
 `.meta` files still fit.
 
-Code that goes with this art: towers no longer rotate toward targets (`AttackTower`), enemies flip
+Code that goes with this art: towers no longer rotate; attacking characters flip left/right to face their target (`AttackTower`), enemies flip
 left/right instead of rotating and bob while they walk (`Enemy.bobHeight`, `Enemy.bobSpeed`).
 Font suggestion for the theme: Gowun Batang (OFL), not installed yet.

@@ -120,6 +120,10 @@ public static class Loc
         { "LASER", "레이저" },
         { "SLOW", "감속" },
         { "BUFF", "버프" },
+        { "DWARF GUNNER", "드워프 포수" },
+        { "ARCANE MAGE", "비전 마법사" },
+        { "FROST WITCH", "서리 마녀" },
+        { "BANNER KNIGHT", "깃발 기사" },
         { "Single target", "단일 공격" },
         { "Piercing beam", "관통 광선" },
         { "Slows enemies", "적 감속" },
@@ -166,6 +170,10 @@ public static class Loc
         { "Laser", "레이저" },
         { "Slow", "감속" },
         { "Buff", "버프" },
+        { "Dwarf Gunner", "드워프 포수" },
+        { "Arcane Mage", "비전 마법사" },
+        { "Frost Witch", "서리 마녀" },
+        { "Banner Knight", "깃발 기사" },
 
         // ---- 타워 성격
         { "Hothead", "다혈질" },

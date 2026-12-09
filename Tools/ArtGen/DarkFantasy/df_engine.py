@@ -20,7 +20,7 @@ MAT = {
     'slime': '#4f8a52', 'slimeP': '#6a3f86', 'skin_g': '#6f7f3c', 'skin_o': '#8f6c50', 'demon': '#8c2c2a',
     'wingD': '#3a1c24', 'robe': '#3e2a52', 'cloth': '#4c3528', 'steel': '#9aa2ac', 'ice': '#a8d8f0',
     'icedk': '#4f7fae', 'glowY': '#ffcf6a', 'glowC': '#8ff5e0', 'glowP': '#d39cff', 'glowG': '#a6ff7a',
-    'eye': '#ff5a3a', 'eyeY': '#ffd24a', 'inkm': '#0e0b10', 'white': '#f4efe4', 'shadow': '#000000',
+    'eye': '#ff5a3a', 'skin': '#c99a78', 'beard': '#b5652f', 'robeT': '#244a58', 'hair': '#d8e4ea', 'plume': '#b0302a', 'eyeY': '#ffd24a', 'inkm': '#0e0b10', 'white': '#f4efe4', 'shadow': '#000000',
 }
 GLOW = {'glowY', 'glowC', 'glowP', 'glowG', 'eye', 'eyeY', 'ice', 'white'}
 RIM = np.array([232, 214, 176], np.float32)
