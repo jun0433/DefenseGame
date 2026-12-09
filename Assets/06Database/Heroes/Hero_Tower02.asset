@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f34a182ea741b6928508d95c89b852, type: 3}
+  m_Name: Hero_Tower02
+  m_EditorClassIdentifier: Assembly-CSharp::HeroSpriteSet
+  aims: 1
+  maxAimAngle: 50
+  aimSpeed: 540
+  idleFps: 5
+  attackFps: 14
+  cosmeticInterval: 0
+  levels:
+  - idle:
+    - {fileID: -8377140549296147281, guid: 2ddb63b77921bff4bb0885e62be6ef6a, type: 3}
+    - {fileID: 4570531342812418474, guid: 969b76ec4cf25cb4a8bd2582fcf7a76e, type: 3}
+    - {fileID: 5802687754611414019, guid: 63598eca390445e4da4321f32be218e9, type: 3}
+    - {fileID: 2267477852452195287, guid: 4b8b0a30053fc9a428c11a3b01a64e36, type: 3}
+    attack:
+    - {fileID: 2122486290890870141, guid: 3c72034ccb542b54ab704c3cb5e36454, type: 3}
+    - {fileID: -7656560765611069773, guid: b7928712ef8fff8419cbc49f7133b6f0, type: 3}
+    - {fileID: 8434031890297614040, guid: e2bde2602ab8a094292cec0818ca392b, type: 3}
+    weapon: {fileID: 2480159230383844120, guid: 66dac1046a3b0b84d8cd29dccdfc8b2d, type: 3}
+    weaponFire: {fileID: 8482609652757084679, guid: bc08821e0849a0e4db183de5f9572ddc, type: 3}
+    attach: {x: 0.0825, y: 0.1187}
+    tip: {x: 0.495, y: -0}
+    idleDy:
+    - 0
+    - 0.0138
+    - 0.0275
+    - 0.0138
+    attackDx:
+    - 0
+    - 0.0275
+    - 0.0138
+  - idle:
+    - {fileID: -7114161324495040660, guid: fff5565e1d015e3448979b5b90927239, type: 3}
+    - {fileID: -6452468600356120954, guid: e622e32d654fc0545a1a8aa2ff0611bc, type: 3}
+    - {fileID: -4282500442911993677, guid: 66e010b894a7e434e9b1df05d8aae132, type: 3}
+    - {fileID: 1516776246993992887, guid: a5fac92fc0894de4b848288005f71732, type: 3}
+    attack:
+    - {fileID: -6645554126364461417, guid: 105c2b6383973f34ea3a096aef5f09d5, type: 3}
+    - {fileID: -1841656403018079733, guid: b853cd550c5767245a277f1116f4bbcd, type: 3}
+    - {fileID: 4725987466279494875, guid: 33c62da6dbdc5c944b3485760bece87c, type: 3}
+    weapon: {fileID: -873416489383371787, guid: d629e1662e68c724582b5b74273bc3d7, type: 3}
+    weaponFire: {fileID: -3839167339038835359, guid: ca34cdd9de7c6b14bb36f5eaf49e7580, type: 3}
+    attach: {x: 0.0825, y: 0.1187}
+    tip: {x: 0.495, y: -0}
+    idleDy:
+    - 0
+    - 0.0138
+    - 0.0275
+    - 0.0138
+    attackDx:
+    - 0
+    - 0.0275
+    - 0.0138
+  - idle:
+    - {fileID: -1533324709425362970, guid: b5c9e308da3a2444285d52f5089b86ab, type: 3}
+    - {fileID: 2337149948865601549, guid: 0f3a64437eca2e341b12e32ce20fc786, type: 3}
+    - {fileID: 6874166512729450985, guid: d444f68789b1e974ea44f70daae7b854, type: 3}
+    - {fileID: -1278498712999515773, guid: 2ce354fa1549f964a991818467f120b3, type: 3}
+    attack:
+    - {fileID: -2920809510087836482, guid: 585f7f5892dd74a41912f48c71ea904f, type: 3}
+    - {fileID: 2439699668345871149, guid: 78f0eac521d416146b6e9b2c7e038e5f, type: 3}
+    - {fileID: 138758867568701204, guid: b29e42e3924c75241a55982fe5509198, type: 3}
+    weapon: {fileID: 9108115894445198823, guid: f7e30e8617edcb447b392e7cd33ca27a, type: 3}
+    weaponFire: {fileID: 3012906161700361235, guid: 4f9c9ac1905b7df47a51d75d032744ad, type: 3}
+    attach: {x: 0.0825, y: 0.1187}
+    tip: {x: 0.495, y: -0}
+    idleDy:
+    - 0
+    - 0.0138
+    - 0.0275
+    - 0.0138
+    attackDx:
+    - 0
+    - 0.0275
+    - 0.0138
