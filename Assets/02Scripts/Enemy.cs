@@ -15,6 +15,12 @@ public class Enemy : MonoBehaviour, IPoolable
     private Transform rotator;
 
     [SerializeField]
+    private float bobHeight = 0.04f;    // 걷거나 떠다닐 때 위아래로 흔들리는 높이 (0이면 끔)
+
+    [SerializeField]
+    private float bobSpeed = 9f;        // 흔들림 속도
+
+    [SerializeField]
     private float timeOffset = 1f;  // 타일 한 칸 이동 시간 (클수록 느림)
 
     [SerializeField]
@@ -29,6 +35,9 @@ public class Enemy : MonoBehaviour, IPoolable
     private float speedMultiplier = 1f;  // 웨이브 속도 배율
     private float goldMultiplier = 1f;   // 웨이브 골드 배율
     private Vector3 baseScale;           // 프리팹 원래 크기
+    private Vector3 rotatorScale;        // 이미지(rotator) 원래 크기, 좌우 뒤집기용
+    private Vector3 rotatorPosition;     // 이미지 원래 위치, 흔들림용
+    private float bobPhase;
 
     private Transform[] wayPoints;  // 이동 경로
     private int currentIndex;       // 현재 목표지점 인덱스
@@ -73,6 +82,28 @@ public class Enemy : MonoBehaviour, IPoolable
         HP = GetComponent<EnemyHP>();
         Traits = GetComponent<EnemyTraits>();
         baseScale = transform.localScale;
+        if (rotator != null)
+        {
+            rotatorScale = rotator.localScale;
+            rotatorPosition = rotator.localPosition;
+        }
+    }
+
+    private void Update()
+    {
+        if (rotator == null || bobHeight <= 0f || !IsAlive) return;
+        // 이동 속도에 맞춰 통통 튀듯 흔들림 (느려지면 같이 느려짐)
+        bobPhase += Time.deltaTime * bobSpeed / Mathf.Max(0.3f, CurrentTimeOffset);
+        rotator.localPosition = rotatorPosition + Vector3.up * (Mathf.Abs(Mathf.Sin(bobPhase)) * bobHeight);
+    }
+
+    /// <summary>이미지는 오른쪽을 바라보는 기준. 왼쪽으로 갈 때만 좌우를 뒤집음 (위/아래 이동은 방향 유지)</summary>
+    private void FaceDirection(Vector3 direction)
+    {
+        if (rotator == null || Mathf.Abs(direction.x) < 0.01f) return;
+        float sx = Mathf.Abs(rotatorScale.x) * (direction.x < 0f ? -1f : 1f);
+        rotator.localRotation = Quaternion.identity;
+        rotator.localScale = new Vector3(sx, rotatorScale.y, rotatorScale.z);
     }
 
     /// <summary>EnemySpawner가 생성 직후 호출. 웨이브 배율을 적용 (풀에서 재사용될 때마다 새로 설정)</summary>
@@ -117,13 +148,8 @@ public class Enemy : MonoBehaviour, IPoolable
 
     private IEnumerator MoveTo(Vector3 end)
     {
-        // 이동 방향을 바라보도록 회전 (스프라이트는 오른쪽을 바라보는 기준)
-        Vector3 direction = end - transform.position;
-        if (direction.sqrMagnitude > 0.0001f)
-        {
-            float degree = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            rotator.rotation = Quaternion.Euler(0, 0, degree);
-        }
+        // 이동 방향을 바라보도록 좌우 뒤집기 (정면 3/4 시점 이미지라 회전하지 않음)
+        FaceDirection(end - transform.position);
 
         // 매 프레임 현재 감속을 반영해서 이동 (이동 중에 감속 범위에 들어가도 바로 느려짐)
         while ((transform.position - end).sqrMagnitude > 0.000001f)

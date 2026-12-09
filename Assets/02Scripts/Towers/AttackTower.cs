@@ -53,7 +53,6 @@ public abstract class AttackTower : TowerWeapon
 
     private void Update()
     {
-        if (IsTargetValid()) RotateToTarget();
         UpdateSulk();
     }
 
@@ -127,12 +126,5 @@ public abstract class AttackTower : TowerWeapon
         }
 
         return closest;
-    }
-
-    private void RotateToTarget()
-    {
-        Vector3 direction = attackTarget.transform.position - transform.position;
-        float degree = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0, 0, degree);
     }
 }

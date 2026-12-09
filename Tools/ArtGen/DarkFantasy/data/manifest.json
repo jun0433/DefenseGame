@@ -1,0 +1,475 @@
+{
+ "items": [
+  {
+   "path": "Assets/Textures/Tower/Tower01_Lv01.png",
+   "data": "Tower__Tower01_Lv01.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower01_Lv02.png",
+   "data": "Tower__Tower01_Lv02.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower01_Lv03.png",
+   "data": "Tower__Tower01_Lv03.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower02_Lv01.png",
+   "data": "Tower__Tower02_Lv01.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower02_Lv02.png",
+   "data": "Tower__Tower02_Lv02.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower02_Lv03.png",
+   "data": "Tower__Tower02_Lv03.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower03_Lv01.png",
+   "data": "Tower__Tower03_Lv01.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower03_Lv02.png",
+   "data": "Tower__Tower03_Lv02.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower03_Lv03.png",
+   "data": "Tower__Tower03_Lv03.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower04_Lv01.png",
+   "data": "Tower__Tower04_Lv01.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower04_Lv02.png",
+   "data": "Tower__Tower04_Lv02.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tower/Tower04_Lv03.png",
+   "data": "Tower__Tower04_Lv03.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_01.png",
+   "data": "Enemy__Enemy_01.png.b64",
+   "ppu": 129.03,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_02.png",
+   "data": "Enemy__Enemy_02.png.b64",
+   "ppu": 111.11,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_03.png",
+   "data": "Enemy__Enemy_03.png.b64",
+   "ppu": 102.56,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_04.png",
+   "data": "Enemy__Enemy_04.png.b64",
+   "ppu": 111.11,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_05.png",
+   "data": "Enemy__Enemy_05.png.b64",
+   "ppu": 104.35,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_06_Armored.png",
+   "data": "Enemy__Enemy_06_Armored.png.b64",
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_07_Healer.png",
+   "data": "Enemy__Enemy_07_Healer.png.b64",
+   "ppu": 105.26,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_08_Splitter.png",
+   "data": "Enemy__Enemy_08_Splitter.png.b64",
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Enemy_09_Dasher.png",
+   "data": "Enemy__Enemy_09_Dasher.png.b64",
+   "ppu": 100.0,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Boss_01_Brute.png",
+   "data": "Enemy__Boss_01_Brute.png.b64",
+   "ppu": 85.33,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Boss_02_Summoner.png",
+   "data": "Enemy__Boss_02_Summoner.png.b64",
+   "ppu": 85.33,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Boss_03_HiveQueen.png",
+   "data": "Enemy__Boss_03_HiveQueen.png.b64",
+   "ppu": 85.33,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Enemy/Boss_04_Overlord.png",
+   "data": "Enemy__Boss_04_Overlord.png.b64",
+   "ppu": 80.0,
+   "pivot": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_00.png",
+   "data": "Tile__Tile_Road_00.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_01.png",
+   "data": "Tile__Tile_Road_01.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_02.png",
+   "data": "Tile__Tile_Road_02.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_03.png",
+   "data": "Tile__Tile_Road_03.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_04.png",
+   "data": "Tile__Tile_Road_04.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_05.png",
+   "data": "Tile__Tile_Road_05.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_06.png",
+   "data": "Tile__Tile_Road_06.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_07.png",
+   "data": "Tile__Tile_Road_07.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_08.png",
+   "data": "Tile__Tile_Road_08.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_09.png",
+   "data": "Tile__Tile_Road_09.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_10.png",
+   "data": "Tile__Tile_Road_10.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_11.png",
+   "data": "Tile__Tile_Road_11.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_12.png",
+   "data": "Tile__Tile_Road_12.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_13.png",
+   "data": "Tile__Tile_Road_13.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_Road_14.png",
+   "data": "Tile__Tile_Road_14.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_01_Wall.png",
+   "data": "Tile__Tile_01_Wall.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_00_Base.png",
+   "data": "Tile__Tile_00_Base.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_02_Start.png",
+   "data": "Tile__Tile_02_Start.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Tile/Tile_03_Goal.png",
+   "data": "Tile__Tile_03_Goal.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Background/BG_Battlefield.png",
+   "data": "Background__BG_Battlefield.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/LaserBeam.png",
+   "data": "LaserBeam.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Projectile01.png",
+   "data": "Projectile01.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/LaserHitEffect.png",
+   "data": "LaserHitEffect.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/BuffEffect.png",
+   "data": "BuffEffect.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/SlowEffect.png",
+   "data": "SlowEffect.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/TowerAttackRange.png",
+   "data": "TowerAttackRange.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/Path.png",
+   "data": "Path.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/HUD/UI_Card.png",
+   "data": "UI__HUD__UI_Card.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/HUD/UI_Button_Green.png",
+   "data": "UI__HUD__UI_Button_Green.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/HUD/UI_Button_Red.png",
+   "data": "UI__HUD__UI_Button_Red.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/HUD/UI_Ring.png",
+   "data": "UI__HUD__UI_Ring.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/HUD/UI_BarBg.png",
+   "data": "UI__HUD__UI_BarBg.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/HUD/UI_BarFill.png",
+   "data": "UI__HUD__UI_BarFill.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_Frame_Empty.png",
+   "data": "UI__UI_Frame_Empty.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_Frame_Full.png",
+   "data": "UI__UI_Frame_Full.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_TowerBorder.png",
+   "data": "UI__UI_TowerBorder.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_PlayerHP.png",
+   "data": "UI__UI_PlayerHP.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_Gold.png",
+   "data": "UI__UI_Gold.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_Wave.png",
+   "data": "UI__UI_Wave.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_Enemy.png",
+   "data": "UI__UI_Enemy.png.b64",
+   "ppu": 0,
+   "pivot": []
+  },
+  {
+   "path": "Assets/Textures/UI/UI_StartWave.png",
+   "data": "UI__UI_StartWave.png.b64",
+   "ppu": 0,
+   "pivot": []
+  }
+ ]
+}
