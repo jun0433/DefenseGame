@@ -120,6 +120,10 @@ public static class Loc
         { "LASER", "레이저" },
         { "SLOW", "감속" },
         { "BUFF", "버프" },
+        { "HEAVY GUNNER", "중화기병" },
+        { "ARCANE MAGE", "비전 마법사" },
+        { "FROST CROSSBOW", "서리 석궁병" },
+        { "PRIEST", "사제" },
         { "Single target", "단일 공격" },
         { "Piercing beam", "관통 광선" },
         { "Slows enemies", "적 감속" },
@@ -166,6 +170,10 @@ public static class Loc
         { "Laser", "레이저" },
         { "Slow", "감속" },
         { "Buff", "버프" },
+        { "Heavy Gunner", "중화기병" },
+        { "Arcane Mage", "비전 마법사" },
+        { "Frost Crossbow", "서리 석궁병" },
+        { "Priest", "사제" },
 
         // ---- 타워 성격
         { "Hothead", "다혈질" },

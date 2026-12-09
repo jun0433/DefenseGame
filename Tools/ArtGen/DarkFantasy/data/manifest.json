@@ -1,12 +1,174 @@
 {
  "items": [
   {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_idle0.png",
+   "data": "Hero__Tower01__Lv1_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_idle1.png",
+   "data": "Hero__Tower01__Lv1_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_idle2.png",
+   "data": "Hero__Tower01__Lv1_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_idle3.png",
+   "data": "Hero__Tower01__Lv1_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_attack0.png",
+   "data": "Hero__Tower01__Lv1_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_attack1.png",
+   "data": "Hero__Tower01__Lv1_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_attack2.png",
+   "data": "Hero__Tower01__Lv1_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_weapon.png",
+   "data": "Hero__Tower01__Lv1_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv1_weapon_fire.png",
+   "data": "Hero__Tower01__Lv1_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.4
+   ]
+  },
+  {
    "path": "Assets/Textures/Tower/Tower01_Lv01.png",
    "data": "Tower__Tower01_Lv01.png.b64",
    "ppu": 186.18,
    "pivot": [
     0.5,
     0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_idle0.png",
+   "data": "Hero__Tower01__Lv2_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_idle1.png",
+   "data": "Hero__Tower01__Lv2_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_idle2.png",
+   "data": "Hero__Tower01__Lv2_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_idle3.png",
+   "data": "Hero__Tower01__Lv2_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_attack0.png",
+   "data": "Hero__Tower01__Lv2_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_attack1.png",
+   "data": "Hero__Tower01__Lv2_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_attack2.png",
+   "data": "Hero__Tower01__Lv2_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_weapon.png",
+   "data": "Hero__Tower01__Lv2_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv2_weapon_fire.png",
+   "data": "Hero__Tower01__Lv2_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.4
    ]
   },
   {
@@ -19,12 +181,174 @@
    ]
   },
   {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_idle0.png",
+   "data": "Hero__Tower01__Lv3_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_idle1.png",
+   "data": "Hero__Tower01__Lv3_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_idle2.png",
+   "data": "Hero__Tower01__Lv3_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_idle3.png",
+   "data": "Hero__Tower01__Lv3_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_attack0.png",
+   "data": "Hero__Tower01__Lv3_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_attack1.png",
+   "data": "Hero__Tower01__Lv3_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_attack2.png",
+   "data": "Hero__Tower01__Lv3_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_weapon.png",
+   "data": "Hero__Tower01__Lv3_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower01/Lv3_weapon_fire.png",
+   "data": "Hero__Tower01__Lv3_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.4
+   ]
+  },
+  {
    "path": "Assets/Textures/Tower/Tower01_Lv03.png",
    "data": "Tower__Tower01_Lv03.png.b64",
    "ppu": 186.18,
    "pivot": [
     0.5,
     0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_idle0.png",
+   "data": "Hero__Tower02__Lv1_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_idle1.png",
+   "data": "Hero__Tower02__Lv1_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_idle2.png",
+   "data": "Hero__Tower02__Lv1_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_idle3.png",
+   "data": "Hero__Tower02__Lv1_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_attack0.png",
+   "data": "Hero__Tower02__Lv1_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_attack1.png",
+   "data": "Hero__Tower02__Lv1_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_attack2.png",
+   "data": "Hero__Tower02__Lv1_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_weapon.png",
+   "data": "Hero__Tower02__Lv1_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.56,
+    0.45
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv1_weapon_fire.png",
+   "data": "Hero__Tower02__Lv1_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.56,
+    0.45
    ]
   },
   {
@@ -37,12 +361,174 @@
    ]
   },
   {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_idle0.png",
+   "data": "Hero__Tower02__Lv2_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_idle1.png",
+   "data": "Hero__Tower02__Lv2_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_idle2.png",
+   "data": "Hero__Tower02__Lv2_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_idle3.png",
+   "data": "Hero__Tower02__Lv2_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_attack0.png",
+   "data": "Hero__Tower02__Lv2_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_attack1.png",
+   "data": "Hero__Tower02__Lv2_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_attack2.png",
+   "data": "Hero__Tower02__Lv2_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_weapon.png",
+   "data": "Hero__Tower02__Lv2_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.56,
+    0.45
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv2_weapon_fire.png",
+   "data": "Hero__Tower02__Lv2_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.56,
+    0.45
+   ]
+  },
+  {
    "path": "Assets/Textures/Tower/Tower02_Lv02.png",
    "data": "Tower__Tower02_Lv02.png.b64",
    "ppu": 186.18,
    "pivot": [
     0.5,
     0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_idle0.png",
+   "data": "Hero__Tower02__Lv3_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_idle1.png",
+   "data": "Hero__Tower02__Lv3_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_idle2.png",
+   "data": "Hero__Tower02__Lv3_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_idle3.png",
+   "data": "Hero__Tower02__Lv3_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_attack0.png",
+   "data": "Hero__Tower02__Lv3_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_attack1.png",
+   "data": "Hero__Tower02__Lv3_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_attack2.png",
+   "data": "Hero__Tower02__Lv3_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_weapon.png",
+   "data": "Hero__Tower02__Lv3_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.56,
+    0.45
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower02/Lv3_weapon_fire.png",
+   "data": "Hero__Tower02__Lv3_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.56,
+    0.45
    ]
   },
   {
@@ -55,12 +541,174 @@
    ]
   },
   {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_idle0.png",
+   "data": "Hero__Tower03__Lv1_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_idle1.png",
+   "data": "Hero__Tower03__Lv1_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_idle2.png",
+   "data": "Hero__Tower03__Lv1_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_idle3.png",
+   "data": "Hero__Tower03__Lv1_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_attack0.png",
+   "data": "Hero__Tower03__Lv1_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_attack1.png",
+   "data": "Hero__Tower03__Lv1_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_attack2.png",
+   "data": "Hero__Tower03__Lv1_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_weapon.png",
+   "data": "Hero__Tower03__Lv1_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.51,
+    0.46
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv1_weapon_fire.png",
+   "data": "Hero__Tower03__Lv1_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.51,
+    0.46
+   ]
+  },
+  {
    "path": "Assets/Textures/Tower/Tower03_Lv01.png",
    "data": "Tower__Tower03_Lv01.png.b64",
    "ppu": 186.18,
    "pivot": [
     0.5,
     0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_idle0.png",
+   "data": "Hero__Tower03__Lv2_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_idle1.png",
+   "data": "Hero__Tower03__Lv2_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_idle2.png",
+   "data": "Hero__Tower03__Lv2_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_idle3.png",
+   "data": "Hero__Tower03__Lv2_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_attack0.png",
+   "data": "Hero__Tower03__Lv2_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_attack1.png",
+   "data": "Hero__Tower03__Lv2_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_attack2.png",
+   "data": "Hero__Tower03__Lv2_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_weapon.png",
+   "data": "Hero__Tower03__Lv2_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.51,
+    0.46
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv2_weapon_fire.png",
+   "data": "Hero__Tower03__Lv2_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.51,
+    0.46
    ]
   },
   {
@@ -73,12 +721,174 @@
    ]
   },
   {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_idle0.png",
+   "data": "Hero__Tower03__Lv3_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_idle1.png",
+   "data": "Hero__Tower03__Lv3_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_idle2.png",
+   "data": "Hero__Tower03__Lv3_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_idle3.png",
+   "data": "Hero__Tower03__Lv3_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_attack0.png",
+   "data": "Hero__Tower03__Lv3_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_attack1.png",
+   "data": "Hero__Tower03__Lv3_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_attack2.png",
+   "data": "Hero__Tower03__Lv3_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_weapon.png",
+   "data": "Hero__Tower03__Lv3_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.51,
+    0.46
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower03/Lv3_weapon_fire.png",
+   "data": "Hero__Tower03__Lv3_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.51,
+    0.46
+   ]
+  },
+  {
    "path": "Assets/Textures/Tower/Tower03_Lv03.png",
    "data": "Tower__Tower03_Lv03.png.b64",
    "ppu": 186.18,
    "pivot": [
     0.5,
     0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_idle0.png",
+   "data": "Hero__Tower04__Lv1_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_idle1.png",
+   "data": "Hero__Tower04__Lv1_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_idle2.png",
+   "data": "Hero__Tower04__Lv1_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_idle3.png",
+   "data": "Hero__Tower04__Lv1_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_attack0.png",
+   "data": "Hero__Tower04__Lv1_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_attack1.png",
+   "data": "Hero__Tower04__Lv1_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_attack2.png",
+   "data": "Hero__Tower04__Lv1_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_weapon.png",
+   "data": "Hero__Tower04__Lv1_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.46
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv1_weapon_fire.png",
+   "data": "Hero__Tower04__Lv1_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.46
    ]
   },
   {
@@ -91,12 +901,174 @@
    ]
   },
   {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_idle0.png",
+   "data": "Hero__Tower04__Lv2_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_idle1.png",
+   "data": "Hero__Tower04__Lv2_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_idle2.png",
+   "data": "Hero__Tower04__Lv2_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_idle3.png",
+   "data": "Hero__Tower04__Lv2_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_attack0.png",
+   "data": "Hero__Tower04__Lv2_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_attack1.png",
+   "data": "Hero__Tower04__Lv2_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_attack2.png",
+   "data": "Hero__Tower04__Lv2_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_weapon.png",
+   "data": "Hero__Tower04__Lv2_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.46
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv2_weapon_fire.png",
+   "data": "Hero__Tower04__Lv2_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.46
+   ]
+  },
+  {
    "path": "Assets/Textures/Tower/Tower04_Lv02.png",
    "data": "Tower__Tower04_Lv02.png.b64",
    "ppu": 186.18,
    "pivot": [
     0.5,
     0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_idle0.png",
+   "data": "Hero__Tower04__Lv3_idle0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_idle1.png",
+   "data": "Hero__Tower04__Lv3_idle1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_idle2.png",
+   "data": "Hero__Tower04__Lv3_idle2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_idle3.png",
+   "data": "Hero__Tower04__Lv3_idle3.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_attack0.png",
+   "data": "Hero__Tower04__Lv3_attack0.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_attack1.png",
+   "data": "Hero__Tower04__Lv3_attack1.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_attack2.png",
+   "data": "Hero__Tower04__Lv3_attack2.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.36363636363636365
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_weapon.png",
+   "data": "Hero__Tower04__Lv3_weapon.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.46
+   ]
+  },
+  {
+   "path": "Assets/Textures/Hero/Tower04/Lv3_weapon_fire.png",
+   "data": "Hero__Tower04__Lv3_weapon_fire.png.b64",
+   "ppu": 186.18,
+   "pivot": [
+    0.5,
+    0.46
    ]
   },
   {

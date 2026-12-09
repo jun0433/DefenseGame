@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// 적을 탐색해서 공격하는 타워의 공통 동작 (목표 탐색, 회전, 버프 적용).
+/// 적을 탐색해서 공격하는 타워의 공통 동작 (목표 탐색, 버프 적용). 조준/공격 모션은 HeroAnimator.
 /// 실제 공격 방식은 하위 클래스의 AttackRoutine()에서 구현.
 /// </summary>
 public abstract class AttackTower : TowerWeapon
@@ -49,6 +49,22 @@ public abstract class AttackTower : TowerWeapon
     protected override void OnBuilt()
     {
         StartCoroutine(CombatLoop());
+    }
+
+    private HeroAnimator hero;
+    private bool heroChecked;
+
+    /// <summary>현재 공격 대상 (없으면 null). 캐릭터 애니메이션이 조준에 사용</summary>
+    public Enemy Target => attackTarget;
+
+    /// <summary>캐릭터 애니메이션 (Apply Dark Fantasy Art 메뉴를 실행하기 전이면 null)</summary>
+    protected HeroAnimator Hero
+    {
+        get
+        {
+            if (!heroChecked) { hero = GetComponent<HeroAnimator>(); heroChecked = true; }
+            return hero;
+        }
     }
 
     private void Update()

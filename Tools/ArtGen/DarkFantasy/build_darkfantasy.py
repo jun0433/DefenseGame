@@ -14,7 +14,8 @@ from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from df_engine import render, hexc, noise, over, to_img, INK, MAT, E, C, R, P, L, star, mir
-from df_units import TOWERS, ENEMIES, BOSSES
+from df_units import ENEMIES, BOSSES
+from df_heroes2 import HEROES2, IDLE_DY
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 MANIFEST = []
@@ -27,14 +28,40 @@ def save(img, rel, ppu=None, pivot=None):
 def c(name): return tuple(int(v) for v in hexc(MAT[name]))
 
 # =================================================================== units
-# Towers: renderer child is scaled 0.8. The box is drawn 1.1 world units tall and the
+# Towers (defender characters): renderer child is scaled 0.8. The box is drawn 1.1 world units tall and the
 # pivot sits low so the tower base stands on the tile centre.
 TOWER_PX, TOWER_WORLD, TOWER_LIFT = 256, 1.1, 0.15
 tower_ppu = TOWER_PX / (TOWER_WORLD / 0.8)
 tower_pivot = [0.5, 0.5 - TOWER_LIFT / TOWER_WORLD]
-for name, fn in TOWERS.items():
+S_LOCAL = TOWER_WORLD / 0.8 / 2            # box unit -> renderer-local unit
+LIFT_LOCAL = TOWER_LIFT / 0.8
+HERO_META = []
+for name, h in HEROES2.items():
+    entry = dict(tower=name, aims=h['aims'], cosmeticInterval=h['cosmetic'], levels=[])
+    gx, gy = h['grip']; ax, ay = h['attach']
+    wpivot = [round((gx + 1) / 2, 4), round(1 - (gy + 1) / 2, 4)]
     for lv in (1, 2, 3):
-        save(render(fn(lv), TOWER_PX), f'Assets/Textures/Tower/{name}_Lv0{lv}.png', round(tower_ppu, 2), tower_pivot)
+        folder = f'Assets/Textures/Hero/{name}'
+        idle = [render(h['body'](lv, dy), TOWER_PX) for dy in IDLE_DY]
+        atk = [render(h['body'](lv, *p), TOWER_PX) for p in h['poses']]
+        wpn = render(h['weapon'](lv, False), TOWER_PX); wfire = render(h['weapon'](lv, True), TOWER_PX)
+        LV = dict(idle=[], attack=[])
+        for i, im in enumerate(idle):
+            p_ = f'{folder}/Lv{lv}_idle{i}.png'; save(im, p_, round(tower_ppu, 2), tower_pivot); LV['idle'].append(p_)
+        for i, im in enumerate(atk):
+            p_ = f'{folder}/Lv{lv}_attack{i}.png'; save(im, p_, round(tower_ppu, 2), tower_pivot); LV['attack'].append(p_)
+        LV['weapon'] = f'{folder}/Lv{lv}_weapon.png'; save(wpn, LV['weapon'], round(tower_ppu, 2), wpivot)
+        LV['weaponFire'] = f'{folder}/Lv{lv}_weapon_fire.png'; save(wfire, LV['weaponFire'], round(tower_ppu, 2), wpivot)
+        LV['attach'] = dict(x=round(ax * S_LOCAL, 4), y=round(-ay * S_LOCAL + LIFT_LOCAL, 4))
+        LV['tip'] = dict(x=round((h['tip'][0] - gx) * S_LOCAL, 4), y=round(-(h['tip'][1] - gy) * S_LOCAL, 4))
+        LV['idleDy'] = [round(v * S_LOCAL, 4) for v in IDLE_DY]
+        LV['attackDx'] = [round(v * S_LOCAL, 4) for v in h['kick']]
+        entry['levels'].append(LV)
+        # shop / upgrade icon: first idle frame with the weapon in its hands
+        icon = idle[0].copy()
+        icon.alpha_composite(wpn, (round((ax - gx) / 2 * TOWER_PX), round((ay - gy) / 2 * TOWER_PX)))
+        save(icon, f'Assets/Textures/Tower/{name}_Lv0{lv}.png', round(tower_ppu, 2), tower_pivot)
+    HERO_META.append(entry)
 # Enemies/bosses: renderer child is scaled 0.5.
 for name, (d, px, size) in {**ENEMIES, **BOSSES}.items():
     save(render(d, px), f'Assets/Textures/Enemy/{name}.png', round(px / (size / 0.5), 2), [0.5, 0.42])
@@ -118,13 +145,47 @@ for i, conn in enumerate(ROADS):
 save(slot_ground(1), 'Assets/Textures/Tile/Tile_01_Wall.png')
 save(slot_ground(2, False), 'Assets/Textures/Tile/Tile_00_Base.png')
 
-portal = dict(layers=[
-    [(E(0, 0.1, 0.86, 0.7), 'slate')],
-    [(E(0, 0.06, 0.66, 0.52), 'inkm', ['flat'])],
-    [(E(0, 0.06, 0.52, 0.4), 'purple', ['flat']), (E(0, 0.06, 0.34, 0.26), 'plum', ['flat']), (E(0, 0.06, 0.16, 0.12), 'glowP', ['flat'])],
-    [(star(4, 0.1, 0.03, -0.66, -0.5), 'glowP', ['flat']), (star(4, 0.08, 0.025, 0.7, 0.62), 'glowP', ['flat']),
-     (R(-0.08, -0.66, 0.08, -0.56), 'glowP', ['flat']), (R(-0.08, 0.68, 0.08, 0.78), 'glowP', ['flat']),
-     (R(-0.86, 0.02, -0.76, 0.12), 'glowP', ['flat']), (R(0.76, 0.02, 0.86, 0.12), 'glowP', ['flat'])]])
+def black_hole():
+    """Start tile: a swirling black hole the monsters crawl out of (hard stepped bands, no blur)."""
+    ss = 3; S = T * ss
+    base = full_cobble().resize((S, S), Image.NEAREST)
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dx, dy = (xx - S / 2) / (S / 2), (yy - S / 2) / (S / 2) * 1.12   # a little flattened (3/4 view)
+    r = np.hypot(dx, dy); th = np.arctan2(dy, dx)
+    arm = np.sin(3 * th + 7.0 * np.log(r + 0.05))                      # three spiral arms
+    rim = 0.92 + 0.05 * np.sin(9 * th)
+    rgb = np.asarray(base, np.float32)[..., :3].copy()
+    # scorched, cracked ground around the hole
+    scorch = (r < rim + 0.12) & (r >= rim)
+    rgb[scorch] *= 0.45
+    inside = r < rim
+    col = np.zeros((S, S, 3), np.float32)
+    col[:] = hexc('#3a1f4a')
+    col[arm > 0.35] = hexc('#5d2f78')
+    col[arm > 0.75] = hexc('#8a4bb0')
+    col[r < 0.62] = np.where((arm[r < 0.62] > 0.2)[:, None], hexc('#2a1236'), hexc('#160a1e'))
+    ring = (r > 0.3) & (r < 0.38)
+    col[ring] = hexc('#d39cff'); col[(r > 0.33) & (r < 0.35)] = hexc('#f6e8ff')
+    col[r < 0.3] = hexc('#050307')
+    rgb[inside] = col[inside]
+    edge = (r >= rim) & (r < rim + 0.05)
+    rgb[edge] = np.array(INK, np.float32)
+    img = to_img(rgb, np.ones((S, S))); d = ImageDraw.Draw(img)
+    rnd = random.Random(5)
+    for i in range(7):                               # cracks
+        a = i * 2 * math.pi / 7 + rnd.random() * 0.4; r0 = 0.97 * S / 2; pts = [(S / 2 + r0 * math.cos(a), S / 2 + r0 * math.sin(a) / 1.12)]
+        for k in range(3):
+            a += (rnd.random() - 0.5) * 0.5; r0 += S * 0.05
+            pts.append((S / 2 + r0 * math.cos(a), S / 2 + r0 * math.sin(a) / 1.12))
+        d.line(pts, fill=INK + (255,), width=3 * ss)
+    for (a, rr, sz) in ((0.6, 0.7, 0.05), (2.4, 0.55, 0.04), (4.1, 0.78, 0.045), (5.3, 0.5, 0.035)):   # debris sucked in
+        x, y = S / 2 + rr * S / 2 * math.cos(a), S / 2 + rr * S / 2 * math.sin(a) / 1.12; q = sz * S
+        d.polygon([(x - q, y), (x, y - q * 0.8), (x + q, y - q * 0.2), (x + q * 0.4, y + q * 0.7)], fill=(98, 92, 88, 255), outline=INK + (255,), width=ss * 2)
+    for (a, rr) in ((3.6, 0.47), (0.3, 0.5)):        # something is looking out of the dark
+        x, y = S / 2 + rr * S / 2 * math.cos(a), S / 2 + rr * S / 2 * math.sin(a) / 1.12
+        for ex in (-0.035, 0.035):
+            d.ellipse([x + ex * S - 0.018 * S, y - 0.012 * S, x + ex * S + 0.018 * S, y + 0.012 * S], fill=(255, 90, 58, 255))
+    return img.resize((T, T), Image.LANCZOS)
 gate = dict(layers=[
     [(R(-0.86, -0.5, 0.86, 0.8), 'stone'), (R(-0.86, -0.5, 0.86, -0.38), 'slate', ['flat']),
      (R(-0.86, 0.1, 0.86, 0.14), 'slate', ['flat']), (R(-0.86, 0.46, 0.86, 0.5), 'slate', ['flat'])],
@@ -133,7 +194,8 @@ gate = dict(layers=[
     [(R(x, -0.82, x + 0.26, -0.48), 'stone') for x in (-0.86, -0.42, 0.16, 0.6)] +
     [(R(-0.74, -0.2, -0.6, 0.2), 'iron'), (P((-0.76, -0.2), (-0.67, -0.52), (-0.58, -0.2)), 'amber'),
      (R(0.6, -0.2, 0.74, 0.2), 'iron'), (P((0.58, -0.2), (0.67, -0.52), (0.76, -0.2)), 'amber')]])
-for rel, spr in (('Assets/Textures/Tile/Tile_02_Start.png', portal), ('Assets/Textures/Tile/Tile_03_Goal.png', gate)):
+save(black_hole(), 'Assets/Textures/Tile/Tile_02_Start.png')
+for rel, spr in (('Assets/Textures/Tile/Tile_03_Goal.png', gate),):
     base = full_cobble(); base.alpha_composite(render(spr, T, outline=3)); save(base, rel)
 
 # =================================================================== background (28 x 12.4 units at 100 ppu)
@@ -279,6 +341,8 @@ save(ICON(FLAG, 150, 155), 'Assets/Textures/UI/UI_Wave.png')
 save(ICON(SKULLI, 148, 156), 'Assets/Textures/UI/UI_Enemy.png')
 save(ICON(SWORDS, 192, 192), 'Assets/Textures/UI/UI_StartWave.png')
 
+with open(os.path.join(OUT, 'heroes.json'), 'w') as f:
+    json.dump(dict(heroes=HERO_META), f, indent=1)
 with open(os.path.join(OUT, 'manifest.json'), 'w') as f:
     json.dump(MANIFEST, f, indent=1)
 print(len(MANIFEST), 'textures written to', OUT)

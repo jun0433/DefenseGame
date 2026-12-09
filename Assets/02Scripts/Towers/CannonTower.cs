@@ -37,6 +37,7 @@ public class CannonTower : AttackTower
         var clone = PoolManager.Instance.Spawn(projectilePrefab, spawnPoint.position, Quaternion.identity);
         clone.GetComponent<Projectile>().Setup(attackTarget, TotalDamage, Stat.splash);
 
+        Hero?.PlayAttack();
         AudioManager.Play(SFX.CannonShoot);
     }
 }
