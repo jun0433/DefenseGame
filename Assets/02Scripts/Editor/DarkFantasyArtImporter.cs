@@ -98,6 +98,13 @@ public static class DarkFantasyArtImporter
                 importer.filterMode = FilterMode.Bilinear;
                 changed = true;
             }
+            // 새 PNG는 Unity가 Multiple(투명 부분을 잘라낸 조각)로 가져올 수 있음. 그러면 그림이 바뀌어도 예전 조각 크기로
+            // 잘리고 기준점도 무시되므로 항상 Single(그림 전체 + 지정한 기준점)로 맞춤
+            if (importer.spriteImportMode != SpriteImportMode.Single)
+            {
+                importer.spriteImportMode = SpriteImportMode.Single;
+                changed = true;
+            }
             if (it.ppu > 0f && !Mathf.Approximately(importer.spritePixelsPerUnit, it.ppu))
             {
                 importer.spritePixelsPerUnit = it.ppu;
