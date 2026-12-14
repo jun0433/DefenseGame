@@ -219,7 +219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78ed7f7d32c14b4eb3f1c2ff93c53bc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrostNova
-  sprite: {fileID: -4177428740585232767, guid: 1b292b525701e6441b6e8c4d70f40e27, type: 3}
+  sprite: {fileID: 21300000, guid: 1b292b525701e6441b6e8c4d70f40e27, type: 3}
   delay: 0.14
   duration: 0.6
   startSize: 0.15
@@ -306,12 +306,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2480159230383844120, guid: 1cd3297d352dc8949bc40e7ea2bba014, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1cd3297d352dc8949bc40e7ea2bba014, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.81641424, y: 0.60693955}
+  m_Size: {x: 1.3750135, y: 1.3750135}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -399,12 +399,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8377140549296147281, guid: f7db859046a58214bacd62db1a1f7222, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f7db859046a58214bacd62db1a1f7222, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.3750135, y: 1.3750135}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
