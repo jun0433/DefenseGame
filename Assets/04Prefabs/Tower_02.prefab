@@ -188,6 +188,14 @@ MonoBehaviour:
   weaponPivot: {fileID: 7167216885375716519}
   weapon: {fileID: 3444597039537146890}
   spawnPoint: {fileID: 6757522361675383907}
+  breathAmount: 0.035
+  breathSpeed: 2.6
+  swayAngle: 2.5
+  bodyAimShare: 0.3
+  maxBodyLean: 12
+  recoilLean: 9
+  hopHeight: 0.07
+  footHeight: 0.1
 --- !u!1 &2177430051912186456
 GameObject:
   m_ObjectHideFlags: 0
