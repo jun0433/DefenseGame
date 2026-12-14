@@ -47,18 +47,20 @@ public class ObjectDetector : Singleton<ObjectDetector>
         Ray ray = mainCamera.ScreenPointToRay(screenPoint);
 
         // 2D 게임이지만 타일/타워는 3D 콜라이더(BoxCollider)로 클릭을 감지
-        if (Physics.Raycast(ray, out var hit, Mathf.Infinity))
+        if (Physics.Raycast(ray, out var hit, Mathf.Infinity) && hit.transform.CompareTag("Tower"))
         {
-            if (hit.transform.CompareTag("Tile"))
-            {
-                // 타일 클릭: 타워 건설 시도
-                TowerSpawner.Instance.TrySpawnTower(hit.transform);
-            }
-            else if (hit.transform.CompareTag("Tower"))
-            {
-                // 타워 클릭: 타워 정보 팝업
-                UIPopupTower.Instance.OnPopup(hit.transform);
-            }
+            // 타워 클릭: 타워 정보 팝업
+            UIPopupTower.Instance.OnPopup(hit.transform);
+            return;
+        }
+
+        // 타워가 아닌 곳을 클릭하면 선택 해제
+        if (UIPopupTower.HasInstance) UIPopupTower.Instance.OffPopup();
+
+        if (hit.transform != null && hit.transform.CompareTag("Tile"))
+        {
+            // 타일 클릭: 타워 건설 시도
+            TowerSpawner.Instance.TrySpawnTower(hit.transform);
         }
     }
 

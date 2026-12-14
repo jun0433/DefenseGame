@@ -37,7 +37,9 @@ public class TowerSpawner : Singleton<TowerSpawner>
         towerType = type;
 
         // 마우스를 따라다니는 임시 타워 생성
-        followTowerClone = Instantiate(towerTemplate[towerType].followerTowerPrefab);
+        // (처음부터 마우스 위치에 만들어야 한 프레임 동안 화면 가운데에 보이지 않음)
+        Vector3 pointer = ObjectDetector.Instance.GetPointerWorldPosition();
+        followTowerClone = Instantiate(towerTemplate[towerType].followerTowerPrefab, pointer, Quaternion.identity);
         isOnTowerButton = true;
 
         // ESC/우클릭으로 건설 취소 대기
