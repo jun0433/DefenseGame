@@ -1,0 +1,305 @@
+{
+ "items": [
+  {
+   "path": "Assets/Textures/Title/Logo_EN.png",
+   "file": "Logo_EN.png",
+   "w": 1400,
+   "h": 467,
+   "data": "Logo_EN.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Logo_KO.png",
+   "file": "Logo_KO.png",
+   "w": 1400,
+   "h": 467,
+   "data": "Logo_KO.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/BG_Sky.png",
+   "file": "BG_Sky.png",
+   "w": 1920,
+   "h": 1080,
+   "data": "BG_Sky.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/BG_Far.png",
+   "file": "BG_Far.png",
+   "w": 2112,
+   "h": 560,
+   "data": "BG_Far.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/BG_Mid.png",
+   "file": "BG_Mid.png",
+   "w": 2112,
+   "h": 760,
+   "data": "BG_Mid.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/BG_Front.png",
+   "file": "BG_Front.png",
+   "w": 2112,
+   "h": 360,
+   "data": "BG_Front.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Portal.png",
+   "file": "Portal.png",
+   "w": 512,
+   "h": 512,
+   "data": "Portal.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Fog.png",
+   "file": "Fog.png",
+   "w": 1024,
+   "h": 256,
+   "wrap": "repeat",
+   "data": "Fog.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Ember.png",
+   "file": "Ember.png",
+   "w": 32,
+   "h": 32,
+   "data": "Ember.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Rays.png",
+   "file": "Rays.png",
+   "w": 1024,
+   "h": 1024,
+   "data": "Rays.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower01_idle0.png",
+   "file": "Hero/Tower01_idle0.png",
+   "w": 328,
+   "h": 360,
+   "footX": 0.4512,
+   "data": "Hero__Tower01_idle0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower01_idle1.png",
+   "file": "Hero/Tower01_idle1.png",
+   "w": 328,
+   "h": 360,
+   "footX": 0.4512,
+   "data": "Hero__Tower01_idle1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower01_idle2.png",
+   "file": "Hero/Tower01_idle2.png",
+   "w": 328,
+   "h": 360,
+   "footX": 0.4512,
+   "data": "Hero__Tower01_idle2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower01_idle3.png",
+   "file": "Hero/Tower01_idle3.png",
+   "w": 328,
+   "h": 360,
+   "footX": 0.4512,
+   "data": "Hero__Tower01_idle3.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower01_attack0.png",
+   "file": "Hero/Tower01_attack0.png",
+   "w": 328,
+   "h": 360,
+   "footX": 0.4512,
+   "data": "Hero__Tower01_attack0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower01_attack1.png",
+   "file": "Hero/Tower01_attack1.png",
+   "w": 328,
+   "h": 360,
+   "footX": 0.4512,
+   "data": "Hero__Tower01_attack1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower01_attack2.png",
+   "file": "Hero/Tower01_attack2.png",
+   "w": 328,
+   "h": 360,
+   "footX": 0.4512,
+   "data": "Hero__Tower01_attack2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower02_idle0.png",
+   "file": "Hero/Tower02_idle0.png",
+   "w": 390,
+   "h": 354,
+   "footX": 0.4564,
+   "data": "Hero__Tower02_idle0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower02_idle1.png",
+   "file": "Hero/Tower02_idle1.png",
+   "w": 390,
+   "h": 354,
+   "footX": 0.4564,
+   "data": "Hero__Tower02_idle1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower02_idle2.png",
+   "file": "Hero/Tower02_idle2.png",
+   "w": 390,
+   "h": 354,
+   "footX": 0.4564,
+   "data": "Hero__Tower02_idle2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower02_idle3.png",
+   "file": "Hero/Tower02_idle3.png",
+   "w": 390,
+   "h": 354,
+   "footX": 0.4564,
+   "data": "Hero__Tower02_idle3.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower02_attack0.png",
+   "file": "Hero/Tower02_attack0.png",
+   "w": 390,
+   "h": 354,
+   "footX": 0.4564,
+   "data": "Hero__Tower02_attack0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower02_attack1.png",
+   "file": "Hero/Tower02_attack1.png",
+   "w": 390,
+   "h": 354,
+   "footX": 0.4564,
+   "data": "Hero__Tower02_attack1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower02_attack2.png",
+   "file": "Hero/Tower02_attack2.png",
+   "w": 390,
+   "h": 354,
+   "footX": 0.4564,
+   "data": "Hero__Tower02_attack2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower03_idle0.png",
+   "file": "Hero/Tower03_idle0.png",
+   "w": 346,
+   "h": 394,
+   "footX": 0.5,
+   "data": "Hero__Tower03_idle0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower03_idle1.png",
+   "file": "Hero/Tower03_idle1.png",
+   "w": 346,
+   "h": 394,
+   "footX": 0.5,
+   "data": "Hero__Tower03_idle1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower03_idle2.png",
+   "file": "Hero/Tower03_idle2.png",
+   "w": 346,
+   "h": 394,
+   "footX": 0.5,
+   "data": "Hero__Tower03_idle2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower03_idle3.png",
+   "file": "Hero/Tower03_idle3.png",
+   "w": 346,
+   "h": 394,
+   "footX": 0.5,
+   "data": "Hero__Tower03_idle3.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower03_attack0.png",
+   "file": "Hero/Tower03_attack0.png",
+   "w": 346,
+   "h": 394,
+   "footX": 0.5,
+   "data": "Hero__Tower03_attack0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower03_attack1.png",
+   "file": "Hero/Tower03_attack1.png",
+   "w": 346,
+   "h": 394,
+   "footX": 0.5,
+   "data": "Hero__Tower03_attack1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower03_attack2.png",
+   "file": "Hero/Tower03_attack2.png",
+   "w": 346,
+   "h": 394,
+   "footX": 0.5,
+   "data": "Hero__Tower03_attack2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower04_idle0.png",
+   "file": "Hero/Tower04_idle0.png",
+   "w": 325,
+   "h": 354,
+   "footX": 0.5077,
+   "data": "Hero__Tower04_idle0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower04_idle1.png",
+   "file": "Hero/Tower04_idle1.png",
+   "w": 325,
+   "h": 354,
+   "footX": 0.5077,
+   "data": "Hero__Tower04_idle1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower04_idle2.png",
+   "file": "Hero/Tower04_idle2.png",
+   "w": 325,
+   "h": 354,
+   "footX": 0.5077,
+   "data": "Hero__Tower04_idle2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower04_idle3.png",
+   "file": "Hero/Tower04_idle3.png",
+   "w": 325,
+   "h": 354,
+   "footX": 0.5077,
+   "data": "Hero__Tower04_idle3.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower04_attack0.png",
+   "file": "Hero/Tower04_attack0.png",
+   "w": 325,
+   "h": 354,
+   "footX": 0.5077,
+   "data": "Hero__Tower04_attack0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower04_attack1.png",
+   "file": "Hero/Tower04_attack1.png",
+   "w": 325,
+   "h": 354,
+   "footX": 0.5077,
+   "data": "Hero__Tower04_attack1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Title/Hero/Tower04_attack2.png",
+   "file": "Hero/Tower04_attack2.png",
+   "w": 325,
+   "h": 354,
+   "footX": 0.5077,
+   "data": "Hero__Tower04_attack2.png.b64"
+  }
+ ],
+ "portal": {
+  "x": 1056.0,
+  "y": 355,
+  "size": 360
+ },
+ "pad": 96
+}
