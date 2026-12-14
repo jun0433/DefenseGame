@@ -4,6 +4,8 @@
    "tower": "Tower01",
    "aims": true,
    "cosmeticInterval": 0.0,
+   "cosmeticNeedsTarget": false,
+   "nova": "",
    "levels": [
     {
      "idle": [
@@ -37,6 +39,11 @@
       -0.0275,
       -0.0825,
       -0.0344
+     ],
+     "attackDy": [
+      0.0,
+      0.0,
+      0.0
      ]
     },
     {
@@ -71,6 +78,11 @@
       -0.0275,
       -0.0825,
       -0.0344
+     ],
+     "attackDy": [
+      0.0,
+      0.0,
+      0.0
      ]
     },
     {
@@ -105,6 +117,11 @@
       -0.0275,
       -0.0825,
       -0.0344
+     ],
+     "attackDy": [
+      0.0,
+      0.0,
+      0.0
      ]
     }
    ]
@@ -113,6 +130,8 @@
    "tower": "Tower02",
    "aims": true,
    "cosmeticInterval": 0.0,
+   "cosmeticNeedsTarget": false,
+   "nova": "",
    "levels": [
     {
      "idle": [
@@ -146,6 +165,11 @@
       0.0,
       0.0275,
       0.0138
+     ],
+     "attackDy": [
+      0.0,
+      0.0,
+      0.0
      ]
     },
     {
@@ -180,6 +204,11 @@
       0.0,
       0.0275,
       0.0138
+     ],
+     "attackDy": [
+      0.0,
+      0.0,
+      0.0
      ]
     },
     {
@@ -214,14 +243,21 @@
       0.0,
       0.0275,
       0.0138
+     ],
+     "attackDy": [
+      0.0,
+      0.0,
+      0.0
      ]
     }
    ]
   },
   {
    "tower": "Tower03",
-   "aims": true,
-   "cosmeticInterval": 1.4,
+   "aims": false,
+   "cosmeticInterval": 1.6,
+   "cosmeticNeedsTarget": true,
+   "nova": "Assets/Textures/Effect/FrostNova.png",
    "levels": [
     {
      "idle": [
@@ -238,12 +274,12 @@
      "weapon": "Assets/Textures/Hero/Tower03/Lv1_weapon.png",
      "weaponFire": "Assets/Textures/Hero/Tower03/Lv1_weapon_fire.png",
      "attach": {
-      "x": 0.0138,
-      "y": 0.1325
+      "x": 0.2888,
+      "y": 0.105
      },
      "tip": {
-      "x": 0.495,
-      "y": 0.055
+      "x": 0.0138,
+      "y": 0.5362
      },
      "idleDy": [
       0.0,
@@ -252,9 +288,14 @@
       0.0138
      ],
      "attackDx": [
-      -0.0138,
-      -0.0481,
-      -0.0206
+      0.0,
+      0.0,
+      0.0
+     ],
+     "attackDy": [
+      -0.0688,
+      -0.11,
+      0.0206
      ]
     },
     {
@@ -272,12 +313,12 @@
      "weapon": "Assets/Textures/Hero/Tower03/Lv2_weapon.png",
      "weaponFire": "Assets/Textures/Hero/Tower03/Lv2_weapon_fire.png",
      "attach": {
-      "x": 0.0138,
-      "y": 0.1325
+      "x": 0.2888,
+      "y": 0.105
      },
      "tip": {
-      "x": 0.495,
-      "y": 0.055
+      "x": 0.0138,
+      "y": 0.5362
      },
      "idleDy": [
       0.0,
@@ -286,9 +327,14 @@
       0.0138
      ],
      "attackDx": [
-      -0.0138,
-      -0.0481,
-      -0.0206
+      0.0,
+      0.0,
+      0.0
+     ],
+     "attackDy": [
+      -0.0688,
+      -0.11,
+      0.0206
      ]
     },
     {
@@ -306,12 +352,12 @@
      "weapon": "Assets/Textures/Hero/Tower03/Lv3_weapon.png",
      "weaponFire": "Assets/Textures/Hero/Tower03/Lv3_weapon_fire.png",
      "attach": {
-      "x": 0.0138,
-      "y": 0.1325
+      "x": 0.2888,
+      "y": 0.105
      },
      "tip": {
-      "x": 0.495,
-      "y": 0.055
+      "x": 0.0138,
+      "y": 0.5362
      },
      "idleDy": [
       0.0,
@@ -320,9 +366,14 @@
       0.0138
      ],
      "attackDx": [
-      -0.0138,
-      -0.0481,
-      -0.0206
+      0.0,
+      0.0,
+      0.0
+     ],
+     "attackDy": [
+      -0.0688,
+      -0.11,
+      0.0206
      ]
     }
    ]
@@ -331,6 +382,8 @@
    "tower": "Tower04",
    "aims": false,
    "cosmeticInterval": 3.0,
+   "cosmeticNeedsTarget": false,
+   "nova": "",
    "levels": [
     {
      "idle": [
@@ -361,6 +414,11 @@
       0.0138
      ],
      "attackDx": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "attackDy": [
       0.0,
       0.0,
       0.0
@@ -398,6 +456,11 @@
       0.0,
       0.0,
       0.0
+     ],
+     "attackDy": [
+      0.0,
+      0.0,
+      0.0
      ]
     },
     {
@@ -429,6 +492,11 @@
       0.0138
      ],
      "attackDx": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "attackDy": [
       0.0,
       0.0,
       0.0

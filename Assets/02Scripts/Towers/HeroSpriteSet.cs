@@ -20,6 +20,7 @@ public class HeroSpriteSet : ScriptableObject
         public Vector2 tip;             // 무기 끝(총구/수정) 위치, 무기 기준
         public float[] idleDy;          // 대기 프레임별 무기 위아래 이동 (+ 아래)
         public float[] attackDx;        // 공격 프레임별 무기 반동 (- 뒤로)
+        public float[] attackDy;        // 공격 프레임별 무기 위아래 이동 (+ 아래, 서리 마녀가 지팡이를 들었다 내려찍음). 비워도 됨
     }
 
     public bool aims = true;            // 무기가 목표를 향해 회전하는지 (사제는 X)
@@ -29,6 +30,8 @@ public class HeroSpriteSet : ScriptableObject
     public float attackFps = 14f;
     [Tooltip("0보다 크면 이 간격(초)마다 공격 모션만 보여줌 (감속/버프처럼 직접 쏘지 않는 타워용)")]
     public float cosmeticInterval;
+    [Tooltip("켜면 사거리 안에 적이 있을 때만 공격 모션을 보여줌 (서리 마녀)")]
+    public bool cosmeticNeedsTarget;
     public Level[] levels;
 
     public Level Get(int levelIndex)
