@@ -121,6 +121,7 @@ GameObject:
   - component: {fileID: 224190152243426116}
   - component: {fileID: 1992566771651378403}
   - component: {fileID: 8754423300357828485}
+  - component: {fileID: 7011334051431627200}
   m_Layer: 0
   m_Name: Tower_03
   m_TagString: Tower
@@ -198,6 +199,32 @@ MonoBehaviour:
   weaponPivot: {fileID: 8950364845639682659}
   weapon: {fileID: 8693921177415402920}
   spawnPoint: {fileID: 0}
+  breathAmount: 0.035
+  breathSpeed: 2.6
+  swayAngle: 2.5
+  bodyAimShare: 0.3
+  maxBodyLean: 12
+  recoilLean: 9
+  hopHeight: 0.07
+  footHeight: 0.1
+--- !u!114 &7011334051431627200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2725592736138658982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ed7f7d32c14b4eb3f1c2ff93c53bc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrostNova
+  sprite: {fileID: -4177428740585232767, guid: 1b292b525701e6441b6e8c4d70f40e27, type: 3}
+  delay: 0.14
+  duration: 0.6
+  startSize: 0.15
+  color: {r: 1, g: 1, b: 1, a: 0.9}
+  spin: 25
 --- !u!1 &6916039285660574879
 GameObject:
   m_ObjectHideFlags: 0
@@ -224,7 +251,7 @@ Transform:
   m_GameObject: {fileID: 6916039285660574879}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0138, y: 0.1325, z: 0}
+  m_LocalPosition: {x: 0.2888, y: 0.105, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
