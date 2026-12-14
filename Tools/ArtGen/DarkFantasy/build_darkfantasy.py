@@ -37,7 +37,8 @@ S_LOCAL = TOWER_WORLD / 0.8 / 2            # box unit -> renderer-local unit
 LIFT_LOCAL = TOWER_LIFT / 0.8
 HERO_META = []
 for name, h in HEROES2.items():
-    entry = dict(tower=name, aims=h['aims'], cosmeticInterval=h['cosmetic'], levels=[])
+    entry = dict(tower=name, aims=h['aims'], cosmeticInterval=h['cosmetic'], cosmeticNeedsTarget=h.get('cosmeticNeedsTarget', False),
+                 nova=h.get('nova', ''), levels=[])
     gx, gy = h['grip']; ax, ay = h['attach']
     wpivot = [round((gx + 1) / 2, 4), round(1 - (gy + 1) / 2, 4)]
     for lv in (1, 2, 3):
@@ -56,6 +57,7 @@ for name, h in HEROES2.items():
         LV['tip'] = dict(x=round((h['tip'][0] - gx) * S_LOCAL, 4), y=round(-(h['tip'][1] - gy) * S_LOCAL, 4))
         LV['idleDy'] = [round(v * S_LOCAL, 4) for v in IDLE_DY]
         LV['attackDx'] = [round(v * S_LOCAL, 4) for v in h['kick']]
+        LV['attackDy'] = [round(v * S_LOCAL, 4) for v in h.get('lift', [0.0] * len(h['kick']))]
         entry['levels'].append(LV)
         # shop / upgrade icon: first idle frame with the weapon in its hands
         icon = idle[0].copy()
@@ -275,6 +277,24 @@ for i in range(12):
         p0 = (x - 11 * math.cos(t), y - 11 * math.sin(t)); p1 = (x + 11 * math.cos(t), y + 11 * math.sin(t))
         d.line([p0, p1], fill=INK + (255,), width=7); d.line([p0, p1], fill=(220, 244, 255, 255), width=3)
 save(img, 'Assets/Textures/SlowEffect.png')
+# frost witch nova: a ring of ice spikes over a pale frost band (FrostNova grows it to the slow range and fades it)
+def frost_nova(px=512):
+    shards, tips = [], []
+    for i in range(20):
+        a = i * math.pi / 10 + (0.08 if i % 2 else 0); r0 = 0.78; r1 = 0.98 if i % 2 == 0 else 0.9; w = 0.045
+        ca, sa = math.cos(a), math.sin(a); tx, ty = -sa, ca
+        shards.append((P((r0 * ca - w * tx, r0 * sa - w * ty), (r1 * ca, r1 * sa), (r0 * ca + w * tx, r0 * sa + w * ty), ((r0 - 0.03) * ca, (r0 - 0.03) * sa)), 'icedk'))
+        tips.append((P(((r0 + 0.02) * ca - w * 0.45 * tx, (r0 + 0.02) * sa - w * 0.45 * ty), ((r1 - 0.04) * ca, (r1 - 0.04) * sa), ((r0 + 0.02) * ca + w * 0.45 * tx, (r0 + 0.02) * sa + w * 0.45 * ty)), 'ice', ['flat']))
+        b = a + math.pi / 20; rm = 0.62
+        shards.append((P((rm * math.cos(b - 0.05), rm * math.sin(b - 0.05)), (0.74 * math.cos(b), 0.74 * math.sin(b)), (rm * math.cos(b + 0.05), rm * math.sin(b + 0.05))), 'ice'))
+    spikes = render(dict(layers=[shards, tips]), px, outline=3)
+    band = Image.new('RGBA', (px, px), (0, 0, 0, 0)); d = ImageDraw.Draw(band); h = px / 2
+    d.ellipse((h - 0.86 * h, h - 0.86 * h, h + 0.86 * h, h + 0.86 * h), fill=(168, 216, 240, 120))
+    d.ellipse((h - 0.7 * h, h - 0.7 * h, h + 0.7 * h, h + 0.7 * h), fill=(214, 236, 248, 46))
+    d.ellipse((h - 0.86 * h, h - 0.86 * h, h + 0.86 * h, h + 0.86 * h), outline=INK + (200,), width=max(2, px // 128))
+    band.alpha_composite(spikes)
+    return band
+save(frost_nova(), 'Assets/Textures/Effect/FrostNova.png', 512, [0.5, 0.5])
 # attack range: light fill + dashed rim with rune ticks (white so the scene colour tints it)
 img = Image.new('RGBA', (512, 512), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
 d.ellipse((6, 6, 506, 506), fill=(255, 255, 255, 40))

@@ -1,4 +1,4 @@
-"""Animated defenders: heavy gunner, arcane mage, frost crossbowman, priest.
+"""Animated defenders: heavy gunner, arcane mage, frost witch, priest.
 
 Each hero = body frames (idle x4, attack x3, drawn without the weapon) + a weapon part
 (normal / firing) that Unity rotates toward the target around the grip point.
@@ -77,34 +77,65 @@ def mage_weapon(lv, fire=False):
     if fire: layers.insert(0, [(star(6, 0.3, 0.1, cx + 0.12, cy), 'teal'), (star(6, 0.2, 0.07, cx + 0.12, cy, a0=0.3), 'glowC', ['flat'])])
     return dict(layers=layers)
 
-# ======================================================================= frost crossbowman (Tower03)
-def xbow_body(lv, dy=0.0, lean=0.0, extra=0.0):
-    legs = [(E(-0.18, 0.68, 0.13, 0.07), 'wood'), (E(0.16, 0.68, 0.13, 0.07), 'wood'),
-            (R(-0.24, 0.4, -0.1, 0.66), 'cloth'), (R(0.06, 0.4, 0.2, 0.66), 'cloth')]
-    cape = [(P((-0.3, -0.1), (-0.6 - extra, 0.6), (-0.2, 0.56)), 'blue')] if lv >= 3 else []
-    torso = [(P((-0.32, -0.12), (0.3, -0.12), (0.36, 0.46), (-0.38, 0.46)), 'cloak'),
-             (R(-0.38, 0.3, 0.36, 0.36), 'wood', ['flat']), (P((-0.3, -0.12), (0.28, -0.12), (0.2, 0.04), (-0.22, 0.04)), 'icedk')]
-    if lv >= 2: torso.append((P((-0.34, -0.14), (0.32, -0.14), (0.26, -0.02), (-0.28, -0.02)), 'white'))
-    if lv >= 3: torso.append((C(0.0, -0.06, 0.05), 'gold', ['flat']))
-    head = [(P((-0.26, -0.18), (-0.24, -0.52), (0.02, -0.68), (0.26, -0.5), (0.28, -0.18)), 'cloak'),
-            (C(0.04, -0.3, 0.15), 'skin'), (P((-0.1, -0.44), (0.2, -0.44), (0.22, -0.34), (-0.12, -0.34)), 'cloak', ['flat']),
-            *eyes(0.0, -0.3, 'inkm', 0.1), (P((-0.08, -0.2), (0.18, -0.2), (0.14, -0.1), (-0.06, -0.1)), 'icedk', ['flat'])]
-    return dict(layers=[pad(lv), legs, move(cape + torso, lean, dy), move(head, lean * 1.2, dy * 1.2)])
+# ======================================================================= frost witch (Tower03)
+# Reads apart from the arcane mage: wide crooked brim hat (not a narrow cone), long silver hair instead of a beard,
+# deep indigo dress with a jagged icicle hem and a frost-fur collar, and an upright crooked staff with an ice
+# cluster (the mage aims a horizontal teal staff). Area attack: she lifts the staff and slams it down while her
+# free hand throws frost; FrostNova (Unity) spreads a ring of ice over the slow area at the slam.
+def icicle_hem(x0, x1, y, n, depth, f=0.0):
+    pts = [(x0, y - 0.06)]
+    for i in range(n):
+        xa = x0 + (x1 - x0) * i / n; xb = x0 + (x1 - x0) * (i + 0.5) / n
+        pts += [(xa, y), (xb, y + depth * (1.0 if i % 2 == 0 else 0.6) + f * 0.04)]
+    return pts + [(x1, y), (x1, y - 0.06)]
 
-def xbow_weapon(lv, fire=False):
-    arm = 'gold' if lv >= 3 else 'steel'
-    bx = 0.4
-    w = [(R(-0.24, -0.05, 0.5, 0.05), 'wood'), (P((-0.24, -0.05), (-0.1, -0.05), (-0.14, 0.18), (-0.3, 0.16)), 'wood'),
-         (L(bx - 0.04, -0.36, bx + 0.06, 0.0, 0.06), arm), (L(bx + 0.06, 0.0, bx - 0.04, 0.36, 0.06), arm)]
+def witch_body(lv, dy=0.0, lean=0.0, extra=0.0):
+    a = extra                                    # 0..1 casting: free hand thrown forward-up, dress flares
+    f = 0.08 * a
+    hem = icicle_hem(-0.48 - f, 0.44 + f, 0.62, 7, 0.1, a)
+    dress = [(P((-0.26, -0.14), (0.24, -0.14), (0.44 + f, 0.62), *reversed(hem[1:-1]), (-0.48 - f, 0.62)), 'robeW'),
+             (P((-0.07, -0.1), (0.07, -0.1), (0.12, 0.6), (-0.12, 0.6)), 'icedk', ['flat']),
+             (P(*icicle_hem(-0.36 - f, 0.34 + f, 0.56, 6, 0.07, a)), 'frost', ['flat'])]
+    if lv >= 2: dress.append((R(-0.3, 0.16, 0.3, 0.22), 'steel', ['flat']))
+    if lv >= 3:
+        dress = [(P((-0.24, -0.12), (-0.66 - f * 1.6, 0.66), (-0.4, 0.58), (-0.3, 0.68)), 'icedk')] + dress
+        dress.append((star(4, 0.07, 0.025, 0.0, 0.19), 'ice'))
+    collar = [(E(0.0, -0.12, 0.3, 0.1), 'frost')]
+    if lv >= 2: collar = [(E(-0.24, -0.08, 0.16, 0.11), 'frost'), (E(0.22, -0.08, 0.16, 0.11), 'frost')] + collar
+    hair = [(P((-0.2, -0.36), (0.22, -0.36), (0.26, 0.04), (0.14, 0.1), (0.1, -0.18), (-0.1, -0.18), (-0.14, 0.1), (-0.26, 0.04)), 'hairW')]
+    face = [(E(0.0, -0.28, 0.16, 0.18), 'skinP'), *eyes(-0.06, -0.29, 'inkm', 0.12), (E(0.0, -0.18, 0.04, 0.015), 'plum', ['flat'])]
+    bangs = [(P((-0.17, -0.42), (0.18, -0.42), (0.14, -0.32), (0.04, -0.36), (-0.06, -0.31), (-0.15, -0.34)), 'hairW', ['flat'])]
+    hb = 'gold' if lv >= 3 else ('steel' if lv >= 2 else 'icedk')
+    hat = [(E(0.0, -0.44, 0.5, 0.1), 'robeW'),
+           (P((-0.26, -0.46), (0.24, -0.46), (0.14, -0.66), (0.02, -0.82), (-0.18 - 0.6 * f, -0.94), (-0.36 - f, -0.88), (-0.12, -0.74)), 'robeW'),
+           (P((-0.25, -0.5), (0.24, -0.5), (0.22, -0.56), (-0.23, -0.56)), hb, ['flat'])]
+    if lv >= 2: hat.append((star(6, 0.07, 0.03, 0.12, -0.53), 'ice'))
+    if lv >= 3: hat += [(P((x - 0.04, -0.56), (x, -0.68 - 0.04 * (i % 2)), (x + 0.04, -0.56)), 'ice') for i, x in enumerate((-0.16, -0.06, 0.04))]
+    # free (left) hand: rests at the side, thrown forward-up with a frost orb while casting
+    hx, hy = -0.36 - 0.12 * a, 0.12 - 0.5 * a
+    arm = [(L(-0.22, -0.06, hx, hy, 0.12), 'robeW'), (C(hx, hy, 0.075), 'skinP')]
+    head = hair + face + bangs + hat
+    layers = [pad(lv), dress, move(arm, lean * 0.6, dy * 0.6), move(collar, lean * 0.6, dy * 0.6), move(head, lean, dy)]   # free arm behind collar and hair
+    if a > 0.3:
+        orb = [(star(6, 0.1 + 0.08 * a, 0.04, hx - 0.02, hy - 0.12, a0=0.2), 'ice'), (C(hx - 0.02, hy - 0.12, 0.035), 'white', ['flat'])]
+        layers.append(orb)
+    return dict(layers=layers)
+
+def witch_weapon(lv, fire=False):
+    wood = 'wood' if lv == 1 else 'iron'
+    k = 0.9 + 0.1 * lv; cy = -0.66
+    staff = [(L(0.0, 0.6, 0.02, -0.5, 0.065), wood),
+             (P((0.02, -0.48), (0.16, -0.62), (0.14, -0.8), (0.0, -0.86), (-0.1, -0.78), (-0.04, -0.74), (0.06, -0.76), (0.08, -0.64), (-0.03, -0.52)), wood)]
+    if lv >= 2: staff += [(R(-0.04, -0.42, 0.06, -0.36), 'steel', ['flat']), (R(-0.04, 0.3, 0.05, 0.35), 'steel', ['flat'])]
+    if lv >= 3: staff += [(R(-0.045, -0.3, 0.065, -0.25), 'gold', ['flat'])]
+    shard = lambda x, y, w, h, t: P((x - w, y), (x + t, y - h), (x + w, y), (x, y + h * 0.3))
+    cryst = [(shard(0.03, cy + 0.04, 0.06 * k, 0.24 * k, 0.0), 'ice'),
+             (shard(-0.09 * k, cy + 0.1, 0.05 * k, 0.15 * k, -0.1), 'ice'), (shard(0.15 * k, cy + 0.1, 0.05 * k, 0.15 * k, 0.1), 'ice')]
+    layers = [staff, cryst, [(C(0.0, 0.08, 0.08), 'skinP')]]
     if fire:
-        w += [(L(bx - 0.04, -0.34, bx + 0.02, 0.0, 0.02), 'bone', ['flat']), (L(bx + 0.02, 0.0, bx - 0.04, 0.34, 0.02), 'bone', ['flat'])]
-    else:
-        w += [(L(bx - 0.04, -0.34, 0.02, 0.0, 0.02), 'bone', ['flat']), (L(0.02, 0.0, bx - 0.04, 0.34, 0.02), 'bone', ['flat']),
-              (L(0.02, 0.0, 0.6, 0.0, 0.035), 'wood', ['flat']), (P((0.58, -0.06), (0.74, 0.0), (0.58, 0.06)), 'ice')]
-    if lv >= 2: w.append((R(0.1, -0.06, 0.16, 0.06), 'gold', ['flat']))
-    hands = [(C(-0.04, 0.08, 0.08), 'skin'), (C(0.24, 0.06, 0.07), 'skin')]
-    layers = [w, hands]
-    if fire: layers.append([(star(6, 0.2, 0.07, 0.72, 0), 'ice'), (C(0.72, 0, 0.05), 'white', ['flat'])])
+        r = 0.26 + 0.02 * lv
+        layers.insert(0, [(star(8, r, r * 0.3, 0.02, cy + 0.02), 'icedk'), (star(8, r * 0.7, r * 0.22, 0.02, cy + 0.02, a0=0.2), 'ice', ['flat'])] + [(star(6, 0.05, 0.02, 0.02 + 0.3 * dx, cy - 0.06 + 0.2 * dy_), 'white', ['flat']) for dx, dy_ in ((-1, 0.2), (1, -0.1), (0.6, 0.9), (-0.7, -0.8))])
+        layers.insert(2, [(C(0.03, cy - 0.04, 0.06), 'white', ['flat'])])
     return dict(layers=layers)
 
 # ======================================================================= priest (Tower04)
@@ -134,13 +165,16 @@ def priest_weapon(lv, fire=False):
 
 HEROES2 = {
     # tower: body fn, weapon fn, attach point on body, grip point in weapon drawing, muzzle/tip in weapon drawing,
-    #        aims at target, attack poses [(dy, lean, extra)] x3, weapon kick per attack frame, cosmetic attack interval (0 = only real attacks)
+    #        aims at target, attack poses [(dy, lean, extra)] x3, weapon kick (x) and optional lift (y, + down) per attack frame,
+    #        cosmetic attack interval (0 = only real attacks), cosmeticNeedsTarget (only cast with an enemy in range),
+    #        nova = ground ring sprite spread over the tower range on each attack (FrostNova component)
     'Tower01': dict(body=gunner_body, weapon=gunner_weapon, attach=(0.0, 0.2), grip=(0.0, 0.2), tip=(0.74, 0.12), aims=True,
                     poses=[(0.0, -0.03, 0), (0.0, -0.08, 0), (0.0, -0.04, 0)], kick=[-0.04, -0.12, -0.05], cosmetic=0.0),
     'Tower02': dict(body=mage_body, weapon=mage_weapon, attach=(0.12, 0.1), grip=(0.12, 0.1), tip=(0.84, 0.1), aims=True,
                     poses=[(0.0, -0.02, 0.06), (0.0, 0.02, 0.12), (0.0, 0.0, 0.06)], kick=[0.0, 0.04, 0.02], cosmetic=0.0),
-    'Tower03': dict(body=xbow_body, weapon=xbow_weapon, attach=(0.02, 0.08), grip=(0.02, 0.08), tip=(0.74, 0.0), aims=True,
-                    poses=[(0.0, -0.02, 0.03), (0.0, -0.05, 0.06), (0.0, -0.02, 0.03)], kick=[-0.02, -0.07, -0.03], cosmetic=1.4),
+    'Tower03': dict(body=witch_body, weapon=witch_weapon, attach=(0.42, 0.12), grip=(0.0, 0.08), tip=(0.02, -0.7), aims=False,
+                    poses=[(0.0, 0.0, 0.45), (-0.03, 0.0, 1.0), (0.02, 0.0, 0.75)], kick=[0.0, 0.0, 0.0], lift=[-0.1, -0.16, 0.03],
+                    cosmetic=1.6, cosmeticNeedsTarget=True, nova='Assets/Textures/Effect/FrostNova.png'),
     'Tower04': dict(body=priest_body, weapon=priest_weapon, attach=(0.42, 0.1), grip=(0.0, 0.08), tip=(0.0, -0.62), aims=False,
                     poses=[(0.0, 0.0, 0.5), (-0.02, 0.0, 1.0), (-0.01, 0.0, 1.0)], kick=[0.0, 0.0, 0.0], cosmetic=3.0),
 }

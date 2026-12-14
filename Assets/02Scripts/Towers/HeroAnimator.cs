@@ -54,6 +54,9 @@ public class HeroAnimator : MonoBehaviour
 
     public HeroSpriteSet Set => set;
 
+    /// <summary>공격 모션을 시작할 때마다 (실제 공격 + 감속/버프 타워의 모션). FrostNova 가 듣고 서리 고리를 퍼뜨림</summary>
+    public event System.Action Attacked;
+
     private void Awake()
     {
         tower = GetComponent<TowerWeapon>();
@@ -81,13 +84,14 @@ public class HeroAnimator : MonoBehaviour
         hopVel = 0f;
     }
 
-    /// <summary>한 번 쏘는 공격 (대포, 석궁)</summary>
+    /// <summary>한 번 쏘는 공격 (대포, 서리 마녀의 내려찍기)</summary>
     public void PlayAttack()
     {
         attackTime = 0f;
         lastAttackFrame = -1;
         squashVel -= 1.6f;      // 쏘기 전 웅크림
         leanVel += 40f;         // 앞으로 살짝
+        Attacked?.Invoke();
     }
 
     /// <summary>계속 쏘는 공격 (레이저). 켜져 있는 동안 발사 자세 유지</summary>
@@ -109,7 +113,7 @@ public class HeroAnimator : MonoBehaviour
         if (set.cosmeticInterval > 0f && attacker == null)
         {
             cosmeticTimer -= dt;
-            bool needsTarget = set.aims;
+            bool needsTarget = set.aims || set.cosmeticNeedsTarget;
             if (cosmeticTimer <= 0f && (!needsTarget || target != null))
             {
                 cosmeticTimer = set.cosmeticInterval;
@@ -267,7 +271,9 @@ public class HeroAnimator : MonoBehaviour
         weapon.sortingLayerID = body.sortingLayerID;
         weapon.sortingOrder = body.sortingOrder + 1;
 
-        float dy = attackFrame < 0 && lv.idleDy != null && lv.idleDy.Length > idleFrame ? lv.idleDy[idleFrame] : 0f;
+        float dy = attackFrame < 0
+            ? (lv.idleDy != null && lv.idleDy.Length > idleFrame ? lv.idleDy[idleFrame] : 0f)
+            : (lv.attackDy != null && lv.attackDy.Length > attackFrame ? lv.attackDy[attackFrame] : 0f);
         float kick = attackFrame >= 0 && lv.attackDx != null && lv.attackDx.Length > attackFrame ? lv.attackDx[attackFrame] : 0f;
         weaponPivot.localPosition = new Vector3((lv.attach.x + kick) * side, lv.attach.y - dy, 0f);
         weaponPivot.localScale = new Vector3(side, 1f, 1f);
