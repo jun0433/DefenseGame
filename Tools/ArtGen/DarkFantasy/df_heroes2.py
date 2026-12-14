@@ -115,7 +115,7 @@ def witch_body(lv, dy=0.0, lean=0.0, extra=0.0):
     hx, hy = -0.36 - 0.12 * a, 0.12 - 0.5 * a
     arm = [(L(-0.22, -0.06, hx, hy, 0.12), 'robeW'), (C(hx, hy, 0.075), 'skinP')]
     head = hair + face + bangs + hat
-    layers = [pad(lv), dress, move(collar, lean * 0.6, dy * 0.6), move(head, lean, dy), move(arm, lean * 0.6, dy * 0.6)]
+    layers = [pad(lv), dress, move(arm, lean * 0.6, dy * 0.6), move(collar, lean * 0.6, dy * 0.6), move(head, lean, dy)]   # free arm behind collar and hair
     if a > 0.3:
         orb = [(star(6, 0.1 + 0.08 * a, 0.04, hx - 0.02, hy - 0.12, a0=0.2), 'ice'), (C(hx - 0.02, hy - 0.12, 0.035), 'white', ['flat'])]
         layers.append(orb)
