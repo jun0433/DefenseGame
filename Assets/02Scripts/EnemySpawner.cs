@@ -82,6 +82,7 @@ public class EnemySpawner : Singleton<EnemySpawner>
     private Enemy SpawnOnPath(GameObject prefab, float hp, float speed, float gold, float scale, float childHp)
     {
         var clone = PoolManager.Instance.Spawn(prefab, wayPoints[0].position, Quaternion.identity);
+        SpawnPortal.NotifySpawn(wayPoints[0].position);   // 블랙홀이 크게 일렁임
         Enemy enemy = clone.GetComponent<Enemy>();
 
         enemy.ApplyWaveModifiers(hp, speed, gold, scale, childHp);

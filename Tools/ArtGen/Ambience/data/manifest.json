@@ -1,0 +1,147 @@
+{
+ "items": [
+  {
+   "path": "Assets/Textures/Ambience/Portal_Swirl.png",
+   "file": "Portal_Swirl.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 256,
+   "h": 256,
+   "data": "Portal_Swirl.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Veil.png",
+   "file": "Portal_Veil.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 256,
+   "h": 256,
+   "data": "Portal_Veil.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Ring.png",
+   "file": "Portal_Ring.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 256,
+   "h": 256,
+   "data": "Portal_Ring.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Core.png",
+   "file": "Portal_Core.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 256,
+   "h": 256,
+   "data": "Portal_Core.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Eyes.png",
+   "file": "Portal_Eyes.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 96,
+   "h": 48,
+   "data": "Portal_Eyes.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Shard0.png",
+   "file": "Portal_Shard0.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 48,
+   "h": 48,
+   "data": "Portal_Shard0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Shard1.png",
+   "file": "Portal_Shard1.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 48,
+   "h": 48,
+   "data": "Portal_Shard1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Shard2.png",
+   "file": "Portal_Shard2.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 48,
+   "h": 48,
+   "data": "Portal_Shard2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Portal_Mote.png",
+   "file": "Portal_Mote.png",
+   "ppu": 256,
+   "wrap": "clamp",
+   "w": 24,
+   "h": 24,
+   "data": "Portal_Mote.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Ground_Wall_0.png",
+   "file": "Ground_Wall_0.png",
+   "ppu": 128,
+   "wrap": "clamp",
+   "w": 128,
+   "h": 128,
+   "data": "Ground_Wall_0.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Ground_Wall_1.png",
+   "file": "Ground_Wall_1.png",
+   "ppu": 128,
+   "wrap": "clamp",
+   "w": 128,
+   "h": 128,
+   "data": "Ground_Wall_1.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Ground_Wall_2.png",
+   "file": "Ground_Wall_2.png",
+   "ppu": 128,
+   "wrap": "clamp",
+   "w": 128,
+   "h": 128,
+   "data": "Ground_Wall_2.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Ground_Wall_3.png",
+   "file": "Ground_Wall_3.png",
+   "ppu": 128,
+   "wrap": "clamp",
+   "w": 128,
+   "h": 128,
+   "data": "Ground_Wall_3.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Ground_Wall_4.png",
+   "file": "Ground_Wall_4.png",
+   "ppu": 128,
+   "wrap": "clamp",
+   "w": 128,
+   "h": 128,
+   "data": "Ground_Wall_4.png.b64"
+  },
+  {
+   "path": "Assets/Textures/Ambience/Floor_Fog.png",
+   "file": "Floor_Fog.png",
+   "ppu": 128,
+   "wrap": "repeat",
+   "w": 1024,
+   "h": 192,
+   "data": "Floor_Fog.png.b64"
+  }
+ ],
+ "wallFrames": [
+  "Assets/Textures/Ambience/Ground_Wall_0.png",
+  "Assets/Textures/Ambience/Ground_Wall_1.png",
+  "Assets/Textures/Ambience/Ground_Wall_2.png",
+  "Assets/Textures/Ambience/Ground_Wall_3.png",
+  "Assets/Textures/Ambience/Ground_Wall_4.png"
+ ],
+ "wallStillFrame": 1
+}
