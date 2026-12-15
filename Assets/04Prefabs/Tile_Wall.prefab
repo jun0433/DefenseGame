@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2590633617824652004}
   - component: {fileID: 9013993815378132758}
   - component: {fileID: 7857871494355401887}
+  - component: {fileID: 8647928903398875606}
   m_Layer: 0
   m_Name: Tile_Wall
   m_TagString: Tile
@@ -83,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: df7a9270a5273d64eacfd0a228e78a1b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 933166ac29ec49d44af5fbf0f15f84fb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -127,3 +128,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bef571f63c2ffcb42a681c54f236758d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
+--- !u!114 &8647928903398875606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220123124164135861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ebc9cb26f74ea5a0e0f64940ab5fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TileSway
+  frames:
+  - {fileID: 21300000, guid: 6d1be81b8e0e4cc4c80a731cdad024f2, type: 3}
+  - {fileID: 21300000, guid: 933166ac29ec49d44af5fbf0f15f84fb, type: 3}
+  - {fileID: 21300000, guid: 1e51d8c70e022ca4a8cbe90c6e7ce00c, type: 3}
+  - {fileID: 21300000, guid: 0e56b7da01bfd4a43b67a06eab8aa876, type: 3}
+  - {fileID: 21300000, guid: 7d7a7c4b14f7bb447989a2d7162e257a, type: 3}
+  stillFrame: 1
+  speed: 1.7
+  waveX: 0.6
+  waveY: 0.25
+  gustSpeed: 0.37
+  gustMin: 0.3
+  strength: 1
