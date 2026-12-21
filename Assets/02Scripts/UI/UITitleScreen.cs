@@ -2,13 +2,14 @@ using UnityEngine;
 using TMPro;
 
 /// <summary>
-/// íƒ€ì´í‹€ í™”ë©´. ì”¬ì— ì´ ì»´í¬ë„ŒíŠ¸ê°€ ìžˆìœ¼ë©´ ê²Œìž„ì€ íƒ€ì´í‹€ ìƒíƒœë¡œ ì‹œìž‘í•¨ (GameManager ì°¸ê³ ).
-/// PLAY â†’ ê²Œìž„ ì¤€ë¹„ ìƒíƒœ, QUIT â†’ ì¢…ë£Œ. ìµœê³  ê¸°ë¡(ë„ë‹¬ ì›¨ì´ë¸Œ) í‘œì‹œ.
+/// Å¸ÀÌÆ² È­¸é. ¾À¿¡ ÀÌ ÄÄÆ÷³ÍÆ®°¡ ÀÖÀ¸¸é °ÔÀÓÀº Å¸ÀÌÆ² »óÅÂ·Î ½ÃÀÛÇÔ (GameManager Âü°í).
+/// PLAY ¡æ °ÔÀÓ ÁØºñ »óÅÂ, QUIT ¡æ Á¾·á. ÃÖ°í ±â·Ï(µµ´Þ ¿þÀÌºê) Ç¥½Ã.
 /// </summary>
 public class UITitleScreen : MonoBehaviour
 {
-    [SerializeField] private GameObject root;               // íƒ€ì´í‹€ íŒ¨ë„ (ë¹„ì›Œë‘ë©´ ìžê¸° ìžì‹ )
+    [SerializeField] private GameObject root;               // Å¸ÀÌÆ² ÆÐ³Î (ºñ¿öµÎ¸é ÀÚ±â ÀÚ½Å)
     [SerializeField] private TextMeshProUGUI bestWaveText;  // "BEST: WAVE 12"
+
 
     private void Awake()
     {
@@ -52,7 +53,7 @@ public class UITitleScreen : MonoBehaviour
         }
     }
 
-    // ë²„íŠ¼ OnClick
+    // ¹öÆ° OnClick
     public void OnClickPlay() => GameManager.Instance.StartGame();
     public void OnClickQuit() => GameManager.Instance.QuitGame();
 }

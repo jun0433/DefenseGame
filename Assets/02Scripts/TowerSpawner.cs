@@ -24,6 +24,14 @@ public class TowerSpawner : Singleton<TowerSpawner>
     {
         if (!GameManager.Instance.IsPlaying) return;
 
+        // 같은 타워 버튼을 다시 누르면 건설 취소
+        if (isOnTowerButton && towerType == type)
+        {
+            CancelBuild();
+            AudioManager.Play(SFX.Sell);
+            return;
+        }
+
         // 이미 건설 모드면 이전 선택을 취소하고 새 타워로 교체
         if (isOnTowerButton) CancelBuild();
 

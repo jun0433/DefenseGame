@@ -22,6 +22,33 @@ public static class UITextFit
         if (text.overflowMode == TextOverflowModes.Overflow) text.overflowMode = TextOverflowModes.Truncate;
     }
 
+    /// <summary>
+    /// 글자의 기본 폰트에 c(예: ★)가 없으면, 그 글자를 가진 Fallback 폰트를 기본 폰트로 바꿈.
+    /// Fallback 글자는 따로 만든 보조 메쉬(SubMesh)로 그려지는데, 글자가 사라졌다 다시 생기면
+    /// 보조 메쉬가 안 살아나서 글자가 안 보이는 경우가 있어서, 아예 기본 폰트로 그리게 함.
+    /// </summary>
+    public static void UseFontWith(TMP_Text text, char c)
+    {
+        if (text == null || text.font == null) return;
+        if (text.font.HasCharacter(c, false, true)) return;
+
+        TMP_FontAsset found = Find(text.font.fallbackFontAssetTable, c);
+        if (found == null) found = Find(TMP_Settings.fallbackFontAssets, c);
+        if (found == null) return;
+
+        var style = text.fontStyle;
+        text.font = found;
+        text.fontStyle = style;
+    }
+
+    private static TMP_FontAsset Find(System.Collections.Generic.List<TMP_FontAsset> fonts, char c)
+    {
+        if (fonts == null) return null;
+        foreach (var f in fonts)
+            if (f != null && f.HasCharacter(c, false, true)) return f;
+        return null;
+    }
+
     /// <summary>root 아래의 모든 글자에 적용 (꺼진 오브젝트 포함)</summary>
     public static void FitAll(Transform root, float minRatio = 0.45f)
     {

@@ -19,6 +19,23 @@ public class UITowerShopCard : MonoBehaviour
     public int Cost => towerTemplate != null && towerTemplate.weapon != null && towerTemplate.weapon.Length > 0
         ? towerTemplate.weapon[0].cost : 0;
 
+    private void Awake()
+    {
+        // 이름/설명 칸이 카드 오른쪽 테두리까지 닿아 있어서, 오른쪽에 여백을 줘 글자가 테두리 안에서 줄어들게 함
+        foreach (var t in GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (t == priceText) continue;
+            var m = t.margin;
+            t.margin = new Vector4(m.x, m.y, Mathf.Max(m.z, 16f), m.w);
+            if (!t.enableAutoSizing)
+            {
+                t.fontSizeMax = t.fontSize;
+                t.fontSizeMin = Mathf.Max(10f, t.fontSize * 0.5f);
+                t.enableAutoSizing = true;
+            }
+        }
+    }
+
     private void OnEnable()
     {
         PlayerGold.Instance.OnGoldChanged += Refresh;

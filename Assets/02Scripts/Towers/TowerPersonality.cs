@@ -69,10 +69,10 @@ public static class TowerPersonality
     }
 
     /// <summary>정보 창에 표시할 한 줄 (색 포함, 현재 언어)</summary>
-    public static string Label(Personality p)
+    public static string Label(Personality p, int descSizePercent = 80)
     {
         var info = Get(p);
         string hex = ColorUtility.ToHtmlStringRGB(info.color);
-        return $"<color=#{hex}>{Loc.T(info.name)}</color> <size=80%><color=#B9C8D2>{Loc.T(info.description)}</color></size>";
+        return $"<color=#{hex}>{Loc.T(info.name)}</color> <size={descSizePercent}%><color=#B9C8D2>{Loc.T(info.description)}</color></size>";
     }
 }

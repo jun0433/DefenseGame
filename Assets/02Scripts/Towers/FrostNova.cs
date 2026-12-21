@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// 서리 마녀(감속 타워)가 지팡이를 내려찍을 때 발밑에서 얼음 고리가 감속 범위 끝까지 퍼지며 사라지는 연출.
-/// HeroAnimator.Attacked 를 듣고 재생. 감속 자체는 Slow(트리거)가 담당하므로 순수 연출.
+/// SlowTower.FrostbiteTick(동상 갈래가 피해를 준 순간)을 듣고 재생. 기본 감속 모션에서는 나오지 않음.
 /// 메뉴 Tools > DefenseGame > Apply Dark Fantasy Art (또는 Apply Frost Witch) 가 Tower_03 에 붙여줌.
 /// </summary>
 public class FrostNova : MonoBehaviour
@@ -22,17 +22,25 @@ public class FrostNova : MonoBehaviour
     private float[] age;
     private float pending = -1f;
 
+    private SlowTower slowTower;
+
     private void Awake()
     {
         hero = GetComponent<HeroAnimator>();
         tower = GetComponent<TowerWeapon>();
+        slowTower = tower as SlowTower;
         body = GetComponentInChildren<SpriteRenderer>();
     }
 
-    private void OnEnable() { if (hero != null) hero.Attacked += OnAttacked; }
-    private void OnDisable() { if (hero != null) hero.Attacked -= OnAttacked; }
+    // 가시 고리는 동상 갈래로 피해를 줄 때만 (기본 감속 모션에서는 나오지 않음)
+    private void OnEnable() { if (slowTower != null) slowTower.FrostbiteTick += OnFrostbite; }
+    private void OnDisable() { if (slowTower != null) slowTower.FrostbiteTick -= OnFrostbite; }
 
-    private void OnAttacked() => pending = delay;
+    private void OnFrostbite()
+    {
+        pending = delay;                         // 내려찍는 프레임에 맞춰 퍼짐
+        if (hero != null) hero.PlayAttack();   // 피해 순간에 맞춰 지팡이 내려찍기 모션도 같이
+    }
 
     private void Update()
     {

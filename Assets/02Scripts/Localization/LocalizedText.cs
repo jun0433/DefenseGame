@@ -70,8 +70,11 @@ public class LocalizedText : MonoBehaviour
             foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
             {
                 if (t.GetComponent<LocalizedText>() != null) continue;
-                if (!Loc.HasKey(t.text)) continue;
-                t.gameObject.AddComponent<LocalizedText>().Init(t.text);
+                string english = t.text;
+                if (!Loc.HasKey(english)) continue;
+                // 주의: AddComponent 하는 순간 (켜진 오브젝트면) OnEnable 에서 이미 번역되므로,
+                // 영어 원문을 미리 받아 둔 값으로 Init 해야 키가 한국어로 바뀌어 버리지 않음
+                t.gameObject.AddComponent<LocalizedText>().Init(english);
             }
         }
     }

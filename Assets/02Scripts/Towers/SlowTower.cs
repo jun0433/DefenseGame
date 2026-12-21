@@ -39,13 +39,26 @@ public class SlowTower : TowerWeapon
         if (slowArea != null && baseRange > 0f) slowArea.localScale = baseAreaScale * (Range / baseRange);
     }
 
+    [SerializeField]
+    private float dotInterval = 1f; // 동상 피해 간격 (초). 초당 피해량은 같고, 이 간격마다 한 번에 줌
+
+    private float dotTimer;
+
+    /// <summary>동상 피해를 실제로 준 순간 (적이 하나 이상 맞았을 때). FrostNova 가 듣고 가시 고리를 퍼뜨림</summary>
+    public event System.Action FrostbiteTick;
+
     private void Update()
     {
-        if (Dot <= 0f) return;
+        if (Dot <= 0f) { dotTimer = 0f; return; }
+
+        dotTimer += Time.deltaTime;
+        if (dotTimer < dotInterval) return;
+        dotTimer -= dotInterval;
 
         float rangeSqr = Range * Range;
-        float damage = Dot * Time.deltaTime;
+        float damage = Dot * dotInterval;
         var enemies = EnemySpawner.Instance.EnemyList;
+        bool hit = false;
 
         // 피해로 적이 죽으면 목록에서 빠지므로 뒤에서부터 순회
         for (int i = enemies.Count - 1; i >= 0; --i)
@@ -55,6 +68,9 @@ public class SlowTower : TowerWeapon
             if (!enemy.IsAlive) continue;
             if ((enemy.transform.position - transform.position).sqrMagnitude > rangeSqr) continue;
             enemy.HP.TakeDamage(damage);
+            hit = true;
         }
+
+        if (hit) FrostbiteTick?.Invoke();
     }
 }

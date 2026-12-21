@@ -59,6 +59,12 @@ public class UIGameFlow : MonoBehaviour
             var canvas = GetComponentInParent<Canvas>();
             UITextFit.FitAll(canvas != null ? canvas.rootCanvas.transform : transform.parent);
         }
+        // START WAVE 글자가 버튼 오른쪽 테두리를 넘지 않게 여백
+        if (startLabel != null)
+        {
+            var m = startLabel.margin;
+            startLabel.margin = new Vector4(m.x, m.y, Mathf.Max(m.z, 18f), m.w);
+        }
 
         var gm = GameManager.Instance;
         HandleSpeedChanged(gm.GameSpeed);
