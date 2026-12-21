@@ -18,6 +18,7 @@ public class UIOnOffSwitch : MonoBehaviour
 
     private bool isOn;
     public bool IsOn => isOn;
+    public Sprite OnSprite => onSprite;
 
     public event Action<bool> OnValueChanged;
 
