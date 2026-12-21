@@ -49,6 +49,9 @@ public class UISettingsPanel : MonoBehaviour
 
     private void Awake()
     {
+        FixMissingIcons();
+        EnsureLanguageRow();
+
         if (openButton != null) openButton.onClick.AddListener(Open);
         if (closeButton != null) closeButton.onClick.AddListener(Close);
         if (okButton != null) okButton.onClick.AddListener(Close);
@@ -90,6 +93,84 @@ public class UISettingsPanel : MonoBehaviour
     private void Update()
     {
         if (IsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
+    }
+
+    // ------------------------------------------------------------------ 씬 보정
+    // 톱니바퀴 / 슬라이더 손잡이 PNG 가 없는 PC 에서도 보이도록, 비어 있으면 코드로 그린 아이콘을 넣음
+    private void FixMissingIcons()
+    {
+        if (openButton != null)
+        {
+            var img = openButton.targetGraphic as Image;
+            if (img == null) img = openButton.GetComponent<Image>();
+            if (img != null && img.sprite == null)
+            {
+                img.sprite = UIGeneratedIcons.Gear;
+                img.type = Image.Type.Simple;
+                img.preserveAspect = true;
+            }
+        }
+        foreach (var slider in new[] { bgmSlider, sfxSlider, strengthSlider })
+        {
+            if (slider == null || slider.handleRect == null) continue;
+            var img = slider.handleRect.GetComponent<Image>();
+            if (img != null && img.sprite == null)
+            {
+                img.sprite = UIGeneratedIcons.Knob;
+                img.type = Image.Type.Simple;
+                img.preserveAspect = true;
+            }
+        }
+    }
+
+    // 언어 줄이 없는 씬이면 화면 흔들림 줄을 복사해서 맨 아래에 언어 줄을 만듦
+    private void EnsureLanguageRow()
+    {
+        if (languageButton != null || windowFrame == null || shakeSwitch == null) return;
+        var sourceRow = shakeSwitch.transform.parent as RectTransform;
+        if (sourceRow == null) return;
+
+        // 맨 아래 줄 아래로 한 줄 추가할 자리 계산 (창 위쪽 기준 좌표)
+        float lowest = 0f;
+        foreach (RectTransform child in windowFrame)
+        {
+            bool isRow = child.name.StartsWith("HUD_Row") || child.name == "HUD_StrengthRow";
+            if (child.anchorMin.y < 0.99f || !isRow) continue;
+            lowest = Mathf.Min(lowest, child.anchoredPosition.y - child.rect.height);
+        }
+        float y = lowest - 18f;
+        windowFrame.sizeDelta += new Vector2(0f, 90f);
+
+        var row = (RectTransform)Instantiate(sourceRow.gameObject, windowFrame).transform;
+        row.name = "HUD_RowLanguage";
+        row.anchoredPosition = new Vector2(sourceRow.anchoredPosition.x, y);
+
+        var label = row.Find("HUD_Label") != null ? row.Find("HUD_Label").GetComponent<TextMeshProUGUI>() : null;
+        if (label != null) label.text = Loc.T("LANGUAGE");
+        var localized = label != null ? label.GetComponent<LocalizedText>() : null;
+        if (localized != null) localized.Init("LANGUAGE");
+        else if (label != null) label.gameObject.AddComponent<LocalizedText>().Init("LANGUAGE");
+
+        var sw = row.GetComponentInChildren<UIOnOffSwitch>(true);
+        if (sw == null) return;
+        var btnGO = sw.gameObject;
+        var greenSprite = sw.OnSprite;      // 화면 흔들림 스위치의 ON(초록) 모양
+        DestroyImmediate(sw);
+        btnGO.name = "HUD_LanguageButton";
+        var rt = (RectTransform)btnGO.transform;
+        rt.sizeDelta = new Vector2(230f, rt.sizeDelta.y);
+
+        languageButton = btnGO.GetComponent<Button>();
+        languageButton.onClick.RemoveAllListeners();
+        var img = btnGO.GetComponent<Image>();
+        if (img != null)
+        {
+            if (greenSprite != null) img.sprite = greenSprite;
+            img.color = new Color(0.75f, 0.9f, 1f);
+        }
+        languageValueText = btnGO.GetComponentInChildren<TextMeshProUGUI>(true);
+        var valueLoc = languageValueText != null ? languageValueText.GetComponent<LocalizedText>() : null;
+        if (valueLoc != null) Destroy(valueLoc);
     }
 
     // ------------------------------------------------------------------ Open / Close
