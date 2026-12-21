@@ -56,6 +56,32 @@ public static class TitleScreenBuilder
         Debug.Log("[Title] 타이틀 화면을 적용했습니다. 씬을 저장하고 Assets/Textures/Title 의 PNG 를 커밋하세요.");
     }
 
+    /// <summary>로고 PNG(영문/한글)만 다시 풀고 Title_Logo 크기를 새 비율에 맞춤. 나머지 타이틀 화면은 그대로.</summary>
+    [MenuItem("Tools/DefenseGame/Apply Title Logo only")]
+    public static void ApplyLogoOnly()
+    {
+        string root = Path.GetDirectoryName(Application.dataPath);
+        string manifestPath = Path.Combine(root, DataDir, "manifest.json");
+        if (!File.Exists(manifestPath)) { Debug.LogError("[Title] manifest.json 을 찾지 못했습니다: " + manifestPath); return; }
+        var man = JsonUtility.FromJson<Manifest>(File.ReadAllText(manifestPath));
+        man.items = Array.FindAll(man.items, it => it.file.StartsWith("Logo_", StringComparison.Ordinal));
+        WriteTextures(root, man);
+
+        var canvasGO = GameObject.Find("Canvas");
+        var title = canvasGO != null ? Find(canvasGO.transform, "UI_Title") : null;
+        var logo = title != null ? title.Find("Title_Logo") as RectTransform : null;
+        var en = ItemOf(man, "Logo_EN.png");
+        if (logo != null && en != null)
+        {
+            Undo.RecordObject(logo, "Apply Title Logo");
+            logo.sizeDelta = new Vector2(logo.sizeDelta.x, logo.sizeDelta.x * en.h / en.w);
+            var img = logo.GetComponent<Image>();
+            if (img != null) { img.sprite = S("Logo_EN.png"); img.preserveAspect = true; EditorUtility.SetDirty(img); }
+            EditorSceneManager.MarkSceneDirty(logo.gameObject.scene);
+        }
+        Debug.Log("[Title] 로고를 다시 적용했습니다. Assets/Textures/Title/Logo_EN.png, Logo_KO.png 를 커밋하세요" + (logo != null ? " (씬도 저장)." : "."));
+    }
+
     // ------------------------------------------------------------------ textures
     static void WriteTextures(string root, Manifest man)
     {

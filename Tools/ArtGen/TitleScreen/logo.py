@@ -96,32 +96,46 @@ def build(lang='en', out_w=1400, out_h=600):
 
     # ---- words
     if lang == 'en':
-        big = text_mask('GAMBLER', F('CinzelDecorative-Black.ttf'), 250 * SS, tracking=4 * SS)
-        small = text_mask('DEFENSE', F('CinzelDecorative-Bold.ttf'), 108 * SS, tracking=34 * SS)
+        big = arc_text_mask('GAMBLER', F('CinzelDecorative-Black.ttf'), 250 * SS, tracking=4 * SS, bend=34 * SS,
+                            scales=[1.08, 0.96, 0.96, 0.96, 0.96, 0.96, 1.04])
+        small = text_mask('DEFENSE', F('CinzelDecorative-Bold.ttf'), 120 * SS, tracking=30 * SS)
     else:
-        big = text_mask('갬블러', F('BlackHanSans-Regular.ttf'), 250 * SS, tracking=10 * SS)
-        small = text_mask('디펜스', F('BlackHanSans-Regular.ttf'), 118 * SS, tracking=50 * SS)
-    def place(m, cy, maxw):
+        # Song Myung: brush-like serif strokes (softer than a block gothic), set on a gentle arch
+        big = arc_text_mask('갬블러', F('SongMyung-Regular.ttf'), 260 * SS, tracking=10 * SS, bend=26 * SS,
+                            scales=[1.06, 0.97, 1.0])
+        small = text_mask('디펜스', F('SongMyung-Regular.ttf'), 130 * SS, tracking=40 * SS)
+    def place(m, cy, maxw, maxh=None):
         ys, xs = np.nonzero(m); m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-        if m.shape[1] > maxw:
-            k = maxw / m.shape[1]
+        k = min(1.0, maxw / m.shape[1], (maxh / m.shape[0]) if maxh else 1.0)
+        if k < 1.0:
             m = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize((int(m.shape[1] * k), int(m.shape[0] * k)), Image.LANCZOS)) > 127
         out = np.zeros((H, W), bool); h, w = m.shape
         x0, y0 = (W - w) // 2, int(cy - h / 2)
         out[y0:y0 + h, x0:x0 + w] = m
         return out
     bigm = place(big, H * 0.36, W * 0.74)
-    smallm = place(small, rcy + 2 * SS, W * 0.44)
-    layer(smallm, (GOLD['base'], GOLD['light'], GOLD['dark']), seed=6, width=6 * SS, bevel=3 * SS, shadow=False)
+    smallm = place(small, (sy0 + sy1) / 2, W * 0.4, maxh=(sy1 - sy0) - 22 * SS)
+    layer(smallm, (GOLD['base'], GOLD['light'], GOLD['dark']), seed=6, width=6 * SS, bevel=4 * SS, shadow=False, smooth=True)
     # thick double outline for the main word: ink, then dark bronze, then ink
     rgb, A = over(rgb, A, np.zeros((H, W, 3)) + INK, outline_alpha(np.roll(np.roll(bigm, 10 * SS, 0), 7 * SS, 1), 15 * SS) * 0.6)
     rgb, A = over(rgb, A, np.zeros((H, W, 3)) + INK, outline_alpha(bigm, 15 * SS))
     rgb, A = over(rgb, A, np.zeros((H, W, 3)) + hexc('#5a3418'), outline_alpha(bigm, 9 * SS))
     rgb, A = over(rgb, A, np.zeros((H, W, 3)) + INK, outline_alpha(bigm, 4 * SS))
-    rgb, A = over(rgb, A, shade(bigm, GOLD['base'], GOLD['light'], GOLD['dark'], seed=7, bands=(0.34, 0.62), bevel=6 * SS, rim_px=3 * SS), bigm.astype(np.float32))
+    rgb, A = over(rgb, A, shade(bigm, GOLD['base'], GOLD['light'], GOLD['dark'], seed=7, bands=(0.3, 0.6), bevel=9 * SS, rim_px=3 * SS, smooth=True, band_curve=0.09), bigm.astype(np.float32))
     img = to_img(rgb, A).resize((out_w, out_h), Image.LANCZOS)
     bb = img.getbbox(); return img.crop((max(0, bb[0] - 6), max(0, bb[1] - 6), min(out_w, bb[2] + 6), min(out_h, bb[3] + 6)))
 
 if __name__ == '__main__':
+    # rebuild only the logo: refresh data/Logo_*.png.b64 and their sizes in data/manifest.json
+    import base64, io, json
+    data = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+    man_path = os.path.join(data, 'manifest.json')
+    man = json.load(open(man_path))
     for lang in ('en', 'ko'):
-        build(lang).save(f'logo_{lang}.png')
+        img = build(lang); buf = io.BytesIO(); img.save(buf, 'PNG')
+        name = f'Logo_{lang.upper()}.png'
+        with open(os.path.join(data, name + '.b64'), 'w') as f: f.write(base64.b64encode(buf.getvalue()).decode())
+        for it in man['items']:
+            if it['file'] == name: it['w'], it['h'] = img.width, img.height
+        print(name, img.size)
+    with open(man_path, 'w') as f: json.dump(man, f, indent=1)

@@ -2,7 +2,7 @@
 import os, urllib.request
 BASE = 'https://raw.githubusercontent.com/google/fonts/main/ofl/'
 FILES = ['cinzeldecorative/CinzelDecorative-Black.ttf', 'cinzeldecorative/CinzelDecorative-Bold.ttf',
-         'blackhansans/BlackHanSans-Regular.ttf']
+         'songmyung/SongMyung-Regular.ttf']
 d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts'); os.makedirs(d, exist_ok=True)
 for f in FILES:
     dst = os.path.join(d, os.path.basename(f))
