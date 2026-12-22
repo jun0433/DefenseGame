@@ -44,8 +44,11 @@ public class UITitleAnimator : MonoBehaviour
     public Image fade;
     public float fadeDuration = 0.5f;
 
-    private float t;
-    private Vector2 logoBase, menuBase;
+    [Header("Exit (게임 시작을 눌렀을 때)")]
+    public float exitZoom = 3.2f;            // 소용돌이 쪽으로 확대되는 배율
+
+    private float t, exit;
+    private Vector2 logoBase, menuBase, stageBase;
     private bool basesCached;
     private Vector2[] layerBase;
     private RectTransform[] embers;
@@ -64,6 +67,7 @@ public class UITitleAnimator : MonoBehaviour
     {
         if (basesCached) return;
         basesCached = true;
+        if (stage != null) stageBase = stage.anchoredPosition;
         if (logo != null) logoBase = logo.anchoredPosition;
         if (menu != null) menuBase = ((RectTransform)menu.transform).anchoredPosition;
         if (parallaxLayers != null)
@@ -78,6 +82,8 @@ public class UITitleAnimator : MonoBehaviour
     {
         CacheBases();
         t = 0f;
+        exit = 0f;
+        if (stage != null) stage.anchoredPosition = stageBase;
         Loc.Changed += ApplyLanguage;
         ApplyLanguage();
         Tick(0f);
@@ -86,6 +92,13 @@ public class UITitleAnimator : MonoBehaviour
     private void OnDisable()
     {
         Loc.Changed -= ApplyLanguage;
+    }
+
+    /// <summary>퇴장 연출 진행도 (0 = 평소, 1 = 소용돌이 속으로 들어감). GameIntro 가 매 프레임 호출</summary>
+    public void SetExit(float progress)
+    {
+        exit = Mathf.Clamp01(progress);
+        Tick(0f);
     }
 
     private void ApplyLanguage()
@@ -231,6 +244,35 @@ public class UITitleAnimator : MonoBehaviour
             float f = fadeDuration > 0f ? 1f - Mathf.Clamp01(t / fadeDuration) : 0f;
             var c = fade.color; c.a = f; fade.color = c;
             if (fade.gameObject.activeSelf != f > 0f) fade.gameObject.SetActive(f > 0f);
+        }
+
+        if (exit > 0f) ApplyExit();
+    }
+
+    // 퇴장: 무대는 소용돌이를 중심으로 빨려 들어가듯 확대, 로고는 위로, 메뉴는 아래로 사라짐
+    private void ApplyExit()
+    {
+        float e = exit * exit;
+        if (stage != null)
+        {
+            Vector2 focus = portal != null ? (Vector2)stage.InverseTransformPoint(portal.position) : Vector2.zero;
+            float k = stage.localScale.x;
+            float zoom = Mathf.Lerp(1f, exitZoom, e * exit);
+            stage.localScale = new Vector3(k * zoom, k * zoom, 1f);
+            stage.anchoredPosition = stageBase - focus * (k * (zoom - 1f));
+        }
+
+        float visible = 1f - Mathf.Clamp01(exit * 1.6f);
+        Vector2 up = new Vector2(0f, 520f * e);
+        if (logo != null) logo.anchoredPosition += up;
+        if (rays != null) rays.anchoredPosition += up;
+        if (logoImage != null) { var c = logoImage.color; c.a *= visible; logoImage.color = c; }
+        if (raysImage != null) { var c = raysImage.color; c.a *= visible; raysImage.color = c; }
+        if (menu != null)
+        {
+            menu.alpha *= visible;
+            menu.interactable = false;
+            ((RectTransform)menu.transform).anchoredPosition += new Vector2(0f, -260f * e);
         }
     }
 
