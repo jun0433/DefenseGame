@@ -1,0 +1,232 @@
+{
+ "items": [
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Ground.png",
+   "file": "Gate_Ground.png",
+   "data": "Gate_Ground.png.b64",
+   "ppu": 128
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Stage0.png",
+   "file": "Gate_Stage0.png",
+   "data": "Gate_Stage0.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Stage1.png",
+   "file": "Gate_Stage1.png",
+   "data": "Gate_Stage1.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Stage2.png",
+   "file": "Gate_Stage2.png",
+   "data": "Gate_Stage2.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Stage3.png",
+   "file": "Gate_Stage3.png",
+   "data": "Gate_Stage3.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Stage4.png",
+   "file": "Gate_Stage4.png",
+   "data": "Gate_Stage4.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Ruin.png",
+   "file": "Gate_Ruin.png",
+   "data": "Gate_Ruin.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece00.png",
+   "file": "Gate_Piece00.png",
+   "data": "Gate_Piece00.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece01.png",
+   "file": "Gate_Piece01.png",
+   "data": "Gate_Piece01.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece02.png",
+   "file": "Gate_Piece02.png",
+   "data": "Gate_Piece02.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece03.png",
+   "file": "Gate_Piece03.png",
+   "data": "Gate_Piece03.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece04.png",
+   "file": "Gate_Piece04.png",
+   "data": "Gate_Piece04.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece05.png",
+   "file": "Gate_Piece05.png",
+   "data": "Gate_Piece05.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece06.png",
+   "file": "Gate_Piece06.png",
+   "data": "Gate_Piece06.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece07.png",
+   "file": "Gate_Piece07.png",
+   "data": "Gate_Piece07.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece08.png",
+   "file": "Gate_Piece08.png",
+   "data": "Gate_Piece08.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece09.png",
+   "file": "Gate_Piece09.png",
+   "data": "Gate_Piece09.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Piece10.png",
+   "file": "Gate_Piece10.png",
+   "data": "Gate_Piece10.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Chip0.png",
+   "file": "Gate_Chip0.png",
+   "data": "Gate_Chip0.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Chip1.png",
+   "file": "Gate_Chip1.png",
+   "data": "Gate_Chip1.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Chip2.png",
+   "file": "Gate_Chip2.png",
+   "data": "Gate_Chip2.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Dust.png",
+   "file": "Gate_Dust.png",
+   "data": "Gate_Dust.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Flame0.png",
+   "file": "Gate_Flame0.png",
+   "data": "Gate_Flame0.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Flame1.png",
+   "file": "Gate_Flame1.png",
+   "data": "Gate_Flame1.png.b64",
+   "ppu": 256
+  },
+  {
+   "path": "Assets/Textures/CastleGate/Gate_Flame2.png",
+   "file": "Gate_Flame2.png",
+   "data": "Gate_Flame2.png.b64",
+   "ppu": 256
+  }
+ ],
+ "ground": "Assets/Textures/CastleGate/Gate_Ground.png",
+ "stages": [
+  "Assets/Textures/CastleGate/Gate_Stage0.png",
+  "Assets/Textures/CastleGate/Gate_Stage1.png",
+  "Assets/Textures/CastleGate/Gate_Stage2.png",
+  "Assets/Textures/CastleGate/Gate_Stage3.png",
+  "Assets/Textures/CastleGate/Gate_Stage4.png"
+ ],
+ "ruin": "Assets/Textures/CastleGate/Gate_Ruin.png",
+ "pieces": [
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece00.png",
+   "x": 0.2715,
+   "y": -0.5801
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece01.png",
+   "x": -0.0781,
+   "y": -0.5449
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece02.png",
+   "x": -0.4238,
+   "y": -0.5449
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece03.png",
+   "x": 0.4746,
+   "y": -0.5156
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece04.png",
+   "x": -0.3105,
+   "y": -0.4141
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece05.png",
+   "x": 0.2422,
+   "y": -0.3652
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece06.png",
+   "x": -0.4453,
+   "y": -0.2988
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece07.png",
+   "x": -0.0938,
+   "y": -0.2969
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece08.png",
+   "x": 0.4316,
+   "y": -0.2617
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece09.png",
+   "x": 0.1465,
+   "y": -0.1523
+  },
+  {
+   "sprite": "Assets/Textures/CastleGate/Gate_Piece10.png",
+   "x": -0.248,
+   "y": -0.0586
+  }
+ ],
+ "chips": [
+  "Assets/Textures/CastleGate/Gate_Chip0.png",
+  "Assets/Textures/CastleGate/Gate_Chip1.png",
+  "Assets/Textures/CastleGate/Gate_Chip2.png"
+ ],
+ "dust": "Assets/Textures/CastleGate/Gate_Dust.png",
+ "flames": [
+  "Assets/Textures/CastleGate/Gate_Flame0.png",
+  "Assets/Textures/CastleGate/Gate_Flame1.png",
+  "Assets/Textures/CastleGate/Gate_Flame2.png"
+ ],
+ "bodyY": 0.1575
+}

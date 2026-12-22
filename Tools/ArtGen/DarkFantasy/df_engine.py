@@ -102,6 +102,10 @@ def render(spr, W, H=None, ss=3, seed=1, outline=None):
             m = Image.new('L', (Bw, Bh), 0)
             ImageDraw.Draw(m).polygon([to_px(p) for p in shape_poly(sh, 0.01, seed * 97 + li * 13 + si)], fill=255)
             masks.append((np.asarray(m) > 127, mat, fl))
+        cuts = [m for m, mat, fl in masks if mat == 'cut']      # 'cut' shapes bite a piece out of their layer
+        if cuts:
+            bite = np.logical_or.reduce(cuts)
+            masks = [(m & ~bite, mat, fl) for m, mat, fl in masks if mat != 'cut']
         sil = np.zeros((Bh, Bw), bool)
         for m, mat, fl in masks:
             if 'noline' not in fl: sil |= m

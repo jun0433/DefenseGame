@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -140,8 +141,25 @@ public class UIGameFlow : MonoBehaviour
         }
 
         bool ended = state == GameState.GameOver || state == GameState.Victory;
+        if (state == GameState.GameOver)
+        {
+            // 성이 무너지는 모습을 다 보여준 뒤에 결과 화면을 띄움 (성문이 없으면 바로)
+            var gate = FindAnyObjectByType<CastleGate>();
+            if (gate != null)
+            {
+                StartCoroutine(ShowResultAfter(gate.CollapseDuration));
+                return;
+            }
+        }
         if (resultPanel != null) resultPanel.SetActive(ended);
         if (ended) ShowResult(state == GameState.Victory);
+    }
+
+    private IEnumerator ShowResultAfter(float seconds)
+    {
+        yield return new WaitForSecondsRealtime(seconds);   // 게임 오버면 timeScale 이 0
+        if (resultPanel != null) resultPanel.SetActive(true);
+        ShowResult(false);
     }
 
     private void ShowResult(bool victory)

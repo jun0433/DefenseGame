@@ -36,6 +36,9 @@ public class ObjectDetector : Singleton<ObjectDetector>
         if (!context.performed) return;
         if (!context.ReadValueAsButton()) return;
 
+        // 게임이 끝났으면 (성이 무너지는 중 포함) 맵 클릭 무시
+        if (GameManager.Instance.IsGameEnded) return;
+
         // 환경설정 창이 열려 있으면 맵 클릭 무시
         if (UISettingsPanel.IsOpen) return;
 
