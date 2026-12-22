@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// 1) 타이틀: 카메라가 아치 속 소용돌이로 빨려 들어가며 어두워짐 (UITitleAnimator.SetExit)
 /// 2) 바닥: 블랙홀이 열리고 → 돌길이 입구에서 성문까지 이어지고 → 길을 따라 풀밭 타일이 떨어져 채워지고 → 성문이 쿵
 /// 3) UI: 왼쪽/오른쪽 패널이 화면 밖에서 밀려 들어오고 카드가 위에서부터 하나씩 튀어나옴
-/// 연출 중에는 클릭/단축키를 막고, 클릭하거나 아무 키나 누르면 바로 건너뜁니다.
+/// 연출 중에는 클릭/단축키를 막습니다. (클릭/아무 키로 건너뛰기는 현재 주석 처리되어 비활성화)
 /// 씬에 없어도 자동으로 생기며, 값을 바꾸고 싶으면 씬의 빈 오브젝트에 붙여서 Inspector 에서 조절하면 됩니다.
 /// 게임 속도/일시정지와 상관없도록 unscaled 시간을 씁니다.
 /// </summary>
@@ -45,8 +45,9 @@ public class GameIntro : Singleton<GameIntro>
     [SerializeField] private float cardStep = 0.06f;
     [SerializeField] private float cardDuration = 0.32f;
 
-    [Header("Skip")]
-    [SerializeField] private float skipLock = 0.4f;         // PLAY 더블클릭으로 바로 건너뛰지 않게
+    // 건너뛰기 비활성화
+    // [Header("Skip")]
+    // [SerializeField] private float skipLock = 0.4f;         // PLAY 더블클릭으로 바로 건너뛰지 않게
 
     /// <summary>연출 중인지 (단축키 막기용)</summary>
     public static bool IsPlaying => HasInstance && Instance.phase != Phase.None;
@@ -158,11 +159,12 @@ public class GameIntro : Singleton<GameIntro>
         t += dt;
         total += dt;
 
-        if (total > skipLock && SkipPressed())
-        {
-            Finish();
-            return;
-        }
+        // 건너뛰기 비활성화 (다시 쓰려면 아래 주석과 skipLock / SkipPressed 주석을 해제)
+        // if (total > skipLock && SkipPressed())
+        // {
+        //     Finish();
+        //     return;
+        // }
 
         if (phase == Phase.TitleExit)
         {
@@ -180,14 +182,15 @@ public class GameIntro : Singleton<GameIntro>
         ApplyReveal();
         if (t >= revealEnd) Finish();
     }
-
-    private static bool SkipPressed()
-    {
-        var pointer = Pointer.current;
-        if (pointer != null && pointer.press.wasPressedThisFrame) return true;
-        var keyboard = Keyboard.current;
-        return keyboard != null && keyboard.anyKey.wasPressedThisFrame;
-    }
+    
+    // 건너뛰기 비활성화
+    // private static bool SkipPressed()
+    // {
+    //     var pointer = Pointer.current;
+    //     if (pointer != null && pointer.press.wasPressedThisFrame) return true;
+    //     var keyboard = Keyboard.current;
+    //     return keyboard != null && keyboard.anyKey.wasPressedThisFrame;
+    // }
 
     private void EnterGame()
     {
@@ -284,7 +287,8 @@ public class GameIntro : Singleton<GameIntro>
                 road.Add(new Vector2Int(pos.x, pos.y));
                 cells.Add(new Cell
                 {
-                    map = map, pos = pos,
+                    map = map,
+                    pos = pos,
                     flags = map.GetTileFlags(pos),
                     matrix = map.GetTransformMatrix(pos),
                     color = map.GetColor(pos)
@@ -390,8 +394,12 @@ public class GameIntro : Singleton<GameIntro>
 
     private static Prop MakeProp(Transform tr, SpriteRenderer sr, float delay) => new Prop
     {
-        tr = tr, sr = sr, pos = tr.localPosition, scale = tr.localScale,
-        alpha = sr != null ? sr.color.a : 1f, delay = delay
+        tr = tr,
+        sr = sr,
+        pos = tr.localPosition,
+        scale = tr.localScale,
+        alpha = sr != null ? sr.color.a : 1f,
+        delay = delay
     };
 
     private void CapturePanels()
