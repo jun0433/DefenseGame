@@ -36,6 +36,9 @@ public class UIGameFlow : MonoBehaviour
     [Tooltip("시작할 때 Canvas의 모든 글자에 자동 크기 조절을 켜서 칸 밖으로 넘치지 않게 함")]
     [SerializeField] private bool autoFitTexts = true;
 
+    /// <summary>게임 중에만 보이는 HUD 패널들 (등장 연출용)</summary>
+    public GameObject[] HudPanels => hideOnTitle ?? System.Array.Empty<GameObject>();
+
     private int lastCountdownSecond = -1;
 
     private void OnEnable()
@@ -85,7 +88,7 @@ public class UIGameFlow : MonoBehaviour
         var kb = Keyboard.current;
         if (kb == null) return;
         var gm = GameManager.Instance;
-        if (!gm.IsPlaying) return;
+        if (!gm.IsPlaying || GameIntro.IsPlaying) return;   // 등장 연출 중에는 단축키 막기
 
         if (kb.pKey.wasPressedThisFrame) gm.TogglePause();
         if (gm.IsPaused) return;

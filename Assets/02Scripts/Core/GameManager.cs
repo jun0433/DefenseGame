@@ -86,8 +86,9 @@ public class GameManager : Singleton<GameManager>
     /// <summary>타이틀 화면의 PLAY 버튼</summary>
     public void StartGame()
     {
-        if (State != GameState.Title) return;
-        ChangeState(GameState.Ready);
+        if (State != GameState.Title || GameIntro.IsPlaying) return;
+        // 타이틀 퇴장 → (화면이 가려진 순간 상태 변경) → 바닥/UI 등장
+        GameIntro.Instance.Play(() => ChangeState(GameState.Ready));
     }
 
     /// <summary>같은 판을 처음부터 다시 (타이틀 건너뜀)</summary>
