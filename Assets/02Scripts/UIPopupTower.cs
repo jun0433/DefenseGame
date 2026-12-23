@@ -109,30 +109,28 @@ public class UIPopupTower : Singleton<UIPopupTower>
             SetFont(stats[i], 23, 14, false);
         }
 
-        // 강화 / 판매 버튼: 글자가 버튼 테두리 안쪽에만 그려지도록 칸을 안쪽으로 줄임
+        // 강화 / 판매 버튼: 글자가 금색 테두리 안쪽(색칠된 면)에만 그려지도록 칸을 줄임
+        // 버튼 이미지(UI_Button_*)의 테두리 두께: 좌우 14, 위 14, 아래 19 (그림자 포함). 아래는 금액이 테두리에 붙어 보이지 않게 4 더 띄움
+        const float side = 16f, topEdge = 14f, bottomEdge = 23f, btnHeight = 88f;
+        const float lineHeight = (btnHeight - topEdge - bottomEdge) * 0.5f;   // 이름 / 비용 한 줄씩
         foreach (var btnName in new[] { "UpgradeBtn", "SellBtn" })
         {
             var b = transform.Find(btnName) as RectTransform;
             if (b == null) continue;
             b.anchoredPosition = new Vector2(b.anchoredPosition.x, 12);
-            b.sizeDelta = new Vector2(b.sizeDelta.x, 80);
+            b.sizeDelta = new Vector2(b.sizeDelta.x, btnHeight);
 
             foreach (var t in b.GetComponentsInChildren<TMP_Text>(true))
             {
                 var rt = t.rectTransform;
                 bool isCost = t.name.Contains("Cost");
                 rt.pivot = new Vector2(0.5f, 0.5f);
-                if (isCost)
-                {
-                    rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 0.48f);
-                    rt.offsetMin = new Vector2(12, 11); rt.offsetMax = new Vector2(-12, 0);
-                }
-                else
-                {
-                    rt.anchorMin = new Vector2(0, 0.48f); rt.anchorMax = new Vector2(1, 1);
-                    rt.offsetMin = new Vector2(12, 0); rt.offsetMax = new Vector2(-12, -11);
-                }
-                SetFont(t, 22, 11, false);
+                float bottom = isCost ? bottomEdge : bottomEdge + lineHeight;
+                rt.anchorMin = new Vector2(0, 0);
+                rt.anchorMax = new Vector2(1, 0);
+                rt.offsetMin = new Vector2(side, bottom);
+                rt.offsetMax = new Vector2(-side, bottom + lineHeight);
+                SetFont(t, 18, 11, false);      // 한글/영어 모두 칸에 들어가는 크기로 통일
                 t.alignment = TextAlignmentOptions.Center;
             }
         }
