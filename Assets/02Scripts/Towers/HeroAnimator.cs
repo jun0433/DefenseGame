@@ -7,7 +7,7 @@ using UnityEngine;
 ///   방향 전환/레벨업 때 깡충, 적이 없으면 두리번거림, 삐지면 축 처짐
 /// - 무기: 스프링으로 부드럽게 조준(살짝 넘쳤다 돌아옴), 몸이 기운 만큼은 무기가 덜 돌아감
 /// - 발사 위치(spawnPoint)를 매 프레임 무기 끝으로 옮김
-/// 공격 타워는 PlayAttack()/SetChanneling()을 부르고, 감속/버프 타워는 cosmeticInterval 마다 모션만 보여줌.
+/// 공격 타워는 PlayAttack()/SetChanneling()/PlayCast()를 부르고, 감속/버프 타워는 cosmeticInterval 마다 모션만 보여줌.
 /// </summary>
 public class HeroAnimator : MonoBehaviour
 {
@@ -47,6 +47,21 @@ public class HeroAnimator : MonoBehaviour
     private float noTargetTime;
     private int lastAttackFrame = -1;
     private int lastLevel = -1;
+
+    // 번개 시전: 무기를 하늘로 들어 힘을 모으고(windup) 내려찍은 뒤 원래 자세로 돌아옴
+    private const float CastRaiseAngle = 70f;   // 들어 올린 무기 각도
+    private const float CastSlamAngle = -38f;   // 내려찍은 무기 각도
+    private const float CastSwingTime = 0.07f;  // 내려찍는 시간 (끝나는 순간이 낙뢰)
+    private const float CastHoldTime = 0.14f;   // 내려찍은 채 버티는 시간
+    private const float CastRecoverTime = 0.24f;
+    private const float CastLift = 0.36f;       // 무기를 머리 위로 올리는 높이
+    private const float CastReach = 0.16f;      // 들어 올릴 때 앞으로 내미는 거리 (얼굴을 가리지 않게)
+    private const float CastHopLead = 0.24f;    // 낙뢰 몇 초 전에 뛰어오를지 (착지 = 낙뢰)
+    private float castTime = -1f;
+    private float castWindup;
+    private float castFromAngle;    // 시전을 시작할 때의 무기 각도
+    private bool castHopped, castSlammed;
+    private float shownAngle;       // 화면에 보이는 무기 각도 (바라보는 방향 기준)
 
     private Vector3 bodyBasePos, bodyBaseScale;
     private Quaternion bodyBaseRot;
@@ -91,6 +106,18 @@ public class HeroAnimator : MonoBehaviour
         lastAttackFrame = -1;
         squashVel -= 1.6f;      // 쏘기 전 웅크림
         leanVel += 40f;         // 앞으로 살짝
+        Attacked?.Invoke();
+    }
+
+    /// <summary>하늘에서 떨어뜨리는 공격 (번개). windup 초 뒤에 무기를 내려찍음</summary>
+    public void PlayCast(float windup)
+    {
+        castTime = 0f;
+        castWindup = Mathf.Max(CastSwingTime + 0.05f, windup);
+        castFromAngle = shownAngle;
+        castHopped = castSlammed = false;
+        attackTime = -1f;
+        squashVel -= 1.4f;      // 뛰기 전 웅크림
         Attacked?.Invoke();
     }
 
@@ -174,7 +201,50 @@ public class HeroAnimator : MonoBehaviour
         aimVel = Mathf.Clamp(aimVel, -set.aimSpeed, set.aimSpeed);
         aim += aimVel * dt;
 
+        UpdateCast(dt);
         UpdateBodySprings(dt, sulking);
+    }
+
+    private void UpdateCast(float dt)
+    {
+        if (castTime < 0f) return;
+        castTime += dt;
+
+        if (!castHopped && castTime >= castWindup - CastHopLead)
+        {
+            castHopped = true;
+            Hop(1.4f);
+        }
+        if (!castSlammed && castTime >= castWindup)
+        {
+            castSlammed = true;
+            squashVel -= 2.6f;      // 쿵 내려찍으며 눌림
+            leanVel += 150f;        // 앞으로 숙임
+        }
+        if (castTime >= castWindup + CastHoldTime + CastRecoverTime) castTime = -1f;
+    }
+
+    /// <summary>시전 중 무기 각도와 높이. aimed 는 평소 조준 각도</summary>
+    private float CastWeaponAngle(float aimed, out float lift)
+    {
+        float swingStart = castWindup - CastSwingTime;
+        if (castTime < swingStart)
+        {
+            float t = Mathf.Clamp01(castTime / (swingStart * 0.65f));
+            t = 1f - (1f - t) * (1f - t);
+            lift = CastLift * t;
+            float tremble = t >= 1f ? Mathf.Sin(Time.time * 70f) * 2f : 0f;    // 힘을 모으며 떨림
+            return Mathf.Lerp(castFromAngle, CastRaiseAngle, t) + tremble;
+        }
+        if (castTime < castWindup + CastHoldTime)
+        {
+            float t = Mathf.Clamp01((castTime - swingStart) / CastSwingTime);
+            lift = Mathf.Lerp(CastLift, -0.03f, t);
+            return Mathf.Lerp(CastRaiseAngle, CastSlamAngle, t * t);
+        }
+        float back = Mathf.SmoothStep(0f, 1f, (castTime - castWindup - CastHoldTime) / CastRecoverTime);
+        lift = Mathf.Lerp(-0.03f, 0f, back);
+        return Mathf.Lerp(CastSlamAngle, aimed, back);
     }
 
     private void Hop(float strength)
@@ -197,6 +267,11 @@ public class HeroAnimator : MonoBehaviour
         {
             squashTarget = -0.05f + Mathf.Sin(Time.time * 40f) * 0.012f;   // 버티며 떨림
             leanTarget = aimLean + 4f;
+        }
+        if (castTime >= 0f && castTime < castWindup)
+        {
+            squashTarget = 0.1f;            // 몸을 쭉 펴고 뒤로 젖힘
+            leanTarget = -8f;
         }
         if (sulking)
         {
@@ -238,7 +313,15 @@ public class HeroAnimator : MonoBehaviour
 
         // 몸 프레임 (TowerWeapon이 레벨업 때 넣는 그림을 덮어씀)
         int attackFrame = -1;
-        if (attackTime >= 0f && lv.attack != null && lv.attack.Length > 0)
+        bool casting = castTime >= 0f;
+        if (casting && lv.attack != null && lv.attack.Length > 0)
+        {
+            // 준비 → 내려찍기 → 마무리
+            int frame = castTime < castWindup - CastSwingTime ? 0 : castTime < castWindup + CastHoldTime ? 1 : 2;
+            attackFrame = Mathf.Min(frame, lv.attack.Length - 1);
+            body.sprite = lv.attack[attackFrame];
+        }
+        else if (attackTime >= 0f && lv.attack != null && lv.attack.Length > 0)
         {
             attackFrame = channeling ? Mathf.Min(1, lv.attack.Length - 1)
                                      : Mathf.Min((int)(attackTime * set.attackFps), lv.attack.Length - 1);
@@ -253,7 +336,7 @@ public class HeroAnimator : MonoBehaviour
         body.flipX = facingLeft;
 
         // 발사 순간: 늘어나며 뒤로 젖혀짐 + 밀림
-        if (attackFrame == 1 && lastAttackFrame != 1 && !channeling)
+        if (attackFrame == 1 && lastAttackFrame != 1 && !channeling && !casting)
         {
             squashVel += 1.8f;
             leanVel -= recoilLean * 14f;
@@ -275,10 +358,14 @@ public class HeroAnimator : MonoBehaviour
             ? (lv.idleDy != null && lv.idleDy.Length > idleFrame ? lv.idleDy[idleFrame] : 0f)
             : (lv.attackDy != null && lv.attackDy.Length > attackFrame ? lv.attackDy[attackFrame] : 0f);
         float kick = attackFrame >= 0 && lv.attackDx != null && lv.attackDx.Length > attackFrame ? lv.attackDx[attackFrame] : 0f;
-        weaponPivot.localPosition = new Vector3((lv.attach.x + kick) * side, lv.attach.y - dy, 0f);
-        weaponPivot.localScale = new Vector3(side, 1f, 1f);
         // 몸이 기운 만큼 빼서 무기가 실제로는 목표를 향하게. 몸이 조준 일부를 맡으니 팔만 휘두르지 않음
         float weaponAngle = set.aims ? aim + lean : lean * 0.4f;
+        float lift = 0f;
+        if (casting) weaponAngle = CastWeaponAngle(weaponAngle, out lift);
+        float reach = CastReach * Mathf.Clamp01(lift / CastLift);
+        shownAngle = weaponAngle;
+        weaponPivot.localPosition = new Vector3((lv.attach.x + kick + reach) * side, lv.attach.y - dy + lift, 0f);
+        weaponPivot.localScale = new Vector3(side, 1f, 1f);
         weaponPivot.localRotation = Quaternion.Euler(0f, 0f, weaponAngle * side);
 
         if (spawnPoint != null) spawnPoint.position = weaponPivot.TransformPoint(lv.tip);

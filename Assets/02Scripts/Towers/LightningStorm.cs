@@ -11,7 +11,9 @@ using UnityEngine;
 /// </summary>
 public class LightningStorm : MonoBehaviour
 {
-    private const float WarnTime = 0.26f;       // 예고 표시 ~ 낙뢰
+    public const float WarnTime = 0.42f;        // 예고 표시 ~ 낙뢰 (지팡이를 들었다 내려찍는 시간)
+    private const float BeamLead = 0.19f;       // 낙뢰 몇 초 전에 지팡이에서 하늘로 번개를 쏘는지
+    private const float BeamTime = 0.12f;
     private const float Stagger = 0.08f;        // 줄기 사이 시간차
     private const float BoltTime = 0.26f;       // 번개 줄기가 보이는 시간
     private const float AfterTime = 0.5f;       // 충격파와 잔광이 사라지는 시간
@@ -55,16 +57,28 @@ public class LightningStorm : MonoBehaviour
     private readonly Vector3[] mainPath = new Vector3[MainPoints];
     private readonly Vector3[] forkPath = new Vector3[ForkPoints];
 
+    // 지팡이 끝에 모이는 힘
+    private Transform staffTip;
+    private SpriteRenderer charge;
+    private LineRenderer beam;
+    private float castTime = -1f;
+
     private Material boltMaterial;
     private Material spriteMaterial;
 
     /// <param name="beamMaterial">레이저 선 머티리얼 (번개 줄기용으로 복사해서 사용)</param>
-    public void Init(Material beamMaterial, Material spriteMaterial)
+    /// <param name="staffTip">지팡이 끝 (HeroAnimator 가 매 프레임 옮김)</param>
+    public void Init(Material beamMaterial, Material spriteMaterial, Transform staffTip)
     {
+        this.staffTip = staffTip;
         this.spriteMaterial = spriteMaterial;
         boltMaterial = new Material(beamMaterial) { mainTexture = StormArt.Bolt };
         // 어두운 배경에서 빛나 보이도록 더하기 혼합
         if (boltMaterial.HasProperty("_DstBlend")) boltMaterial.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+
+        charge = CreateSprite(transform, StormArt.Glow, 1);
+        beam = CreateLine(transform, ForkPoints, 3);
+        charge.enabled = beam.enabled = false;
     }
 
     private void OnDestroy()
@@ -75,6 +89,7 @@ public class LightningStorm : MonoBehaviour
     public void Cast(Enemy mainTarget, float range, float damage, float radius, int boltCount)
     {
         var volley = new Volley { damage = damage, radius = radius };
+        castTime = 0f;
         aimed.Clear();
         CollectCandidates(mainTarget, range);
 
@@ -145,9 +160,38 @@ public class LightningStorm : MonoBehaviour
         s.flash.enabled = s.ring.enabled = s.mark.enabled = false;
     }
 
+    // HeroAnimator 가 LateUpdate 에서 지팡이 끝을 옮기므로 한 프레임 전 위치를 따라감 (눈에 띄지 않음)
+    private void DrawCharge(float dt)
+    {
+        if (castTime < 0f) return;
+        castTime += dt;
+        if (castTime >= WarnTime)
+        {
+            castTime = -1f;
+            charge.enabled = beam.enabled = false;
+            return;
+        }
+
+        float t = castTime / WarnTime;
+        float flicker = Random.Range(0.85f, 1.15f);
+        charge.enabled = true;
+        Place(charge, staffTip.position, Mathf.Lerp(0.3f, 1.4f, t) * flicker);
+        charge.color = WithAlpha(Color.Lerp(GlowColor, CoreColor, t), 0.4f + 0.6f * t);
+
+        // 내려찍기 직전 하늘로 쏘아 올림
+        float beamAge = castTime - (WarnTime - BeamLead);
+        beam.enabled = beamAge >= 0f && beamAge < BeamTime;
+        if (!beam.enabled) return;
+        Vector3 from = staffTip.position;
+        Jagged(forkPath, from, from + new Vector3(0f, BoltHeight * 0.7f, 0f), 0.14f);
+        beam.SetPositions(forkPath);
+        SetLine(beam, 0.34f, CoreColor, 0f, 1f - beamAge / BeamTime);
+    }
+
     private void Update()
     {
         float dt = Time.deltaTime;
+        DrawCharge(dt);
         for (int i = 0; i < strikes.Count; ++i)
         {
             var s = strikes[i];

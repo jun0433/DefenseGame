@@ -76,10 +76,10 @@ public class LaserTower : AttackTower
         if (storm == null)
         {
             storm = gameObject.AddComponent<LightningStorm>();
-            storm.Init(lineRenderer.sharedMaterial, GetComponentInChildren<SpriteRenderer>().sharedMaterial);
+            storm.Init(lineRenderer.sharedMaterial, GetComponentInChildren<SpriteRenderer>().sharedMaterial, spawnPoint);
         }
         storm.Cast(attackTarget, Range, TotalDamage, Stat.strike, Stat.bolts);
-        Hero?.PlayAttack();
+        Hero?.PlayCast(LightningStorm.WarnTime);   // 내려찍는 순간 첫 번개가 떨어짐
     }
 
     private IEnumerator LaserRoutine()
