@@ -30,7 +30,8 @@ public class TowerTemplateSO : ScriptableObject
         [Header("Branch Effects (0이면 없음)")]
         public float splash;    // 캐논: 폭발 반경 (주변 적에게 50% 피해)
         public float ramp;      // 레이저: 같은 적을 계속 쏘면 초당 증가하는 피해 비율 (최대 +200%)
-        public float pierce;    // 레이저: 1이면 사거리 안 모든 적에게 50% 피해
+        public float strike;    // 레이저: 0보다 크면 레이저 대신 번개를 떨어뜨림. 값은 번개 하나의 폭발 반경 (damage는 한 번 맞을 때 피해, rate는 간격)
+        public int bolts;       // 레이저: 한 번에 떨어지는 번개 수
         public float dot;       // 감속: 범위 안 적에게 초당 피해
         public float haste;     // 버프: 주변 공격 타워 공격 속도 증가 비율
     }

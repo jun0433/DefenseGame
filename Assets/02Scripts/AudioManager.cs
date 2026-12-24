@@ -6,7 +6,7 @@ using System.Collections.Generic;
 public enum SFX
 {
     CannonShoot = 0, LaserStart, SlowFrost, Buff, Hit, EnemyDie, Coin,
-    Build, Upgrade, Sell, WaveStart, BaseDamage, Error
+    Build, Upgrade, Sell, WaveStart, BaseDamage, Error, Lightning
 }
 
 // 효과음 하나의 설정 (Inspector에서 오디오 파일과 볼륨을 직접 지정)
@@ -59,6 +59,8 @@ public class AudioManager : Singleton<AudioManager>
     [SerializeField, Range(0f, 1f)]
     private float laserLoopVolume = 0.25f;
     [SerializeField]
+    private SoundSetting lightning = new SoundSetting { volume = 0.5f, minInterval = 0.06f, pitchRandom = 0.12f };  // 비워 두면 기본 천둥 소리(ThunderSound)
+    [SerializeField]
     private SoundSetting slowFrost = new SoundSetting();
     [SerializeField]
     private SoundSetting buff = new SoundSetting();
@@ -103,6 +105,8 @@ public class AudioManager : Singleton<AudioManager>
             sfxSources[i] = gameObject.AddComponent<AudioSource>();
             sfxSources[i].playOnAwake = false;
         }
+
+        if (lightning.clip == null) lightning.clip = ThunderSound.Create();
 
         // 배경음 채널 생성
         bgmSource = gameObject.AddComponent<AudioSource>();
@@ -224,6 +228,7 @@ public class AudioManager : Singleton<AudioManager>
             case SFX.WaveStart:   return waveStart;
             case SFX.BaseDamage:  return baseDamage;
             case SFX.Error:       return error;
+            case SFX.Lightning:   return lightning;
         }
         return null;
     }
