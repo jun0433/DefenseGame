@@ -64,7 +64,18 @@ public class UIHUDController : MonoBehaviour
     {
         if (hpCard != null) hpCardBasePos = hpCard.anchoredPosition;
         if (waveBanner != null) { waveBanner.alpha = 0f; waveBanner.gameObject.SetActive(false); }
+        FitBannerText();
         RefreshNextWave();
+    }
+
+    /// <summary>긴 문구(영어 "BOSS WAVE 10" 등)가 배너 밖으로 나가지 않게, 넘칠 때만 글자를 줄임</summary>
+    private void FitBannerText()
+    {
+        if (waveBannerText == null) return;
+        waveBannerText.fontSizeMax = waveBannerText.fontSize; // 짧은 문구는 원래 크기 그대로
+        waveBannerText.fontSizeMin = 24f;
+        waveBannerText.margin = new Vector4(36f, 0f, 36f, 0f); // 배너 테두리와의 좌우 여백
+        waveBannerText.enableAutoSizing = true;
     }
 
     private void HandleHPChanged(float current, float max) => Shake();
