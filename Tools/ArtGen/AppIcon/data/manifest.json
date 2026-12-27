@@ -1,0 +1,69 @@
+{
+ "items": [
+  {
+   "path": "Assets/Textures/App/Icon_Square.png",
+   "data": "Icon_Square.png.b64",
+   "kind": "icon"
+  },
+  {
+   "path": "Assets/Textures/App/Icon_Desktop.png",
+   "data": "Icon_Desktop.png.b64",
+   "kind": "icon"
+  },
+  {
+   "path": "Assets/Textures/App/Icon_Adaptive_BG.png",
+   "data": "Icon_Adaptive_BG.png.b64",
+   "kind": "icon"
+  },
+  {
+   "path": "Assets/Textures/App/Icon_Adaptive_FG.png",
+   "data": "Icon_Adaptive_FG.png.b64",
+   "kind": "icon"
+  },
+  {
+   "path": "Assets/Textures/App/Icon_Adaptive_Mono.png",
+   "data": "Icon_Adaptive_Mono.png.b64",
+   "kind": "icon"
+  },
+  {
+   "path": "Assets/Textures/App/Cursor.png",
+   "data": "Cursor.png.b64",
+   "kind": "cursor"
+  },
+  {
+   "path": "Assets/Textures/App/Splash_Background.png",
+   "data": "Splash_Background.png.b64",
+   "kind": "sprite"
+  },
+  {
+   "path": "Assets/WebGLTemplates/GamblerDefense/thumbnail.png",
+   "data": "web__thumbnail.png.b64",
+   "kind": "web"
+  },
+  {
+   "path": "Assets/WebGLTemplates/GamblerDefense/TemplateData/favicon.png",
+   "data": "web__favicon.png.b64",
+   "kind": "web"
+  },
+  {
+   "path": "Assets/WebGLTemplates/GamblerDefense/TemplateData/cursor.png",
+   "data": "web__cursor.png.b64",
+   "kind": "web"
+  },
+  {
+   "path": "Assets/WebGLTemplates/GamblerDefense/TemplateData/background.webp",
+   "data": "web__background.webp.b64",
+   "kind": "web"
+  },
+  {
+   "path": "Assets/WebGLTemplates/GamblerDefense/TemplateData/logo_en.webp",
+   "data": "web__logo_en.webp.b64",
+   "kind": "web"
+  },
+  {
+   "path": "Assets/WebGLTemplates/GamblerDefense/TemplateData/logo_ko.webp",
+   "data": "web__logo_ko.webp.b64",
+   "kind": "web"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gambler Defense</title>
+  <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #120c1e; cursor: url(TemplateData/cursor.png) 1 1, auto; }
+    /* the stage keeps the aspect ratio of Default Canvas Width / Height and fills the window */
+    #stage { position: absolute; inset: 0; margin: auto; overflow: hidden; container-type: size;
+             width: min(100vw, calc(100vh * {{{ WIDTH }}} / {{{ HEIGHT }}})); aspect-ratio: {{{ WIDTH }}} / {{{ HEIGHT }}}; }
+    #unity-canvas { display: block; width: 100%; height: 100%; background: #120c1e; outline: none; }
+    #loading { position: absolute; inset: 0; background: #120c1e url(TemplateData/background.webp) center / cover; transition: opacity .5s; }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #logo { position: absolute; left: 50%; top: 5%; width: 60%; transform: translateX(-50%); }
+    #bar { position: absolute; left: 50%; bottom: 8%; width: 42%; height: 3.2cqh; min-height: 10px; transform: translateX(-50%); box-sizing: border-box;
+           padding: 3px; background: #0e0b10; border: 2px solid #d6a23e; border-radius: 4px; }
+    #fill { width: 0; height: 100%; border-radius: 1px; background: linear-gradient(#ffe08a 0 40%, #d6a23e 40% 72%, #8a5320 72%); transition: width .2s; }
+    #message { position: absolute; left: 50%; bottom: 15%; max-width: 80%; transform: translateX(-50%); box-sizing: border-box; padding: 10px 16px;
+               background: #0e0b10; border: 2px solid #b23a3a; border-radius: 4px; color: #ffecbe; font: 15px/1.45 sans-serif; white-space: pre-wrap; }
+    #message[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="-1"></canvas>
+    <div id="loading">
+      <img id="logo" alt="Gambler Defense">
+      <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+    </div>
+    <div id="message" role="alert" hidden></div>
+  </div>
+  <script>
+    var korean = /^ko/i.test(navigator.language || "");
+    if (korean) { document.documentElement.lang = "ko"; document.title = "갬블러 디펜스"; }
+    document.getElementById("logo").src = "TemplateData/logo_" + (korean ? "ko" : "en") + ".webp";
+
+    var loading = document.getElementById("loading"), bar = document.getElementById("bar"), fill = document.getElementById("fill");
+    var message = document.getElementById("message");
+
+    function showMessage(text, type) {
+      if (type !== "error") { console.warn(text); return; }
+      message.textContent = text;
+      message.hidden = false;
+    }
+
+    var buildUrl = "Build";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS && typeof WORKER_FILENAME !== "undefined"
+      workerUrl: buildUrl + "/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      showBanner: showMessage
+    };
+
+    var failed = korean ? "게임을 불러오지 못했습니다. 페이지를 새로고침해 주세요." : "The game could not be loaded. Please refresh the page.";
+    var script = document.createElement("script");
+    script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    script.onerror = function () { showMessage(failed, "error"); };
+    script.onload = function () {
+      createUnityInstance(document.getElementById("unity-canvas"), config, function (progress) {
+        fill.style.width = 100 * progress + "%";
+        bar.setAttribute("aria-valuenow", Math.round(100 * progress));
+      }).then(function () {
+        loading.className = "done";
+        document.getElementById("unity-canvas").focus();
+      }).catch(function (error) {
+        console.error(error);
+        showMessage(failed + "\n" + error, "error");
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
