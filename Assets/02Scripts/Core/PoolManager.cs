@@ -66,7 +66,12 @@ public class PoolManager : Singleton<PoolManager>
     private ObjectPool<GameObject> GetPool(GameObject prefab)
     {
         if (poolsByPrefab.TryGetValue(prefab, out var pool)) return pool;
+        return CreatePool(prefab);
+    }
 
+    // 람다가 prefab을 캡처하므로 GetPool과 분리 (합치면 풀이 이미 있어도 호출마다 클로저 40B 할당)
+    private ObjectPool<GameObject> CreatePool(GameObject prefab)
+    {
         ObjectPool<GameObject> created = null;
         created = new ObjectPool<GameObject>(
             createFunc: () =>
