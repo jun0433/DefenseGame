@@ -37,6 +37,8 @@ public class HeroAnimator : MonoBehaviour
     private float cosmeticTimer;
     private Transform target;
 
+    private const float MaxSpringStep = 1f / 60f;   // 스프링을 한 번에 계산하는 최대 시간 (초)
+
     // 몸 스프링
     private float squash, squashVel;    // + 늘어남, - 눌림
     private float lean, leanVel;        // + 앞으로 기울기 (도)
@@ -196,13 +198,25 @@ public class HeroAnimator : MonoBehaviour
         }
         if (sulking) wanted = -25f;     // 삐지면 무기를 축 늘어뜨림
 
-        // 조준 스프링 (살짝 넘쳤다가 돌아옴). 회전 속도는 aimSpeed로 제한
+        UpdateCast(dt);
+
+        // 스프링은 한 번에 큰 dt로 계산하면 값이 발산해 몸이 화면 밖으로 사라짐 (프레임이 낮을 때 2배속)
+        // → 짧은 간격으로 나눠서 계산
+        int steps = Mathf.Max(1, Mathf.CeilToInt(dt / MaxSpringStep));
+        float step = dt / steps;
+        for (int i = 0; i < steps; ++i)
+        {
+            UpdateAimSpring(step, wanted);
+            UpdateBodySprings(step, sulking);
+        }
+    }
+
+    /// <summary>조준 스프링 (살짝 넘쳤다가 돌아옴). 회전 속도는 aimSpeed로 제한</summary>
+    private void UpdateAimSpring(float dt, float wanted)
+    {
         aimVel += (Mathf.DeltaAngle(aim, wanted) * 160f - aimVel * 18f) * dt;
         aimVel = Mathf.Clamp(aimVel, -set.aimSpeed, set.aimSpeed);
         aim += aimVel * dt;
-
-        UpdateCast(dt);
-        UpdateBodySprings(dt, sulking);
     }
 
     private void UpdateCast(float dt)
